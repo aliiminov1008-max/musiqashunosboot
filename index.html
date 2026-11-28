@@ -693,6 +693,8 @@ body.gm-board{touch-action:manipulation;}
 .ng-btn{border:0;border-radius:18px;padding:13px 18px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s;flex:1 1 130px;min-height:52px}
 .ng-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .ng-btn.b1{background:linear-gradient(135deg,#3ec6ff,#2a8cf0)}.ng-btn.b2{background:linear-gradient(135deg,#ffb347,#ff7a3d)}.ng-btn.b3{background:linear-gradient(135deg,#7ddc6a,#34b45a)}.ng-btn.b4{background:linear-gradient(135deg,#c9a4ff,#8e6cf0)}
+#rt .ng-btns{flex-wrap:nowrap;gap:6px}
+#rt .ng-btn{flex:1 1 0;min-width:0;padding:12px 4px;font-size:14px;white-space:nowrap}
 .ng-btn.off{opacity:.5}
 .ng-topbar{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 /* --- ritm --- */
@@ -712,6 +714,15 @@ body.gm-board{touch-action:manipulation;}
 body.gm-board .rt-track.eight .ex,body.gm-board .rt-track.eight .tp{width:26px;height:26px;margin:-13px 0 0 -13px}
 .rt-track .head{position:absolute;top:0;bottom:0;width:4px;background:#3b82f6;border-radius:2px;left:0;display:none}
 @keyframes ngpop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.rt-legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:6px 4px 0;font-size:12px;font-weight:700;color:#2a3560}
+.rt-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid;vertical-align:-2px;box-sizing:border-box}
+.rt-res{margin:8px 4px 0;border-radius:18px;padding:10px 12px;text-align:center;color:#2a3560;font-size:14px;font-weight:700;line-height:1.5}
+.rt-res .v{font-size:22px;font-weight:900;display:block;margin-bottom:2px}
+.rt-res.good{background:#d8f8de;border:3px solid #4cd964}.rt-res.mid{background:#fff3c9;border:3px solid #f5c542}.rt-res.bad{background:#ffe0e0;border:3px solid #ff5a5f}
+.rt-track .ex.miss{border-color:#ff5a5f;background:#ffe0e0}
+.rt-track .ex.miss::after{content:"✕";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:12px;font-weight:900;color:#ff5a5f;line-height:1}
+.rt-track .ex.hit{border-color:#4cd964;background:#d8f8de}
+body.gm-board .rt-legend{font-size:20px}body.gm-board .rt-res{font-size:22px}body.gm-board .rt-res .v{font-size:34px}
 .rt-count{height:0;position:relative}
 .rt-count span{position:absolute;left:50%;top:-110px;transform:translateX(-50%);font-size:88px;font-weight:900;color:#ff5a8a;text-shadow:0 4px 0 #fff,0 8px 18px rgba(0,0,0,.25);pointer-events:none;animation:ngpop .35s;z-index:5}
 .rt-padwrap{display:flex;justify-content:center;margin:6px 0 0}
@@ -2215,10 +2226,11 @@ body.gm-board #screen-oyin-guruh .gr-card b{font-size:20px}
           <div class="rt-cards" id="rt-cards"></div>
           <div class="rt-track" id="rt-track"></div>
           <div class="rt-count" id="rt-count"></div>
+          <div class="rt-legend"><span><i style="border-color:#ff8a3d;background:#fff4e6"></i> chalish kerak</span><span><i style="background:#4cd964;border-color:#4cd964"></i> to'g'ri</span><span><i style="background:#ff5a5f;border-color:#ff5a5f"></i> xato / ortiqcha</span></div>
+          <div class="rt-res" id="rt-res" style="display:none"></div>
           <div class="ng-btns">
             <button class="ng-btn b1" id="rt-listen">▶ Tinglash</button>
             <button class="ng-btn b2" id="rt-echo">🥁 Takrorla</button>
-            <button class="ng-btn b4" id="rt-eye">👁 Yozuv</button>
             <button class="ng-btn b3" id="rt-next">Keyingi ›</button>
           </div>
         </div>
@@ -15481,18 +15493,18 @@ function evalTaps(exp,taps,beat,tolF){
   const E=exp.map(x=>x*beat),T=taps.slice().sort((a,b)=>a-b);
   let shift=0;
   if(T.length&&E.length){shift=T[0]-E[0];const lim=beat*0.5;if(shift>lim)shift=lim;if(shift<-lim)shift=-lim;}
-  const used=T.map(()=>false),hitMark=T.map(()=>false);
+  const used=T.map(()=>false),hitMark=T.map(()=>false),expHit=E.map(()=>false);
   let hits=0;
-  E.forEach(e=>{
+  E.forEach((e,ei)=>{
     let bj=-1,bd=1e9;
     T.forEach((t,j)=>{if(used[j])return;const d=Math.abs(t-shift-e);if(d<=tol&&d<bd){bd=d;bj=j;}});
-    if(bj>=0){used[bj]=true;hitMark[bj]=true;hits++;}
+    if(bj>=0){used[bj]=true;hitMark[bj]=true;expHit[ei]=true;hits++;}
   });
   const extra=T.length-hits;
   const score=E.length?Math.max(0,(hits-0.5*extra)/E.length):0;
   let stars=0;
   if(hits===E.length&&extra===0)stars=3;else if(score>=0.7)stars=2;else if(score>=0.4)stars=1;
-  return {hits,extra,stars,score,shift,marks:hitMark,taps:T};
+  return {hits,extra,stars,score,shift,marks:hitMark,expHit:expHit,taps:T};
 }
 
 const RT={lv:0,pat:[],ons:[],show:true,state:'idle',run:0,st:0,sk:0,last:'',taps:[],t0:0,beat:0,master:null,raf:0,inited:false,total:0,tapOpen:false};
@@ -15511,7 +15523,6 @@ function rtRender(){
   for(let i=1;i<L.beats;i++){const l=document.createElement('i');l.style.left=(4+i/L.beats*92)+'%';tr.appendChild(l);}
   RT.ons.forEach(o=>{const e=document.createElement('div');e.className='ex';e.style.left=(4+o/L.beats*92)+'%';e.style.display=RT.show?'':'none';e.dataset.ex='1';tr.appendChild(e);});
   const hd=document.createElement('div');hd.className='head';hd.id='rt-head';tr.appendChild(hd);
-  $('rt-eye').textContent=RT.show?'👁 Yozuv':'🙈 Yozuv';
 }
 function rtNew(){
   rtStop();
@@ -15526,7 +15537,7 @@ function rtStop(){
   RT.run++;RT.state='idle';RT.tapOpen=false;
   if(RT.master){try{RT.master.gain.value=0;RT.master.disconnect();}catch(e){}RT.master=null;}
   if(RT.raf){cancelAnimationFrame(RT.raf);RT.raf=0;}
-  $('rt-count').innerHTML='';
+  $('rt-count').innerHTML='';const _rs=$('rt-res');if(_rs)_rs.style.display='none';
   document.querySelectorAll('#rt-cards .rt-card.on').forEach(c=>c.classList.remove('on'));
   const h=$('rt-head');if(h)h.style.display='none';
   rtPad(false);
@@ -15568,7 +15579,7 @@ function rtStart(mode){ /* mode: 'listen' | 'echo' */
       }
     }
     if(mode==='listen'&&now>=endT+0.25){
-      RT.state='idle';rtStop2();rtSetMsg('Endi sen takrorla! 🥁','«Takrorla» ni bos, sanab ol va chal.');return;
+      RT.state='idle';rtStop2();rtSetMsg('Endi sen takrorla! 🥁','«Takrorla» ni bos, 1-2-3-4 deb sanab, barabanni bos. To\'g\'ri yoki noto\'g\'ri ekani shundan keyin chiqadi.');return;
     }
     if(mode==='echo'&&now>=tapEnd){rtFinish();return;}
     RT.raf=requestAnimationFrame(tick);
@@ -15604,23 +15615,30 @@ function rtFinish(){
     const d=document.createElement('div');d.className='tp '+(res.marks[j]?'ok':'bad');
     d.style.left=(4+Math.min(1,Math.max(0,(tv-res.shift)/(L.beats*RT.beat)))*92)+'%';tr.appendChild(d);
   });
+  tr.querySelectorAll('[data-ex]').forEach((n,k)=>n.classList.add(res.expHit[k]?'hit':'miss'));
   RT.show=true;
   document.querySelectorAll('#rt-cards .rt-card').forEach((c,i)=>{const T=TOK[RT.pat[i]];c.classList.remove('hide');c.querySelector('.em').textContent=T.em;c.querySelector('b').textContent=T.syl;});
   if(res.stars>0)RT.st+=res.stars;
   RT.sk=res.stars===3?RT.sk+1:0;
   $('rt-st').textContent=RT.st;$('rt-sk').textContent=RT.sk;
   const stars='⭐'.repeat(res.stars)+'☆'.repeat(3-res.stars);
-  if(res.stars===3){rtSetMsg('Ajoyib! Ritm juda aniq! 🎉 '+stars,'Keyingisiga o\'tamizmi?');fanfare();confetti();}
-  else if(res.stars===2){rtSetMsg('Yaxshi! '+stars,res.hits+' / '+RT.ons.length+' zarb to\'g\'ri. Yana bir urinib ko\'r!');ding(true);}
-  else if(res.stars===1){rtSetMsg('Yomon emas! '+stars,'Avval tinglab ol, keyin sanab chal.');ding(false);}
-  else{rtSetMsg('Keling, yana tinglaymiz 🎧 '+stars,res.taps.length?'Zarblar o\'z joyiga tushmadi. «Tinglash» ni bos.':'Baraban chalinmadi. Sanab bo\'lgach barabanni bos!');ding(false);}
+  const tot=RT.ons.length,miss=tot-res.hits;
+  const R=$('rt-res');
+  let cls,verdict,tip;
+  if(res.stars===3){cls='good';verdict='✅ To\'g\'ri! Ritm aniq chalindi';tip='Keyingisiga o\'tishingiz mumkin.';}
+  else if(res.stars===2){cls='mid';verdict='🟡 Deyarli to\'g\'ri';tip='Bir-ikki zarb o\'z joyiga tushmadi. Yana urinib ko\'ring.';}
+  else{cls='bad';verdict='❌ Noto\'g\'ri';tip=res.taps.length?(res.taps.length<tot?'Kamroq zarb chaldingiz. Avval «Tinglash», keyin «Takrorla».':(res.taps.length>tot?'Ko\'proq zarb chaldingiz. Faqat to\'q sariq doirachalar vaqtida bosing.':'Zarblar o\'z vaqtiga tushmadi. Sanab, metronomga qarab bosing.')):'Baraban chalinmadi. Sanab bo\'lgach barabanni bosing.';}
+  R.className='rt-res '+cls;R.style.display='';
+  R.innerHTML='<span class="v">'+verdict+' '+stars+'</span>'+'Kerakli zarb: '+tot+' · Siz chaldingiz: '+res.taps.length+'<br>🟢 To\'g\'ri: '+res.hits+' · ❌ O\'tkazib yuborilgan: '+miss+' · 🔴 Ortiqcha: '+res.extra+'<br><small style="font-weight:600">'+tip+'</small>';
+  if(res.stars===3){rtSetMsg('✅ To\'g\'ri! '+stars,'Ritm aniq takrorlandi.');fanfare();confetti();}
+  else if(res.stars===2){rtSetMsg('🟡 Deyarli to\'g\'ri '+stars,res.hits+' / '+tot+' zarb to\'g\'ri.');ding(true);}
+  else{rtSetMsg('❌ Noto\'g\'ri '+stars,'Yana tinglab, qayta urinib ko\'ring.');ding(false);}
 }
 function rtInit(){
   if(RT.inited)return;RT.inited=true;
   $('rt-listen').onclick=()=>{ac();rtStart('listen');};
   $('rt-echo').onclick=()=>{ac();rtStart('echo');};
   $('rt-next').onclick=()=>{ac();rtNew();};
-  $('rt-eye').onclick=()=>{RT.show=!RT.show;if(RT.state==='idle'||RT.state==='done')rtRender();};
   const pad=$('rt-pad');
   pad.addEventListener('pointerdown',e=>{e.preventDefault();rtTap();});
   document.addEventListener('keydown',e=>{
@@ -15702,7 +15720,9 @@ function gMake(it){
   if(it.img){
     const base=it.img.replace(/\.[a-z]+$/i,'');
     const nm=[it.img];
-    [base,base.toLowerCase(),it.n,it.n.toLowerCase(),base.replace(/\u2018/g,"'"),base.replace(/'/g,'\u2018')].forEach(x=>['jpg','png','jpeg','webp'].forEach(e=>{const u=x+'.'+e;if(nm.indexOf(u)<0)nm.push(u);}));
+    const bs=[base,base.toLowerCase(),it.n,it.n.toLowerCase()];
+    ["'","\u2018","\u2019","\u02BB","\u02BC","`",""].forEach(q=>{const t=base.replace(/['\u2018\u2019\u02BB\u02BC`]/g,q);if(bs.indexOf(t)<0)bs.push(t);});
+    bs.forEach(x=>['jpg','png','jpeg','webp'].forEach(e=>{const u=x+'.'+e;if(nm.indexOf(u)<0)nm.push(u);}));
     const urls=[];nm.forEach(x=>['images/','./'].forEach(d=>urls.push(d+encodeURIComponent(x))));
     let k=0;const im=new Image();im.alt='';im.draggable=false;
     im.onload=()=>{pic.textContent='';pic.appendChild(im);};
