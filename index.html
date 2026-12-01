@@ -243,6 +243,74 @@
 #daily-panel-close{background:none;border:none;color:var(--text,#f5efe0);font-size:20px;cursor:pointer;}
 #daily-panel-body{flex:1;overflow-y:auto;padding:14px;}
 #daily-panel-body .daily-section{position:static;margin-bottom:0;}
+
+  /* ===== Qishki mavsum mavzusi (tugma bilan o'chiriladi) ===== */
+  body.winter{--bg:#0a1322;--bg2:#101c33;--surface:#13203a;--card:#192a48;--purple:#6fa8dc;--border:rgba(160,205,255,0.18);
+    background-image:radial-gradient(ellipse 90% 46% at 50% -14%,rgba(110,170,235,0.30) 0%,transparent 68%),radial-gradient(ellipse 46% 30% at 88% 78%,rgba(255,255,255,0.07) 0%,transparent 62%),radial-gradient(ellipse 40% 26% at 6% 92%,rgba(212,175,106,0.09) 0%,transparent 60%);}
+  body.winter .header{background:linear-gradient(180deg,rgba(120,180,240,0.17) 0%,transparent 100%);}
+  #wt-snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9995;display:none;}
+  body.winter #wt-snow{display:block;}
+  #wt-lights{position:fixed;top:0;left:0;right:0;height:18px;z-index:9996;pointer-events:none;display:none;justify-content:space-around;padding:0 2px;}
+  body.winter #wt-lights{display:flex;}
+  #wt-lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:rgba(255,255,255,0.16);}
+  #wt-lights i{display:block;width:7px;height:11px;margin-top:3px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:currentColor;box-shadow:0 0 8px currentColor;animation:wtTwinkle 1.8s ease-in-out infinite;}
+  @keyframes wtTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+  @keyframes wtSway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+  .wt-strip{display:none;justify-content:center;gap:16px;margin-top:10px;font-size:22px;line-height:1;}
+  body.winter .wt-strip{display:flex;}
+  .wt-strip span{display:inline-block;animation:wtSway 3.2s ease-in-out infinite;}
+  .wt-strip span:nth-child(2){animation-delay:.5s}.wt-strip span:nth-child(3){animation-delay:1s}
+  .wt-strip span:nth-child(4){animation-delay:1.5s}.wt-strip span:nth-child(5){animation-delay:2s}
+  #wt-toggle{position:absolute;top:8px;right:12px;z-index:10;width:34px;height:34px;border-radius:50%;border:1px solid rgba(160,205,255,0.35);background:rgba(120,180,240,0.14);color:#fff;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+  body:not(.winter) #wt-toggle{opacity:.5;}
+  @media (prefers-reduced-motion:reduce){#wt-lights i,.wt-strip span{animation:none}}
+
+  /* qishki mavzu: yon bezaklar va test vaqtida qorsiz rejim */
+  body.wt-quiz #wt-snow{display:none !important;}
+  .wt-side{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:94;pointer-events:none;display:none;font-size:40px;line-height:1;}
+  body.winter .wt-side{display:block;}
+  .wt-left{left:4px;} .wt-right{right:4px;}
+  .wt-santa{display:inline-block;transform-origin:50% 92%;animation:wtSanta 2.4s ease-in-out infinite;}
+  @keyframes wtSanta{0%,100%{transform:translateY(0) rotate(-8deg)}25%{transform:translateY(-7px) rotate(0deg)}50%{transform:translateY(0) rotate(8deg)}75%{transform:translateY(-7px) rotate(0deg)}}
+  .wt-tree{display:inline-block;transform-origin:50% 100%;animation:wtTree 3.4s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(74,222,128,0.35));}
+  @keyframes wtTree{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.07)}}
+  .wt-spark{position:absolute;font-size:14px;line-height:1;animation:wtTwinkle 1.4s ease-in-out infinite;}
+  .wt-right .s1{top:-6px;left:-2px;} .wt-right .s2{top:10px;right:-5px;animation-delay:.7s;} .wt-right .s3{top:-10px;right:8px;animation-delay:.3s;}
+  @media (prefers-reduced-motion:reduce){.wt-santa,.wt-tree,.wt-spark{animation:none}}
+
+  /* to'g'ri javob — qor parchasi */
+  @keyframes wtPop{0%{transform:scale(.2) rotate(-100deg);opacity:0}65%{transform:scale(1.4) rotate(25deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+  body.winter .answer-btn.correct .ans-icon{font-size:16px;display:inline-block;animation:wtPop .55s ease-out both;}
+  @media (prefers-reduced-motion:reduce){body.winter .answer-btn.correct .ans-icon{animation:none}}
+
+  /* ===== Profil: birinchi karta — Yangi yil bezagi ===== */
+  .pr-card.pr-gold{position:relative;padding:28px 14px 16px;border:1px solid rgba(255,255,255,0.22);
+    background:repeating-linear-gradient(-45deg,#e0303f 0 8px,#ffffff 8px 16px) bottom/100% 4px no-repeat,var(--card,#211c3a);
+    box-shadow:0 8px 24px rgba(4,2,12,0.35),0 0 18px rgba(120,180,240,0.18);}
+  /* tepada qor qatlami */
+  .pr-card.pr-gold::after{content:"";position:absolute;left:4px;right:4px;top:-7px;height:15px;pointer-events:none;
+    background:radial-gradient(circle at 13px 8px,#ffffff 7px,transparent 7.6px) 0 0/26px 15px repeat-x,
+      radial-gradient(circle at 0 9px,#e9f3ff 6px,transparent 6.6px) 0 0/26px 15px repeat-x,
+      linear-gradient(#ffffff,#ffffff) 0 7px/100% 5px no-repeat;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,0.25));}
+  /* rasm ustida qorbobo qalpoqchasi */
+  .pr-card.pr-gold .pr-head::before{content:"";position:absolute;left:9px;top:-3px;width:66px;height:47px;z-index:2;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='46' viewBox='0 0 64 46'%3E%3Cpath d='M8 37C9 21 22 8 44 9C50 10 54 15 55 23C56 29 56 34 58 37Z' fill='%23d62839'/%3E%3Cpath d='M15 35C17 22 26 13 38 11C29 17 23 24 22 35Z' fill='%23ef5260' opacity='.65'/%3E%3Crect x='2' y='33' width='60' height='12' rx='6' fill='%23ffffff'/%3E%3Crect x='2' y='40' width='60' height='5' rx='2.5' fill='%23dbe8f7'/%3E%3Ccircle cx='51' cy='9' r='6.5' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-13deg);transform-origin:50% 90%;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));}
+  /* osilib turgan archa sharlari */
+  .pr-card.pr-gold .pr-head::after{content:"";position:absolute;right:10px;top:4px;width:82px;height:42px;pointer-events:none;
+    background:
+      linear-gradient(#e8c97a,#e8c97a) 12px 0/1px 12px no-repeat,
+      linear-gradient(#e8c97a,#e8c97a) 40px 0/1px 22px no-repeat,
+      linear-gradient(#e8c97a,#e8c97a) 66px 0/1px 10px no-repeat,
+      radial-gradient(circle at 35% 30%,#ffb8bf,#e0303f 55%,#8a1220) 4px 12px/17px 17px no-repeat,
+      radial-gradient(circle at 35% 30%,#bfe0ff,#2f7fe0 55%,#14407e) 32px 22px/17px 17px no-repeat,
+      radial-gradient(circle at 35% 30%,#fff3b0,#e8b93a 55%,#8a6410) 58px 10px/17px 17px no-repeat;
+    animation:wtSwing 3.2s ease-in-out infinite;transform-origin:50% 0;}
+  @keyframes wtSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  .pr-card.pr-gold .pr-ava,.pr-card.pr-gold .pr-ava-f{border:3px solid #ffffff;box-shadow:0 0 0 3px #d62839,0 0 16px rgba(214,40,57,0.45);}
+  .pr-card.pr-gold .pr-name{color:var(--accent2,#f2d999);}
+  .pr-card.pr-gold .pr-row{border-top-color:rgba(160,205,255,0.25);}
+  @media (prefers-reduced-motion:reduce){.pr-card.pr-gold .pr-head::after{animation:none}}
 </style>
 <!-- SCREENSHOT VA NUSXA OLISH TAQIQI (admin bundan mustasno) -->
 <style>
@@ -855,6 +923,7 @@ body.gm-board #screen-oyin-guruh .gr-card b{font-size:20px}
   .nq-item.done .nq-opt{cursor:default;pointer-events:none;}
   .nq-opt.correct{background:rgba(76,175,125,0.22);border-color:#4caf7d;color:#a7f3d0;}
   .nq-opt.correct .nq-ico::before{content:'✓';}
+  body.winter .nq-opt.correct .nq-ico::before{content:'❄';color:#e8f4ff;}
   .nq-opt.wrong{background:rgba(224,92,92,0.22);border-color:#e05c5c;color:#fecaca;}
   .nq-opt.wrong .nq-ico::before{content:'✕';}
   .nq-more{display:none;margin-top:9px;padding:8px 10px;background:rgba(255,255,255,0.05);border-radius:8px;}
@@ -6691,7 +6760,7 @@ function renderDailyQuestionCard(q, i, ans) {
     let icon = '';
     if (ans !== undefined) {
       cls += ' disabled';
-      if (isCorrect) { cls += ' correct'; icon = '<span class="ans-icon">✔️</span>'; }
+      if (isCorrect) { cls += ' correct'; icon = '<span class="ans-icon">' + (window.wtOkIcon ? wtOkIcon('✔️') : '✔️') + '</span>'; }
       else if (ans === origIdx && !isCorrect) { cls += ' wrong'; icon = '<span class="ans-icon">❌</span>'; }
     }
     return `<button class="${cls}" onclick="answerDaily(${i},${origIdx})"><span>${q.a[origIdx]}</span>${icon}</button>`;
@@ -7577,7 +7646,7 @@ function renderQuestion() {
         cls+=' disabled';
         if(newIdx===saved.sel)cls+=saved.ok?' correct':' wrong';
         if(newIdx===newCorrect&&!saved.ok)cls+=' correct';
-        if(newIdx===newCorrect) icon='<span class="ans-icon">✔️</span>';
+        if(newIdx===newCorrect) icon='<span class="ans-icon">' + (window.wtOkIcon ? wtOkIcon('✔️') : '✔️') + '</span>';
         else if(newIdx===saved.sel && !saved.ok) icon='<span class="ans-icon">❌</span>';
       }
       return `<button class="${cls}" onclick="selectAnswer(${newIdx},${newCorrect})"><span>${q.a[origIdx]}</span>${icon}</button>`;
@@ -7632,7 +7701,7 @@ function buildReviewHtml(){
       } else if(!a.ok){
         ans+=row('wrong','✕',letters[a.sel],q.a[order[a.sel]]);
       }
-      ans+=row('right','✓',letters[correctNew],q.a[q.correct]);
+      ans+=row('right',(window.wtOkIcon ? wtOkIcon('✓') : '✓'),letters[correctNew],q.a[q.correct]);
       const ex=(q.explain&&String(q.explain).trim())?`<div class="rv-sep"></div><div class="rv-ex"><b>AI izohi:</b> ${fmtEx(q.explain)}</div>`:'';
       const img=q.img?`<img src="${q.img}" style="max-width:100%;border-radius:8px;margin-bottom:10px;">`:'';
       return `<div class="rv-card">
@@ -14164,7 +14233,7 @@ function render(){
     var d=demoData(),nm=[d.u.first_name,d.u.last_name].join(' ');
     box.innerHTML='<button class="back-btn" onclick="showScreen(\'home\')">‹ Orqaga</button>'+
       '<div class="pr-note" style="color:#e0a23c;margin:0 0 8px">Namuna: bu haqiqiy ma\'lumot emas. Telegram ichida o\'zingizning ma\'lumotlaringiz ko\'rinadi. <a href="#" onclick="__profDemo(false);return false" style="color:inherit;text-decoration:underline">Yopish</a></div>'+
-      '<div class="pr-card"><div class="pr-head"><div class="pr-ava-f" style="display:flex">N</div><div><div class="pr-name">'+esc(nm)+'</div><div class="pr-sub">@'+d.u.username+'</div><div class="pr-sub">ID: '+d.id+'</div></div></div>'+
+      '<div class="pr-card pr-gold"><div class="pr-head"><div class="pr-ava-f" style="display:flex">N</div><div><div class="pr-name">'+esc(nm)+'</div><div class="pr-sub">@'+d.u.username+'</div><div class="pr-sub">ID: '+d.id+'</div></div></div>'+
       '<div style="margin-top:10px"><div class="pr-row"><span>Telefon</span><b>'+d.ph+'</b></div></div></div>'+
       subHtml(d.sub,false)+statsHtml(d.st)+'<button class="pr-btn" onclick="openAdminChat()">📩 Adminga murojaat</button>';
     return;
@@ -14178,7 +14247,7 @@ function render(){
     :sharedFlag()?'<div class="pr-row"><span>Telefon</span><b>Botga yuborilgan ✓</b></div>'
     :'<div class="pr-row"><span>Telefon</span><b>Ko\'rsatilmagan</b></div><button class="pr-btn" style="margin-top:4px" onclick="__profPhone()">📱 Raqamni ulashish</button>';
   box.innerHTML='<button class="back-btn" onclick="showScreen(\'home\')">‹ Orqaga</button>'+
-    '<div class="pr-card"><div class="pr-head">'+ava+'<div><div class="pr-name">'+esc(name||'Foydalanuvchi')+'</div>'+
+    '<div class="pr-card pr-gold"><div class="pr-head">'+ava+'<div><div class="pr-name">'+esc(name||'Foydalanuvchi')+'</div>'+
     (u&&u.username?'<div class="pr-sub">@'+esc(u.username)+'</div>':'')+'<div class="pr-sub">ID: '+esc(id||'—')+'</div></div></div>'+
     '<div style="margin-top:10px">'+phoneRow+'</div></div>'+
     '<div id="pr-sub">'+subHtml(subNow,free)+'</div>'+
@@ -15556,7 +15625,7 @@ window.showScreen=showScreen=function(id,push){
     h += '<div class="srch-q">' + hl(q.q) + '</div>';
     if (q.img) h += '<img class="srch-img" loading="lazy" src="' + esc(q.img) + '" alt="">';
     h += '<div class="srch-opts">';
-    a.forEach(function (o, i) { h += '<div class="srch-opt' + (see && i === q.correct ? ' ok' : '') + '">' + (see && i === q.correct ? '✓ ' : '') + hl(o) + '</div>'; });
+    a.forEach(function (o, i) { h += '<div class="srch-opt' + (see && i === q.correct ? ' ok' : '') + '">' + (see && i === q.correct ? (window.wtOkIcon ? wtOkIcon('✓') : '✓') + ' ' : '') + hl(o) + '</div>'; });
     h += '</div>';
     if (see) { if (q.explain) h += '<div class="srch-ex">' + hl(q.explain) + '</div>'; }
     else h += '<div class="srch-lock">🔒 To\'g\'ri javob va izoh — obunachilar uchun. <a onclick="srchLocked()">Batafsil</a></div>';
@@ -16132,5 +16201,113 @@ window.NG={rtEval:evalTaps,rtGen:genPattern,rtOns:onsetsOf};
 })();
 </script>
 
+
+<script>
+window.wtOkIcon=function(d){ return (document.body && document.body.classList.contains('winter')) ? '❄️' : d; };
+(function(){
+  var KEY='mq_winter', on=true;
+  try{ if(localStorage.getItem(KEY)==='off') on=false; }catch(e){}
+  var reduce=false;
+  try{ reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var QUIZ={'screen-quiz':1,'screen-sinf-test':1};
+
+  /* haqiqiy qor parchasi (ingichka olti nurli kristall) — tayyor rasmlar */
+  function sprite(kind){
+    var c=document.createElement('canvas'); c.width=c.height=64;
+    var x=c.getContext('2d');
+    x.translate(32,32); x.strokeStyle='#fff'; x.fillStyle='#fff'; x.lineCap='round'; x.lineWidth=2.1;
+    for(var a=0;a<6;a++){
+      x.save(); x.rotate(a*Math.PI/3);
+      x.beginPath(); x.moveTo(0,0); x.lineTo(0,-28); x.stroke();
+      var br = kind===0 ? [[-12,9],[-20,6]] : kind===1 ? [[-16,11]] : [[-9,6],[-16,8],[-23,5]];
+      for(var q=0;q<br.length;q++){
+        var y=br[q][0], l=br[q][1];
+        x.beginPath(); x.moveTo(0,y); x.lineTo(l*0.82,y-l*0.82); x.moveTo(0,y); x.lineTo(-l*0.82,y-l*0.82); x.stroke();
+      }
+      if(kind===1){ x.beginPath(); x.moveTo(-4,-28); x.lineTo(0,-31); x.lineTo(4,-28); x.stroke(); }
+      x.restore();
+    }
+    if(kind===2){ x.beginPath(); x.arc(0,0,3.2,0,6.2832); x.fill(); }
+    return c;
+  }
+  var SP=[sprite(0),sprite(1),sprite(2)];
+
+  var cv=document.createElement('canvas'); cv.id='wt-snow'; document.body.appendChild(cv);
+  var ctx=cv.getContext('2d'), W=0, H=0, flakes=[], raf=0, inQuiz=false;
+  function mk(){ return {x:Math.random()*W,y:Math.random()*H,z:15+Math.random()*15,s:.35+Math.random()*.8,d:Math.random()*6.28,w:.4+Math.random()*.8,
+                          rot:Math.random()*6.28,rs:(Math.random()-.5)*0.02,k:(Math.random()*3)|0,a:.55+Math.random()*.4}; }
+  function size(){
+    W=window.innerWidth; H=window.innerHeight; cv.width=W; cv.height=H;
+    var n=Math.round(Math.min(46,Math.max(20,W/13)));
+    while(flakes.length<n) flakes.push(mk());
+    flakes.length=n;
+  }
+  function frame(animate){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      if(animate){
+        f.d+=0.012*f.w; f.x+=Math.sin(f.d)*0.5*f.w; f.y+=f.s*(0.6+f.z/30); f.rot+=f.rs;
+        if(f.y>H+20){ f.y=-20; f.x=Math.random()*W; }
+        if(f.x>W+20) f.x=-20; else if(f.x<-20) f.x=W+20;
+      }
+      ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.rot); ctx.globalAlpha=f.a;
+      ctx.drawImage(SP[f.k],-f.z/2,-f.z/2,f.z,f.z);
+      ctx.restore();
+    }
+  }
+  function loop(){ frame(true); raf=requestAnimationFrame(loop); }
+  function snowWanted(){ return on && !inQuiz && !document.hidden; }
+  function sync(){
+    if(snowWanted()){
+      if(!raf){ size(); if(reduce){ frame(false); } else raf=requestAnimationFrame(loop); }
+    } else if(raf){ cancelAnimationFrame(raf); raf=0; ctx.clearRect(0,0,W,H); }
+    else if(ctx && !on){ ctx.clearRect(0,0,W,H); }
+  }
+  window.addEventListener('resize',function(){ if(raf||reduce) size(); });
+  document.addEventListener('visibilitychange',sync);
+
+  /* chiroqchalar */
+  var lights=document.createElement('div'); lights.id='wt-lights';
+  var cols=['#ff4d5e','#ffd166','#4ade80','#60a5fa'];
+  for(var j=0;j<20;j++){ var b=document.createElement('i'); b.style.color=cols[j%4]; b.style.animationDelay=(j%5)*0.35+'s'; lights.appendChild(b); }
+  document.body.appendChild(lights);
+
+  /* ikki chetda qorbobo va archa */
+  var L=document.createElement('div'); L.className='wt-side wt-left'; L.innerHTML='<span class="wt-santa">🎅</span>';
+  var R=document.createElement('div'); R.className='wt-side wt-right'; R.innerHTML='<span class="wt-tree">🎄</span><b class="wt-spark s1">✨</b><b class="wt-spark s2">✨</b><b class="wt-spark s3">✨</b>';
+  document.body.appendChild(L); document.body.appendChild(R);
+
+  /* bosh sahifa bezagi va tugma */
+  var p=document.querySelector('#screen-home .header > p');
+  if(p){
+    var strip=document.createElement('div'); strip.className='wt-strip';
+    strip.innerHTML='<span>🎄</span><span>⛄</span><span>🎅</span><span>🎁</span><span>❄️</span>';
+    p.parentNode.insertBefore(strip,p.nextSibling);
+  }
+  var holder=document.querySelector('#screen-home > div');
+  var btn=document.createElement('button'); btn.id='wt-toggle'; btn.type='button'; btn.textContent='❄️';
+  btn.setAttribute('aria-label','Qishki mavzuni yoqish yoki o‘chirish');
+  if(holder) holder.appendChild(btn);
+
+  /* test ochilganda qor to'xtaydi */
+  function checkScreen(){
+    var a=document.querySelector('.screen.active');
+    var q=!!(a && QUIZ[a.id]);
+    if(q!==inQuiz){ inQuiz=q; document.body.classList.toggle('wt-quiz',q); sync(); }
+  }
+  var mo=new MutationObserver(checkScreen);
+  var scr=document.querySelectorAll('.screen');
+  for(var m=0;m<scr.length;m++) mo.observe(scr[m],{attributes:true,attributeFilter:['class']});
+
+  function apply(){ document.body.classList.toggle('winter',on); checkScreen(); sync(); }
+  btn.addEventListener('click',function(){
+    on=!on;
+    try{ localStorage.setItem(KEY,on?'on':'off'); }catch(e){}
+    apply();
+  });
+  apply();
+})();
+</script>
 </body>
 </html>
