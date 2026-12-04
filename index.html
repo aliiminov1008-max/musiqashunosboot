@@ -284,7 +284,7 @@
   @media (prefers-reduced-motion:reduce){body.winter .answer-btn.correct .ans-icon{animation:none}}
 
   /* ===== Profil: birinchi karta — Yangi yil bezagi ===== */
-  .pr-card.pr-gold{position:relative;padding:28px 14px 16px;border:1px solid rgba(255,255,255,0.22);
+  .pr-card.pr-gold{position:relative;padding:40px 14px 16px;border:1px solid rgba(255,255,255,0.22);
     background:repeating-linear-gradient(-45deg,#e0303f 0 8px,#ffffff 8px 16px) bottom/100% 4px no-repeat,var(--card,#211c3a);
     box-shadow:0 8px 24px rgba(4,2,12,0.35),0 0 18px rgba(120,180,240,0.18);}
   /* tepada qor qatlami */
@@ -294,7 +294,7 @@
       linear-gradient(#ffffff,#ffffff) 0 7px/100% 5px no-repeat;
     filter:drop-shadow(0 2px 3px rgba(0,0,0,0.25));}
   /* rasm ustida qorbobo qalpoqchasi */
-  .pr-card.pr-gold .pr-head::before{content:"";position:absolute;left:9px;top:-3px;width:66px;height:47px;z-index:2;pointer-events:none;
+  .pr-card.pr-gold .pr-head::before{content:"";position:absolute;left:9px;top:5px;width:66px;height:47px;z-index:2;pointer-events:none;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='46' viewBox='0 0 64 46'%3E%3Cpath d='M8 37C9 21 22 8 44 9C50 10 54 15 55 23C56 29 56 34 58 37Z' fill='%23d62839'/%3E%3Cpath d='M15 35C17 22 26 13 38 11C29 17 23 24 22 35Z' fill='%23ef5260' opacity='.65'/%3E%3Crect x='2' y='33' width='60' height='12' rx='6' fill='%23ffffff'/%3E%3Crect x='2' y='40' width='60' height='5' rx='2.5' fill='%23dbe8f7'/%3E%3Ccircle cx='51' cy='9' r='6.5' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-13deg);transform-origin:50% 90%;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));}
   /* osilib turgan archa sharlari */
   .pr-card.pr-gold .pr-head::after{content:"";position:absolute;right:10px;top:4px;width:82px;height:42px;pointer-events:none;
@@ -1819,12 +1819,21 @@ body.gm-board #screen-oyin-guruh .gr-card b{font-size:20px}
       <p>Variantni tanlang</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
         <div onclick="startQuiz('mtt2021v1',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">1-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v2',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">2-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v3',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">3-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v4',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">4-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">10 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v5',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">5-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqa tinglash va musiqiy-ritmik harakatlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">35 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v6',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">6-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Qo‘shiq aytish va musiqiy ta’limiy o‘yinlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v7',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">7-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Bolalar cholg‘u asboblari bilan tanishtirish</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">24 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v2',null)" style="background:linear-gradient(135deg,#1a2a47,#2980b9);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">2-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v3',null)" style="background:linear-gradient(135deg,#1a472a,#2ecc71);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">3-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v4',null)" style="background:linear-gradient(135deg,#472a1a,#c97b29);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">4-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v5',null)" style="background:linear-gradient(135deg,#3a1a4a,#a03ae0);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">5-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqa tinglash va musiqiy-ritmik harakatlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">35 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v6',null)" style="background:linear-gradient(135deg,#1a3a4a,#3ac9c0);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">6-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Qo‘shiq aytish va musiqiy ta’limiy o‘yinlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v7',null)" style="background:linear-gradient(135deg,#4a3a1a,#e0a83a);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">7-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Bolalar cholg‘u asboblari bilan tanishtirish</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v8',null)" style="background:linear-gradient(135deg,#4a1a1a,#e74c3c);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">8-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqa tinglash</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">24 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v9',null)" style="background:linear-gradient(135deg,#1a2a47,#5b8def);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">9-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqiy qobiliyat, bayramlar va repertuar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">12 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v10',null)" style="background:linear-gradient(135deg,#1a472a,#7bd957);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">10-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqiy-ritmik harakatlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">12 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v11',null)" style="background:linear-gradient(135deg,#4a2a1a,#e67e22);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">11-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Raqs</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">20 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v12',null)" style="background:linear-gradient(135deg,#3a1a4a,#c26be0);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">12-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Qo‘shiq aytish</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">20 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v14',null)" style="background:linear-gradient(135deg,#4a3a1a,#f1c40f);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">13-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqiy-ta’limiy o‘yin va musiqaga oid ma’lumotlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">18 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v15',null)" style="background:linear-gradient(135deg,#4a1a3a,#ff6fa5);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">14-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">O‘quv yili oxirida bola …</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">16 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v16',null)" style="background:linear-gradient(135deg,#2a2a4a,#8e9bff);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">15-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Davlat talablari asosida musiqiy qobiliyatlarni rivojlantirish</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">18 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v17',null)" style="background:linear-gradient(135deg,#1d4d3a,#f2b134);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">16-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">«Utochka» («O‘rdak») o‘yini</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">29 ta savol</div></div>
       </div>
     </div>
   </div>
@@ -6834,7 +6843,7 @@ function answerDaily(qIdx, chosenOrigIdx) {
 }
 
 function startQuiz(type, key) {
-  if (/^mtt2021v[1-7]$/.test(type) && !({mtt2021v1:mtt2021V1Questions,mtt2021v2:mtt2021V2Questions,mtt2021v3:mtt2021V3Questions,mtt2021v4:mtt2021V4Questions,mtt2021v5:mtt2021V5Questions,mtt2021v6:mtt2021V6Questions,mtt2021v7:mtt2021V7Questions})[type].length) {
+  if (/^mtt2021v([1-9]|1[0-7])$/.test(type) && !(({mtt2021v1:mtt2021V1Questions,mtt2021v2:mtt2021V2Questions,mtt2021v3:mtt2021V3Questions,mtt2021v4:mtt2021V4Questions,mtt2021v5:mtt2021V5Questions,mtt2021v6:mtt2021V6Questions,mtt2021v7:mtt2021V7Questions})[type] || mtt2021Extra[type] || []).length) {
     try { window.Telegram.WebApp.showAlert("Savollar tez orada qo'shiladi"); } catch (e) { alert("Savollar tez orada qo'shiladi"); }
     return;
   }
@@ -7082,9 +7091,11 @@ function _doStartQuiz(type, key) {
     currentQuizTitle = 'Imtixon — Atestatsiya uchun (5)';
   } else if (type === 'sertifikat1') {
     currentQuizTitle = 'Milliy sertifikat — 1-variant';
-  } else if (/^mtt2021v[1-7]$/.test(type)) {
+  } else if (/^mtt2021v([1-9]|1[0-7])$/.test(type)) {
     var _mttNames = {5:"Musiqa tinglash va musiqiy-ritmik harakatlar",6:"Qo‘shiq aytish va musiqiy ta’limiy o‘yinlar",7:"Bolalar cholg‘u asboblari bilan tanishtirish"};
-    currentQuizTitle = 'MTT da musiqa 2021 — ' + type.slice(-1) + '-variant' + (_mttNames[type.slice(-1)] ? ' (' + _mttNames[type.slice(-1)] + ')' : '');
+    var _mttN = parseInt(type.slice(8), 10);
+    if (_mttN >= 8) currentQuizTitle = 'MTT da musiqa 2021 — ' + mtt2021ExtraNames[type];
+    else currentQuizTitle = 'MTT da musiqa 2021 — ' + _mttN + '-variant' + (_mttNames[_mttN] ? ' (' + _mttNames[_mttN] + ')' : '');
   } else if (type === 'mttmusiqa1') {
     currentQuizTitle = 'MTT - Musiqa — 1-variant';
   } else if (type === 'mttmusiqa2') {
@@ -7158,7 +7169,7 @@ function _doStartQuiz(type, key) {
   } else {
     currentQuizTitle = '';
   }
-  const pool = type==='bilet' ? buildBiletPool(key) : type==='bilet_mtt' ? buildBiletPoolMTT(key) : type==='mttatt1' ? shuffle(mttAtt1Questions.map(function (q) { return Object.assign({}, q); })) : type==='mttatt2' ? shuffle(mttAtt2Questions.map(function (q) { return Object.assign({}, q); })) : type==='mttatt3' ? shuffle(mttAtt3Questions.map(function (q) { return Object.assign({}, q); })) : type==='mttatt4' ? shuffle(mttAtt4Questions.map(function (q) { return Object.assign({}, q); })) : /^mttmet[1-6]$/.test(type) ? shuffle([...mttMetPool(type)]) : type==='imtixonMilliy' ? shuffle([...imtixonMilliy2026Questions]) : type==='imtixonBahorgi' ? shuffle([...imtixonBahorgi1Questions]) : type==='imtixonKuzgi3' ? shuffle([...imtixonKuzgi3Questions]) : type==='imtixonKuzgi2' ? shuffle([...imtixonKuzgi2Questions]) : type==='imtixonKuzgi' ? shuffle([...imtixonKuzgi1Questions]) : (type==='general' ? buildGeneralPool() : (type==='adabiyot' ? shuffle([...adabiyotQuestions]) : (type==='adabiyot_uzbek2' ? shuffle([...uzbekAdabiyot2Questions]) : (type==='adabiyot_uzbek3' ? shuffle([...uzbekAdabiyot3Questions]) : (type==='adabiyot_uzbek4' ? shuffle([...uzbekAdabiyot4Questions]) : (type==='adabiyot_uzbek5' ? shuffle([...uzbekAdabiyot5Questions]) : (type==='adabiyot_uzbek6' ? shuffle([...uzbekAdabiyot6Questions]) : (type==='adabiyot_uzbek7' ? shuffle([...uzbekAdabiyot7Questions]) : (type==='adabiyot_uzbek8' ? shuffle([...uzbekAdabiyot8Questions]) : (type==='adabiyot_uzbek9' ? shuffle([...uzbekAdabiyot9Questions]) : (type==='adabiyot_uzbek10' ? shuffle([...uzbekAdabiyot10Questions]) : (type==='adabiyot_uzbek11' ? shuffle([...uzbekAdabiyot11Questions]) : (type==='adabiyot_uzbek12' ? shuffle([...uzbekAdabiyot12Questions]) : (type==='adabiyot_uzbek13' ? shuffle([...uzbekAdabiyot13Questions]) : (type==='adabiyot_uzbek14' ? shuffle([...uzbekAdabiyot14Questions]) : (type==='adabiyot_uzbek15' ? shuffle([...uzbekAdabiyot15Questions]) : (type==='adabiyot_uzbek16' ? shuffle([...uzbekAdabiyot16Questions]) : (type==='adabiyot_uzbek17' ? shuffle([...uzbekAdabiyot17Questions]) : (type==='adabiyot_uzbek18' ? shuffle([...uzbekAdabiyot18Questions]) : (type==='adabiyot_uzbek19' ? shuffle([...uzbekAdabiyot19Questions]) : (type==='adabiyot_uzbek20' ? shuffle([...uzbekAdabiyot20Questions]) : (type==='adabiyot_uzbek_tt' ? shuffle([...tayanchTushunchalarQuestions]) : (type==='kompozitorlar1' ? shuffle([...kompozitorlar1Questions]) : (type==='kompozitorlar2' ? shuffle([...kompozitorlar2Questions]) : (type==='kompozitorlar3' ? shuffle([...kompozitorlar3Questions]) : (type==='kompozitorlar4' ? shuffle([...kompozitorlar4Questions]) : (type==='jahon_v1' ? shuffle([...jahonV1Questions]) : (type==='jahon_v2' ? shuffle([...jahonV2Questions]) : (type==='jahon_v3' ? shuffle([...jahonV3Questions]) : (type==='jahon_v4' ? shuffle([...jahonV4Questions]) : (type==='jahon_v5' ? shuffle([...jahonV5Questions]) : (type==='jahon_v6' ? shuffle([...jahonV6Questions]) : (type==='jahon_v7' ? shuffle([...jahonV7Questions]) : (type==='jahon_v8' ? shuffle([...jahonV8Questions]) : (type==='jahon_v9' ? shuffle([...jahonV9Questions]) : (type==='jahon_v10' ? shuffle([...jahonV10Questions]) : (type==='jahon_v11' ? shuffle([...jahonV11Questions]) : (type==='jahon_v12' ? shuffle([...jahonV12Questions]) : (type==='jahon_v13' ? shuffle([...jahonV13Questions]) : (type==='jahon_v14' ? shuffle([...jahonV14Questions]) : (type==='jahon_v15' ? shuffle([...jahonV15Questions]) : ((type==='jahon_v17' ? shuffle([...jahonV17Questions]) : (type==='jahon_v18' ? shuffle([...jahonV18Questions]) : (type==='jahon_v19' ? shuffle([...jahonV19Questions]) : (type==='jahon_v20' ? shuffle([...jahonV20Questions]) : (type==='jahon_v21' ? shuffle([...jahonV21Questions]) : (type==='jahon_v22' ? shuffle([...jahonV22Questions]) : (type==='jahon_v23' ? shuffle([...jahonV23Questions]) : (type==='jahon_v24' ? shuffle([...jahonV24Questions]) : (type==='jahon_v25' ? shuffle([...jahonV25Questions]) : (type==='jahon_v_tt' ? shuffle([...tayanchTushunchalarQuestions]) : (type==='intervals' ? intervalsQuestions : (type==='intervals2' ? intervalsQuestions2 : (type==='intervals3' ? intervalsQuestions3 : (type==='intervals4' ? intervalsQuestions4 : (type==='intervals5' ? intervalsQuestions5 : (type==='intervals6' ? intervalsQuestions6 : (type==='theory' ? nazariyaQuestions : (type==='theory1' ? nazariya2Questions : (type==='theory2' ? nazariya3Questions : (type==='theory3' ? nazariya4Questions : (type==='theory4' ? nazariya5Questions : (type==='theory5' ? nazariya6Questions : (type==='theory6' ? nazariya7Questions : (type==='theory7' ? nazariya8Questions : (type==='theory8' ? nazariya9Questions : (type==='theory9' ? nazariya10Questions : (type==='theory10' ? nazariya11Questions : (type==='shakl1' ? musiqiyShaklQuestions : (type==='shakl2' ? musiqiyShakl2Questions : (type==='shakl3' ? musiqiyShakl3Questions : (type==='shakl4' ? musiqiyShakl4Questions : (type==='shakl5' ? musiqiyShakl5Questions : (type==='kasb1' ? kasb1Questions : (type==='kasb2' ? kasb2Questions : (type==='kasb3' ? kasb3Questions : (type==='kasb4' ? kasb4Questions : (type==='kasb5' ? kasb5Questions : (type==='kasb6' ? kasb6Questions : (type==='kasb7' ? kasb7Questions : (type==='kasb8' ? kasb8Questions : (type==='imtixon1' ? imtixon1Questions : (type==='imtixon2' ? imtixon2Questions : (type==='imtixon3' ? imtixon3Questions : (type==='imtixon4' ? imtixon4Questions : type==='imtixon5' ? imtixon5Questions : type==='imtixon6' ? imtixon6Questions : type==='imtixon7' ? imtixon7Questions : type==='imtixon8' ? imtixon8Questions : (type==='sertifikat1' ? milliySertifikat1Questions : (type==='mttmusiqa1' ? mttMusiqa1Questions : (type==='mttmusiqa2' ? mttMusiqa2Questions : (type==='mttmusiqa3' ? mttMusiqa3Questions : (type==='mttmusiqa4' ? mttMusiqa4Questions : (type==='mttmusiqa5' ? mttMusiqa5Questions : (type==='mttmusiqa6' ? mttMusiqa6Questions : (type==='mttmusiqa7' ? mttMusiqa7Questions : (type==='mttmusiqa8' ? mttMusiqa8Questions : (type==='mttmusiqa9' ? mttMusiqa9Questions : (type==='metodika_v1' ? metodikaV1Questions : (type==='metodika_v2' ? metodikaV2Questions : (type==='metodika_v3' ? metodikaV3Questions : (type==='metodika_v4' ? metodikaV4Questions : (type==='metodika_v5' ? metodikaV5Questions : (type==='ilkqadam1' ? ilkQadam1Questions : (type==='ilkqadam2' ? ilkQadam2Questions : (type==='ilkqadam3' ? ilkQadam3Questions : (type==='ilkqadam4' ? ilkQadam4Questions : (type==='ilkqadam5' ? ilkQadam5Questions : (type==='ilkqadam6' ? ilkQadam6Questions : (type==='nashr3v-1' ? nashr3V1Questions : (type==='nashr3v-2' ? nashr3V2Questions : (type==='nashr3v-3' ? nashr3V3Questions : (type==='nashr3v-4' ? nashr3V4Questions : (type==='nashr3v-5' ? nashr3V5Questions : (type==='nashr3v-6' ? nashr3V6Questions : (type==='nashr3v-7' ? nashr3V7Questions : (type==='nashr3v-8' ? nashr3V8Questions : (type==='nashr3v-9' ? nashr3V9Questions : (type==='nashr3v-10' ? nashr3V10Questions : (type==='nashr3v-11' ? nashr3V11Questions : (type==='mtt2021v1' ? mtt2021V1Questions : (type==='mtt2021v2' ? mtt2021V2Questions : (type==='mtt2021v3' ? mtt2021V3Questions : (type==='mtt2021v4' ? mtt2021V4Questions : (type==='mtt2021v5' ? mtt2021V5Questions : (type==='mtt2021v6' ? mtt2021V6Questions : (type==='mtt2021v7' ? mtt2021V7Questions : (sinfTests[key] && sinfTests[key].length > 0 ? sinfTests[key] : []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+  const pool = type==='bilet' ? buildBiletPool(key) : type==='bilet_mtt' ? buildBiletPoolMTT(key) : type==='mttatt1' ? shuffle(mttAtt1Questions.map(function (q) { return Object.assign({}, q); })) : type==='mttatt2' ? shuffle(mttAtt2Questions.map(function (q) { return Object.assign({}, q); })) : type==='mttatt3' ? shuffle(mttAtt3Questions.map(function (q) { return Object.assign({}, q); })) : type==='mttatt4' ? shuffle(mttAtt4Questions.map(function (q) { return Object.assign({}, q); })) : /^mttmet[1-6]$/.test(type) ? shuffle([...mttMetPool(type)]) : type==='imtixonMilliy' ? shuffle([...imtixonMilliy2026Questions]) : type==='imtixonBahorgi' ? shuffle([...imtixonBahorgi1Questions]) : type==='imtixonKuzgi3' ? shuffle([...imtixonKuzgi3Questions]) : type==='imtixonKuzgi2' ? shuffle([...imtixonKuzgi2Questions]) : type==='imtixonKuzgi' ? shuffle([...imtixonKuzgi1Questions]) : (type==='general' ? buildGeneralPool() : (type==='adabiyot' ? shuffle([...adabiyotQuestions]) : (type==='adabiyot_uzbek2' ? shuffle([...uzbekAdabiyot2Questions]) : (type==='adabiyot_uzbek3' ? shuffle([...uzbekAdabiyot3Questions]) : (type==='adabiyot_uzbek4' ? shuffle([...uzbekAdabiyot4Questions]) : (type==='adabiyot_uzbek5' ? shuffle([...uzbekAdabiyot5Questions]) : (type==='adabiyot_uzbek6' ? shuffle([...uzbekAdabiyot6Questions]) : (type==='adabiyot_uzbek7' ? shuffle([...uzbekAdabiyot7Questions]) : (type==='adabiyot_uzbek8' ? shuffle([...uzbekAdabiyot8Questions]) : (type==='adabiyot_uzbek9' ? shuffle([...uzbekAdabiyot9Questions]) : (type==='adabiyot_uzbek10' ? shuffle([...uzbekAdabiyot10Questions]) : (type==='adabiyot_uzbek11' ? shuffle([...uzbekAdabiyot11Questions]) : (type==='adabiyot_uzbek12' ? shuffle([...uzbekAdabiyot12Questions]) : (type==='adabiyot_uzbek13' ? shuffle([...uzbekAdabiyot13Questions]) : (type==='adabiyot_uzbek14' ? shuffle([...uzbekAdabiyot14Questions]) : (type==='adabiyot_uzbek15' ? shuffle([...uzbekAdabiyot15Questions]) : (type==='adabiyot_uzbek16' ? shuffle([...uzbekAdabiyot16Questions]) : (type==='adabiyot_uzbek17' ? shuffle([...uzbekAdabiyot17Questions]) : (type==='adabiyot_uzbek18' ? shuffle([...uzbekAdabiyot18Questions]) : (type==='adabiyot_uzbek19' ? shuffle([...uzbekAdabiyot19Questions]) : (type==='adabiyot_uzbek20' ? shuffle([...uzbekAdabiyot20Questions]) : (type==='adabiyot_uzbek_tt' ? shuffle([...tayanchTushunchalarQuestions]) : (type==='kompozitorlar1' ? shuffle([...kompozitorlar1Questions]) : (type==='kompozitorlar2' ? shuffle([...kompozitorlar2Questions]) : (type==='kompozitorlar3' ? shuffle([...kompozitorlar3Questions]) : (type==='kompozitorlar4' ? shuffle([...kompozitorlar4Questions]) : (type==='jahon_v1' ? shuffle([...jahonV1Questions]) : (type==='jahon_v2' ? shuffle([...jahonV2Questions]) : (type==='jahon_v3' ? shuffle([...jahonV3Questions]) : (type==='jahon_v4' ? shuffle([...jahonV4Questions]) : (type==='jahon_v5' ? shuffle([...jahonV5Questions]) : (type==='jahon_v6' ? shuffle([...jahonV6Questions]) : (type==='jahon_v7' ? shuffle([...jahonV7Questions]) : (type==='jahon_v8' ? shuffle([...jahonV8Questions]) : (type==='jahon_v9' ? shuffle([...jahonV9Questions]) : (type==='jahon_v10' ? shuffle([...jahonV10Questions]) : (type==='jahon_v11' ? shuffle([...jahonV11Questions]) : (type==='jahon_v12' ? shuffle([...jahonV12Questions]) : (type==='jahon_v13' ? shuffle([...jahonV13Questions]) : (type==='jahon_v14' ? shuffle([...jahonV14Questions]) : (type==='jahon_v15' ? shuffle([...jahonV15Questions]) : ((type==='jahon_v17' ? shuffle([...jahonV17Questions]) : (type==='jahon_v18' ? shuffle([...jahonV18Questions]) : (type==='jahon_v19' ? shuffle([...jahonV19Questions]) : (type==='jahon_v20' ? shuffle([...jahonV20Questions]) : (type==='jahon_v21' ? shuffle([...jahonV21Questions]) : (type==='jahon_v22' ? shuffle([...jahonV22Questions]) : (type==='jahon_v23' ? shuffle([...jahonV23Questions]) : (type==='jahon_v24' ? shuffle([...jahonV24Questions]) : (type==='jahon_v25' ? shuffle([...jahonV25Questions]) : (type==='jahon_v_tt' ? shuffle([...tayanchTushunchalarQuestions]) : (type==='intervals' ? intervalsQuestions : (type==='intervals2' ? intervalsQuestions2 : (type==='intervals3' ? intervalsQuestions3 : (type==='intervals4' ? intervalsQuestions4 : (type==='intervals5' ? intervalsQuestions5 : (type==='intervals6' ? intervalsQuestions6 : (type==='theory' ? nazariyaQuestions : (type==='theory1' ? nazariya2Questions : (type==='theory2' ? nazariya3Questions : (type==='theory3' ? nazariya4Questions : (type==='theory4' ? nazariya5Questions : (type==='theory5' ? nazariya6Questions : (type==='theory6' ? nazariya7Questions : (type==='theory7' ? nazariya8Questions : (type==='theory8' ? nazariya9Questions : (type==='theory9' ? nazariya10Questions : (type==='theory10' ? nazariya11Questions : (type==='shakl1' ? musiqiyShaklQuestions : (type==='shakl2' ? musiqiyShakl2Questions : (type==='shakl3' ? musiqiyShakl3Questions : (type==='shakl4' ? musiqiyShakl4Questions : (type==='shakl5' ? musiqiyShakl5Questions : (type==='kasb1' ? kasb1Questions : (type==='kasb2' ? kasb2Questions : (type==='kasb3' ? kasb3Questions : (type==='kasb4' ? kasb4Questions : (type==='kasb5' ? kasb5Questions : (type==='kasb6' ? kasb6Questions : (type==='kasb7' ? kasb7Questions : (type==='kasb8' ? kasb8Questions : (type==='imtixon1' ? imtixon1Questions : (type==='imtixon2' ? imtixon2Questions : (type==='imtixon3' ? imtixon3Questions : (type==='imtixon4' ? imtixon4Questions : type==='imtixon5' ? imtixon5Questions : type==='imtixon6' ? imtixon6Questions : type==='imtixon7' ? imtixon7Questions : type==='imtixon8' ? imtixon8Questions : (type==='sertifikat1' ? milliySertifikat1Questions : (type==='mttmusiqa1' ? mttMusiqa1Questions : (type==='mttmusiqa2' ? mttMusiqa2Questions : (type==='mttmusiqa3' ? mttMusiqa3Questions : (type==='mttmusiqa4' ? mttMusiqa4Questions : (type==='mttmusiqa5' ? mttMusiqa5Questions : (type==='mttmusiqa6' ? mttMusiqa6Questions : (type==='mttmusiqa7' ? mttMusiqa7Questions : (type==='mttmusiqa8' ? mttMusiqa8Questions : (type==='mttmusiqa9' ? mttMusiqa9Questions : (type==='metodika_v1' ? metodikaV1Questions : (type==='metodika_v2' ? metodikaV2Questions : (type==='metodika_v3' ? metodikaV3Questions : (type==='metodika_v4' ? metodikaV4Questions : (type==='metodika_v5' ? metodikaV5Questions : (type==='ilkqadam1' ? ilkQadam1Questions : (type==='ilkqadam2' ? ilkQadam2Questions : (type==='ilkqadam3' ? ilkQadam3Questions : (type==='ilkqadam4' ? ilkQadam4Questions : (type==='ilkqadam5' ? ilkQadam5Questions : (type==='ilkqadam6' ? ilkQadam6Questions : (type==='nashr3v-1' ? nashr3V1Questions : (type==='nashr3v-2' ? nashr3V2Questions : (type==='nashr3v-3' ? nashr3V3Questions : (type==='nashr3v-4' ? nashr3V4Questions : (type==='nashr3v-5' ? nashr3V5Questions : (type==='nashr3v-6' ? nashr3V6Questions : (type==='nashr3v-7' ? nashr3V7Questions : (type==='nashr3v-8' ? nashr3V8Questions : (type==='nashr3v-9' ? nashr3V9Questions : (type==='nashr3v-10' ? nashr3V10Questions : (type==='nashr3v-11' ? nashr3V11Questions : (type==='mtt2021v1' ? mtt2021V1Questions : (type==='mtt2021v2' ? mtt2021V2Questions : (type==='mtt2021v3' ? mtt2021V3Questions : (type==='mtt2021v4' ? mtt2021V4Questions : (type==='mtt2021v5' ? mtt2021V5Questions : (type==='mtt2021v6' ? mtt2021V6Questions : (type==='mtt2021v7' ? mtt2021V7Questions : (mtt2021Extra[type] ? mtt2021Extra[type] : (sinfTests[key] && sinfTests[key].length > 0 ? sinfTests[key] : [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
 
   quizQuestions = shuffle([...pool]);
   currentQ=0; score=0; answered=false;
@@ -7617,7 +7628,7 @@ function formatQuestion(text, numLeft) {
     const leftCol = letterLines.map(l => `<p>${l}</p>`).join('');
     const rightCol = numberLines.map(l => `<p>${l}</p>`).join('');
     const colL = `<div class="moslashtirish-col">
-        <p class="moslashtirish-title">&#9632; A — ${String.fromCharCode(64+letterLines.length)}</p>
+        <p class="moslashtirish-title">&#9632; A — ${letterLines[letterLines.length-1].charAt(0)}</p>
         ${leftCol}
       </div>`;
     const colR = `<div class="moslashtirish-col">
@@ -7923,6 +7934,9 @@ const navStack = ['home'];
 const tg = window.Telegram?.WebApp;
 
 function goBack() {
+  // Qidiruv oynasi ochiq bo'lsa — orqaga tugmasi uni yopib, asosiy ekranda qoldirsin
+  const srchOv = document.getElementById('srch-overlay');
+  if (srchOv && srchOv.classList.contains('on') && typeof window.srchClose === 'function') { window.srchClose(); return; }
   // Agar "obuna" popup ochiq bo'lsa — orqaga tugmasi avval shuni yopsin,
   // orqadagi ekranni o'zgartirmasin
   const grpGate = document.getElementById('grp-gate');
@@ -7951,6 +7965,11 @@ try {
 // Android system "orqaga" tugmasi uchun ham qo'llab-quvvatlash
 history.replaceState({idx: 0}, '', '');
 window.addEventListener('popstate', function(e) {
+  // srchClose() o'zi chaqirgan history.back() — e'tiborga olmaymiz
+  if (window.__srchSkipPop) { window.__srchSkipPop = 0; return; }
+  // Qidiruv oynasi ochiq: tizim "orqaga" harakati faqat uni yopadi (history yozuvi allaqachon olingan)
+  const srchOv = document.getElementById('srch-overlay');
+  if (srchOv && srchOv.classList.contains('on') && typeof window.srchClose === 'function') { window.srchClose('pop'); return; }
   goBack();
   // Stack bo'sh bo'lmasa history ni yana push qilib turuvchi
   if(navStack.length > 1) {
@@ -9776,6 +9795,26 @@ const mtt2021V4Questions = [
   {q:"Tinglash uchun berilgan asarlarni guruhlari bilan moslashtiring.\n1) O‘rta guruh\n2) Kichik guruh\n3) Katta guruh\nA) Vatanginam, O‘zbekiston jannat, Kapalak va kamalak, Bulbulcha\nB) Uchavering turnalar, Binafsha, Qo‘g‘irchog‘im, Bizning ko‘cha\nD) O‘zbekiston mustaqil, Oppoq qor, Parvoz, Allayo alla", a:["1-B, 2-D, 3-A", "1-D, 2-B, 3-A", "1-B, 2-A, 3-D", "1-A, 2-D, 3-B"], correct:0, explain:"✅ To‘g‘ri javob: 1-B, 2-D, 3-A.<br><br>📖 <b>Tinglash uchun berilgan asarlar:</b><br>• <b>O‘rta guruh:</b> «Uchavering turnalar», «Binafsha», «Qo‘g‘irchog‘im», «Bizning ko‘cha».<br>• <b>Kichik guruh:</b> «O‘zbekiston mustaqil», «Oppoq qor», «Parvoz», «Allayo alla».<br>• <b>Katta guruh:</b> «Vatanginam», «O‘zbekiston jannat», «Kapalak va kamalak», «Bulbulcha».<br><br>❌ 1-D, 2-B, 3-A — noto‘g‘ri. O‘rta va kichik guruh asarlari almashtirib yuborilgan.<br>❌ 1-B, 2-A, 3-D — noto‘g‘ri. Kichik va katta guruh asarlari almashtirib yuborilgan.<br>❌ 1-A, 2-D, 3-B — noto‘g‘ri. A — katta guruh, B — o‘rta guruh asarlari; ular o‘rta va katta guruhlarga teskari moslashtirilgan."},
   {q:"«Tasmalar bilan raqs» raqsini taktlari bilan moslashtiring.\n1) 1–2-taktlar\n2) 3–4-taktlar\n3) 5–6-taktlar\nA) 3–4 taktlardagi harakatlar qaytariladi\nB) Lentani yuqoriga va pastga qaratib siltab, uni yana pastga tushiradilar\nD) Lentalar bilan yuqoriga «qanot qoqib», har tarafga chopib, tarqaladilar\nE) Bolalar o‘ng qo‘llarida lenta ushlab, saf tortadilar", img:"images/Tasma.jpg", numLeft:true, a:["1-A, 2-B, 3-E", "1-E, 2-A, 3-B", "1-E, 2-B, 3-A", "1-E, 2-D, 3-A"], correct:2, explain:"✅ To‘g‘ri javob: 1-E, 2-B, 3-A.<br><br>📖 <b>«Tasmalar bilan raqs»:</b><br>• <b>1–2-taktlar:</b> bolalar o‘ng qo‘llarida lenta ushlab, saf tortadilar.<br>• <b>3–4-taktlar:</b> lentani yuqoriga va pastga qaratib siltab, uni yana pastga tushiradilar.<br>• <b>5–6-taktlar:</b> 3–4 taktlardagi harakatlar qaytariladi.<br>• <b>7–10-taktlar:</b> o‘z joyida aylanadilar.<br>• <b>11–18-taktlar:</b> 3–10 taktlarda bajarilgan barcha harakatlar qaytariladi.<br>• <b>19–26-taktlar:</b> lentalar bilan yuqoriga «qanot qoqib», har tarafga chopib, tarqaladilar."},
   {q:"«Tasmalar bilan raqs» raqsini taktlari bilan moslashtiring.\n1) 7–10-taktlar\n2) 11–18-taktlar\n3) 19–26-taktlar\nA) Lentalar bilan yuqoriga «qanot qoqib», har tarafga chopib, tarqaladilar\nB) Bolalar o‘ng qo‘llarida lenta ushlab, saf tortadilar\nD) O‘z joyida aylanadilar\nE) 3–10 taktlarda bajarilgan barcha harakatlar qaytariladi", img:"images/Tasma.jpg", numLeft:true, a:["1-D, 2-E, 3-D", "1-D, 2-E, 3-A", "1-E, 2-D, 3-A", "1-E, 2-E, 3-A"], correct:1, explain:"✅ To‘g‘ri javob: 1-D, 2-E, 3-A.<br><br>📖 <b>«Tasmalar bilan raqs»:</b><br>• <b>1–2-taktlar:</b> bolalar o‘ng qo‘llarida lenta ushlab, saf tortadilar.<br>• <b>3–4-taktlar:</b> lentani yuqoriga va pastga qaratib siltab, uni yana pastga tushiradilar.<br>• <b>5–6-taktlar:</b> 3–4 taktlardagi harakatlar qaytariladi.<br>• <b>7–10-taktlar:</b> o‘z joyida aylanadilar.<br>• <b>11–18-taktlar:</b> 3–10 taktlarda bajarilgan barcha harakatlar qaytariladi.<br>• <b>19–26-taktlar:</b> lentalar bilan yuqoriga «qanot qoqib», har tarafga chopib, tarqaladilar."},
+  {q:"«Gullar bilan raqs» harakatlarini taktlari bilan moslashtiring.\n1) 1-takt\n2) 2-takt\n3) 3–4-taktlar\n4) 5–8-taktlar\nA) Dastlabki harakatni chap yonga takrorlaydilar\nB) 1–2-taktlardagi harakat takrorlanadi\nD) Tizzalarini ozgina bukib, har taktda «Qo‘llarimiz chiroyli» harakatini ko‘krak oldida bajaradilar\nE) Tizzalarini ozgina bukib, qo‘llari yuqorida, mayin harakat bilan o‘ng yonga uzatadilar", img:"images/Gullar%20bilan%20raqs.jpg", numLeft:true, a:["1-E, 2-B, 3-A, 4-D", "1-E, 2-A, 3-B, 4-D", "1-A, 2-E, 3-B, 4-D", "1-E, 2-A, 3-D, 4-B"], correct:1, explain:"✅ To‘g‘ri javob: 1-E, 2-A, 3-B, 4-D.<br><br>📖 <b>«Gullar bilan raqs» harakatlarining bajarilishi:</b><br>• <b>1-takt:</b> tizzalarini ozgina bukib, qo‘llari yuqorida, mayin harakat bilan o‘ng yonga uzatadilar.<br>• <b>2-takt:</b> dastlabki harakatni chap yonga takrorlaydilar.<br>• <b>3–4-taktlar:</b> 1–2-taktlardagi harakat takrorlanadi.<br>• <b>5–8-taktlar:</b> tizzalarini ozgina bukib, har taktda «Qo‘llarimiz chiroyli» harakatini ko‘krak oldida bajaradilar.<br>• 1-qismdagi musiqaga 1–8-taktdagi harakatlar takrorlanadi.<br><br>❌ 1-E, 2-B, 3-A, 4-D — noto‘g‘ri. 2-taktda harakat chap yonga takrorlanadi (A); «1–2-taktlardagi harakat takrorlanadi» (B) esa 3–4-taktlarga tegishli.<br>❌ 1-A, 2-E, 3-B, 4-D — noto‘g‘ri. Harakat avval o‘ng yonga (E, 1-takt), keyin chap yonga (A, 2-takt) bajariladi.<br>❌ 1-E, 2-A, 3-D, 4-B — noto‘g‘ri. «Qo‘llarimiz chiroyli» harakati ko‘krak oldida 5–8-taktlarda bajariladi (D); 3–4-taktlarda esa 1–2-taktlardagi harakat takrorlanadi (B)."},
+  {q:"«Gullar bilan raqs» harakatlarini taktlari bilan moslashtiring.\n1) 9–12-taktlar\n2) 13-takt\n3) 14-takt\n4) 15–16-taktlar\nA) 13–14-taktlardagi harakat takrorlanadi\nB) Dastlabki harakat chap qo‘lni yuqoriga ko‘tarib takrorlanadi\nD) Hamma qizlar turgan holatda tizzalarini bukib, bir deganda, o‘ng qo‘lni yuqoriga ko‘tarib, chap qo‘lni orqaga uzatadilar\nE) 2–3-qatordagi qizlar bir tizzaga cho‘kkalaydilar; 1-qatordagi qizlar 2-qatordagi qizlarning, 4-qatordagi qizlar 3-qatordagi qizlarning oldidan yengil yugurishib, aylanib, o‘z joylariga kelib to‘xtaydilar", img:"images/Gullar%20bilan%20raqs.jpg", numLeft:true, a:["1-D, 2-E, 3-B, 4-A", "1-E, 2-B, 3-D, 4-A", "1-E, 2-D, 3-A, 4-B", "1-E, 2-D, 3-B, 4-A"], correct:3, explain:"✅ To‘g‘ri javob: 1-E, 2-D, 3-B, 4-A.<br><br>📖 <b>«Gullar bilan raqs» harakatlarining bajarilishi:</b><br>• <b>9–12-taktlar:</b> 2–3-qatordagi qizlar bir tizzaga cho‘kkalaydilar, 1-qatordagi qizlar 2-qatordagi qizlarning, 4-qatordagi qizlar 3-qatordagi qizlarning oldidan yengil yugurishib, aylanib, o‘z joylariga kelib to‘xtaydilar.<br>• <b>13-takt:</b> hamma qizlar turgan holatda tizzalarini bukib, bir deganda, o‘ng qo‘lni yuqoriga ko‘tarib, chap qo‘lni orqaga uzatadilar.<br>• <b>14-takt:</b> dastlabki harakat chap qo‘lni yuqoriga ko‘tarib takrorlanadi.<br>• <b>15–16-taktlar:</b> 13–14-taktlardagi harakat takrorlanadi.<br><br>❌ 1-D, 2-E, 3-B, 4-A — noto‘g‘ri. Cho‘kkalab, yugurishib o‘rin almashish 9–12-taktlarda (E); 13-taktda esa hamma qizlar turgan holatda qo‘l harakatini bajaradilar (D).<br>❌ 1-E, 2-B, 3-D, 4-A — noto‘g‘ri. 13-taktda o‘ng qo‘l yuqoriga ko‘tariladi (D), 14-taktda esa shu harakat chap qo‘lni yuqoriga ko‘tarib takrorlanadi (B) — tartib teskari qo‘yilgan.<br>❌ 1-E, 2-D, 3-A, 4-B — noto‘g‘ri. 14-taktda harakat chap qo‘l bilan takrorlanadi (B); 13–14-taktlardagi harakatning takrorlanishi (A) esa 15–16-taktlarga tegishli."},
+  {q:"«Gullar bilan raqs» harakatlarini taktlari bilan moslashtiring.\n1) 15–16-taktlar\n2) 17–24-taktlar\n3) 25–26-taktlar\nA) Doirani kichik qilib, qo‘llarini asta-sekin yuqoriga ko‘tarib, yengil yuguradilar\nB) 13–14-taktlardagi harakat takrorlanadi\nD) 1-qatordagi qizlar 4-qatordagi qizlarning, 3-qatordagi qizlar 2-qatordagi qizlarning ketidan yengil yugurib, ikkita doira hosil qiladilar; tashqaridagi doira o‘ngga, ichkaridagi doira chapga qarab harakat qiladi\nE) Hamma qizlar turgan holatda tizzalarini bukib, bir deganda, o‘ng qo‘lni yuqoriga ko‘tarib, chap qo‘lni orqaga uzatadilar", img:"images/Gullar%20bilan%20raqs.jpg", numLeft:true, a:["1-D, 2-B, 3-A", "1-B, 2-A, 3-D", "1-B, 2-D, 3-A", "1-E, 2-D, 3-A"], correct:2, explain:"✅ To‘g‘ri javob: 1-B, 2-D, 3-A.<br><br>📖 <b>«Gullar bilan raqs» harakatlarining bajarilishi:</b><br>• <b>15–16-taktlar:</b> 13–14-taktlardagi harakat takrorlanadi.<br>• <b>17–24-taktlar:</b> birinchi qatordagi qizlar 4-qatordagi qizlarning ketidan, 3-qatordagi qizlar 2-qatordagi qizlarning ketidan yengil yugurib, ikkita doira hosil qiladilar; tashqaridagi doira o‘ngga qarab, ichkaridagi doira chapga qarab harakat qiladi.<br>• <b>25–26-taktlar:</b> doirani kichik qilib, qo‘llarini asta-sekin yuqoriga ko‘tarib, yengil yuguradilar.<br><br>❌ 1-D, 2-B, 3-A — noto‘g‘ri. Doira hosil qilib yugurish 17–24-taktlarda (D); 15–16-taktlarda esa 13–14-taktlardagi harakat takrorlanadi (B).<br>❌ 1-B, 2-A, 3-D — noto‘g‘ri. Doirani kichik qilib yuguradilar (A) — 25–26-taktlarda, ikkita doira hosil qilish (D) esa 17–24-taktlarda bajariladi.<br>❌ 1-E, 2-D, 3-A — noto‘g‘ri. E — 13-taktdagi harakat (tizzalarini bukib, o‘ng qo‘lni yuqoriga ko‘tarish); 15–16-taktlarda esa shu harakat takrorlanadi (B)."},
+  {q:"«Gullar bilan raqs» harakatlarini taktlari bilan moslashtiring.\n1) 27–28-taktlar\n2) 29–30-taktlar\n3) 31–32-taktlar\nA) Turgan joylarida qo‘llarini ko‘krak oldida turib aylanadilar\nB) Qo‘llarini asta-sekin tushirib, katta doira tuzib joylariga qaytadilar\nD) O‘rtaga yengil yugurib to‘planadilar; ichki doiradagilar turgan holatda, tashqi doiradagilar bir tizzada o‘tirgan holatda guldastani tasvirlab turadilar\nE) Doirani kichik qilib, qo‘llarini asta-sekin yuqoriga ko‘tarib, yengil yuguradilar", img:"images/Gullar%20bilan%20raqs.jpg", numLeft:true, a:["1-B, 2-A, 3-D", "1-A, 2-B, 3-D", "1-B, 2-D, 3-A", "1-E, 2-A, 3-D"], correct:0, explain:"✅ To‘g‘ri javob: 1-B, 2-A, 3-D.<br><br>📖 <b>«Gullar bilan raqs» harakatlarining bajarilishi:</b><br>• <b>27–28-taktlar:</b> qo‘llarini asta-sekin tushirib, katta doira tuzib joylariga qaytadilar.<br>• <b>29–30-taktlar:</b> turgan joylarida qo‘llarini ko‘krak oldida turib aylanadilar.<br>• <b>31–32-taktlar:</b> o‘rtaga yengil yugurib to‘planadilar. Ichki doiradagilar turgan holatda, tashqi doiradagilar bir tizzada o‘tirgan holatda guldastani tasvirlab turadilar.<br><br>❌ 1-A, 2-B, 3-D — noto‘g‘ri. Katta doira tuzib joylariga qaytish 27–28-taktlarda (B); 29–30-taktlarda esa turgan joylarida qo‘llarini ko‘krak oldida aylanadilar (A).<br>❌ 1-B, 2-D, 3-A — noto‘g‘ri. O‘rtaga yugurib to‘planish va guldastani tasvirlash 31–32-taktlarda (D); 29–30-taktlarda esa turgan joyda aylanadilar (A).<br>❌ 1-E, 2-A, 3-D — noto‘g‘ri. E — 25–26-taktlardagi harakat (doirani kichik qilib, qo‘llarni yuqoriga ko‘tarib yugurish); 27–28-taktlarda esa qo‘llar asta-sekin tushiriladi va katta doira tuziladi (B)."},
+  {q:"«Gullar bilan raqs» harakatlarini taktlari bilan moslashtiring.\n1) 5–8-taktlar\n2) 13-takt\n3) 17–24-taktlar\n4) 31–32-taktlar\nA) Hamma qizlar turgan holatda tizzalarini bukib, bir deganda, o‘ng qo‘lni yuqoriga ko‘tarib, chap qo‘lni orqaga uzatadilar\nB) O‘rtaga yengil yugurib to‘planadilar; ichki doiradagilar turgan holatda, tashqi doiradagilar bir tizzada o‘tirgan holatda guldastani tasvirlab turadilar\nD) Tizzalarini ozgina bukib, har taktda «Qo‘llarimiz chiroyli» harakatini ko‘krak oldida bajaradilar\nE) 1-qatordagi qizlar 4-qatordagi qizlarning, 3-qatordagi qizlar 2-qatordagi qizlarning ketidan yengil yugurib, ikkita doira hosil qiladilar; tashqaridagi doira o‘ngga, ichkaridagi doira chapga qarab harakat qiladi", img:"images/Gullar%20bilan%20raqs.jpg", numLeft:true, a:["1-A, 2-D, 3-E, 4-B", "1-D, 2-E, 3-A, 4-B", "1-D, 2-A, 3-E, 4-B", "1-D, 2-A, 3-B, 4-E"], correct:2, explain:"✅ To‘g‘ri javob: 1-D, 2-A, 3-E, 4-B.<br><br>📖 <b>«Gullar bilan raqs» harakatlarining bajarilishi:</b><br>• <b>5–8-taktlar:</b> tizzalarini ozgina bukib, har taktda «Qo‘llarimiz chiroyli» harakatini ko‘krak oldida bajaradilar.<br>• <b>13-takt:</b> hamma qizlar turgan holatda tizzalarini bukib, bir deganda, o‘ng qo‘lni yuqoriga ko‘tarib, chap qo‘lni orqaga uzatadilar.<br>• <b>17–24-taktlar:</b> birinchi qatordagi qizlar 4-qatordagi qizlarning ketidan, 3-qatordagi qizlar 2-qatordagi qizlarning ketidan yengil yugurib, ikkita doira hosil qiladilar; tashqaridagi doira o‘ngga qarab, ichkaridagi doira chapga qarab harakat qiladi.<br>• <b>31–32-taktlar:</b> o‘rtaga yengil yugurib to‘planadilar; ichki doiradagilar turgan holatda, tashqi doiradagilar bir tizzada o‘tirgan holatda guldastani tasvirlab turadilar.<br><br>❌ 1-A, 2-D, 3-E, 4-B — noto‘g‘ri. «Qo‘llarimiz chiroyli» harakati ko‘krak oldida 5–8-taktlarda (D), o‘ng qo‘lni yuqoriga ko‘tarish esa 13-taktda (A) bajariladi.<br>❌ 1-D, 2-E, 3-A, 4-B — noto‘g‘ri. Ikkita doira hosil qilib yugurish 17–24-taktlarda (E); 13-taktda esa hamma qizlar turgan holatda qo‘l harakatini bajaradilar (A).<br>❌ 1-D, 2-A, 3-B, 4-E — noto‘g‘ri. Guldastani tasvirlash 31–32-taktlarda (B), doira hosil qilish esa 17–24-taktlarda (E) — ular almashtirib yuborilgan."},
+  {q:"«Chamannoring» raqsi harakatlarini taktlari bilan moslashtiring.\n1) 1–4-taktlar\n2) 5–8-taktlar\n3) 9–14-taktlar\nA) Qizlar o‘z joylarida o‘ng va chap tomonga aylanadilar\nB) Ikki qatorga tizilib turadilar va salom beradilar\nD) O‘ng oyoqda depsinib, yuqorida qo‘llarini «shamol» qilib, 4 tomondan 2 tadan bo‘lib o‘rtaga keladilar\nE) Birinchi qator qizlari bilan ikkinchi qator qizlari qarsak chalib, qo‘llarini navbatma-navbat pastdan yuqoriga ko‘tarib tushiradilar va o‘rin almashadilar", img:"images/Chamannoring.jpg", numLeft:true, a:["1-B, 2-D, 3-A", "1-D, 2-B, 3-A", "1-D, 2-A, 3-B", "1-E, 2-B, 3-A"], correct:1, explain:"✅ To‘g‘ri javob: 1-D, 2-B, 3-A.<br><br>📖 <b>«Chamannoring» raqsi (raqsda 8 ta qiz ishtirok etadi):</b><br>• <b>1–4-taktlar (asosiy harakat):</b> o‘ng oyoqda depsinib, yuqorida qo‘llarini «shamol» qilib, 4 tomondan 2 tadan bo‘lib o‘rtaga keladilar.<br>• <b>5–8-taktlar (1-harakat):</b> ikki qatorga tizilib turadilar va salom beradilar.<br>• <b>9–14-taktlar (2-harakat):</b> qizlar o‘z joylarida o‘ng va chap tomonga aylanadilar.<br>• <b>3-harakat (keyingi qismdagi 1–8-taktlar):</b> birinchi qator qizlari bilan ikkinchi qator qizlari qarsak chalib, qo‘llarini navbatma-navbat pastdan yuqoriga ko‘tarib tushiradilar va o‘rin almashadilar, yana joylariga qaytadilar.<br><br>❌ 1-B, 2-D, 3-A — noto‘g‘ri. Raqs o‘rtaga kelish bilan boshlanadi (1–4-taktlar, D); salom berish 5–8-taktlarda (B) bajariladi.<br>❌ 1-D, 2-A, 3-B — noto‘g‘ri. Salom berish 5–8-taktlarda (B), o‘z joylarida o‘ng va chap tomonga aylanish esa 9–14-taktlarda (A) — ular almashtirib yuborilgan.<br>❌ 1-E, 2-B, 3-A — noto‘g‘ri. E — 3-harakat (qarsak chalib o‘rin almashish), u raqsning keyingi qismida bajariladi; 1–4-taktlarda esa o‘rtaga kelish (D) bajariladi."},
+  {q:"«Chamannoring» raqsi harakatlarini mazmuni bilan moslashtiring.\n1) 4-harakat\n2) 5-harakat\n3) 6-harakat\nA) Davra bo‘ylab yurib, 2 qatorga saflanadilar; 1-qator qizlari atrofida aylanadilar, so‘ngra o‘rin almashadilar\nB) «Koptokni yuqoriga ot», ya’ni qo‘llarini pastdan yuqoriga ko‘tarib, o‘z joylarida o‘ng va chap tomonga aylanadilar\nD) Davra bo‘ylab qo‘llarini navbatma-navbat davra markaziga uzatib aylanadilar\nE) Ikki qatorga tizilib turadilar va salom beradilar", img:"images/Chamannoring.jpg", numLeft:true, a:["1-D, 2-B, 3-A", "1-B, 2-A, 3-D", "1-B, 2-D, 3-A", "1-E, 2-D, 3-A"], correct:2, explain:"✅ To‘g‘ri javob: 1-B, 2-D, 3-A.<br><br>📖 <b>«Chamannoring» raqsi harakatlari:</b><br>• <b>4-harakat (9–14-taktlar):</b> qizlar «koptokni yuqoriga ot», ya’ni qo‘llarini pastdan yuqoriga ko‘tarib, o‘z joylarida o‘ng va chap tomonga aylanadilar.<br>• <b>5-harakat (1–8-taktlar):</b> qizlar davra bo‘ylab qo‘llarini navbatma-navbat davra markaziga uzatib aylanadilar.<br>• <b>6-harakat (9–14-taktlar):</b> davra bo‘ylab yurib, 2 qatorga saflanadilar; 1-qator qizlari atrofida aylanadilar, so‘ngra o‘rin almashadilar.<br><br>❌ 1-D, 2-B, 3-A — noto‘g‘ri. «Koptokni yuqoriga ot» harakati 4-harakatga (B), qo‘llarni davra markaziga uzatib aylanish esa 5-harakatga (D) tegishli — ular almashtirib yuborilgan.<br>❌ 1-B, 2-A, 3-D — noto‘g‘ri. 2 qatorga saflanib, o‘rin almashish 6-harakatda (A), davra markaziga qo‘l uzatib aylanish esa 5-harakatda (D) bajariladi.<br>❌ 1-E, 2-D, 3-A — noto‘g‘ri. E — 1-harakat (ikki qatorga tizilib salom berish, 5–8-taktlar); 4-harakatda esa «koptokni yuqoriga ot» (B) bajariladi."},
+  {q:"«Archa qo‘shig‘i» raqs harakatlarini taktlari bilan moslashtiring.\n1) 1–4-taktlar\n2) 5–6-taktlar\n3) 7–8-taktlar\n4) 9–10-taktlar\nA) Oldilarida qo‘llarini o‘ynatishadi\nB) Har taktga chapak chalishadi\nD) Turgan joylarida qo‘llarini o‘ynatib, aylanishadi\nE) Qo‘llarini oldinga uzatishadi", img:"images/Archa%20qo‘shig‘i.jpg", numLeft:true, a:["1-D, 2-A, 3-E, 4-B", "1-D, 2-E, 3-A, 4-B", "1-E, 2-D, 3-A, 4-B", "1-D, 2-E, 3-B, 4-A"], correct:1, explain:"✅ To‘g‘ri javob: 1-D, 2-E, 3-A, 4-B.<br><br>📖 <b>«Archa qo‘shig‘i» raqs harakatlari:</b><br>• <b>1–4-taktlar:</b> turgan joylarida qo‘llarini o‘ynatib, aylanishadi.<br>• <b>5–6-taktlar (birinchi band):</b> qo‘llarini oldinga uzatishadi.<br>• <b>7–8-taktlar:</b> oldilarida qo‘llarini o‘ynatishadi.<br>• <b>9–10-taktlar:</b> har taktga chapak chalishadi.<br>• <b>11–12-taktlar:</b> qo‘llarini o‘ynatishadi. Harakatlar shu tariqa takrorlanadi.<br><br>❌ 1-D, 2-A, 3-E, 4-B — noto‘g‘ri. Qo‘llarni oldinga uzatish 5–6-taktlarda (E), oldilarida o‘ynatish esa 7–8-taktlarda (A) bajariladi.<br>❌ 1-E, 2-D, 3-A, 4-B — noto‘g‘ri. Raqs turgan joylarida qo‘llarni o‘ynatib aylanishdan boshlanadi (1–4-taktlar, D); qo‘llarni oldinga uzatish 5–6-taktlarda (E).<br>❌ 1-D, 2-E, 3-B, 4-A — noto‘g‘ri. Chapak chalish 9–10-taktlarda (B), 7–8-taktlarda esa oldilarida qo‘llarini o‘ynatishadi (A) — ular almashtirib yuborilgan."},
+  {q:"«Archa qo‘shig‘i» raqs harakatlarini taktlari bilan moslashtiring.\n1) 1–4-taktlar (kirish qismi)\n2) 11–12-taktlar (1-band)\n3) 9–12-taktlar (2-band)\nA) Qo‘llarini o‘ynatishadi\nB) Birinchi banddagi (kirish qismidagi) 1–4-taktlardagi harakatlar takrorlanadi\nD) Turgan joylarida qo‘llarini o‘ynatib, aylanishadi\nE) Ko‘rsatkich barmoqlarni ichkariga bukilgan holda oldilarida tebratishadi", img:"images/Archa%20qo‘shig‘i.jpg", numLeft:true, a:["1-A, 2-D, 3-B", "1-D, 2-B, 3-A", "1-D, 2-A, 3-B", "1-E, 2-A, 3-B"], correct:2, explain:"✅ To‘g‘ri javob: 1-D, 2-A, 3-B.<br><br>📖 <b>«Archa qo‘shig‘i» raqs harakatlari:</b><br>• <b>1–4-taktlar (kirish qismi):</b> turgan joylarida qo‘llarini o‘ynatib, aylanishadi.<br>• <b>11–12-taktlar (1-band):</b> qo‘llarini o‘ynatishadi.<br>• <b>9–12-taktlar (2-band):</b> birinchi banddagi — musiqaning kirish qismidagi 1–4-taktlardagi harakatlar takrorlanadi.<br>• 2-bandning 5–8-taktlarida qo‘llarini belga qo‘yib, tizzalarni yengil bukib turishadi; 3-bandning 5–8-taktlarida esa ko‘rsatkich barmoqlarni ichkariga bukilgan holda oldilarida tebratishadi.<br><br>❌ 1-A, 2-D, 3-B — noto‘g‘ri. Raqs kirish qismining 1–4-taktlarida turgan joylarida qo‘llarni o‘ynatib aylanish bilan boshlanadi (D); 11–12-taktlarda esa faqat qo‘llarini o‘ynatishadi (A).<br>❌ 1-D, 2-B, 3-A — noto‘g‘ri. 1–4-taktlardagi harakatlarning takrorlanishi 2-bandning 9–12-taktlarida (B), qo‘llarni o‘ynatish esa 1-bandning 11–12-taktlarida (A) bajariladi.<br>❌ 1-E, 2-A, 3-B — noto‘g‘ri. E — 3-bandning 5–8-taktlaridagi harakat; 1–4-taktlarda esa turgan joylarida qo‘llarni o‘ynatib aylanishadi (D)."},
+  {q:"Quyidagi nota qaysi qo‘shiqdan parcha?", img:"images/Ro‘molcha.jpg", a:["Archa qo‘shig‘i", "Alla yo alla", "Ro‘molcha", "Bahoroyning qo‘shig‘i"], correct:2, explain:"✅ To‘g‘ri javob: «Ro‘molcha».<br><br>📖 Rasmdagi nota «Ro‘molcha» qo‘shig‘idan parcha."},
+  {q:"Nota‘ga mos so‘zlarni joylang.", img:"images/Romol.jpg", a:["Ro‘-mol-cha-yu ro‘-mol-cha / Xol e-mas ol-cha ol-cha / Gul-la-ri xol-cha xol-cha", "Gul-la-ri xol-cha xol-cha / Ro‘-mol-cha-yu ro‘-mol-cha / Xol e-mas ol-cha ol-cha", "Ro‘-mol-cha-yu ro‘-mol-cha / Gul-la-ri xol-cha xol-cha / Xol e-mas ol-cha ol-cha", "Ro‘-mol-cha-yu ro‘-mol-cha / Gul-la-ri ol-cha ol-cha / Xol e-mas xol-cha xol-cha"], correct:2, explain:"✅ To‘g‘ri javob:<br><b>Ro‘-mol-cha-yu ro‘-mol-cha</b><br><b>Gul-la-ri xol-cha xol-cha</b><br><b>Xol e-mas ol-cha ol-cha</b><br><br>📖 Qo‘shiq so‘zlari bo‘g‘inlarga bo‘linib, notalar ostiga ketma-ket joylanadi. Matn tartibi: avval «Ro‘molchayu ro‘molcha», so‘ng «Gullari xolcha-xolcha», oxirida «Xol emas olcha-olcha».<br><br>❌ Qatorlar tartibi almashgan yoki so‘zlar (xolcha / olcha) o‘rni almashtirilgan variantlar noto‘g‘ri."},
+  {q:"Quyidagi nota parchasi qaysi qo‘shiqdan?", img:"images/Shamol.jpg", a:["Archa qo‘shig‘i", "Shamol", "Bahoroyning qo‘shig‘i", "Ro‘molcha"], correct:1, explain:"✅ To‘g‘ri javob: «Shamol».<br><br>📖 Rasmdagi nota «Shamol» qo‘shig‘idan parcha."},
+  {q:"Notalar o‘rniga mos so‘zni toping.", img:"images/Shamol%20parcha.jpg", a:["Sha-mol sha-mol jon-sha-mol / Pish-gan pish-gan o‘-rik qoq / Bo‘-g‘i-miz-ga kel tez-roq", "Bo‘-g‘i-miz-ga kel tez-roq / Sha-mol sha-mol jon-sha-mol / Pish-gan pish-gan o‘-rik qoq", "Sha-mol sha-mol jon-sha-mol / Bo‘-g‘i-miz-ga kel o‘-rik qoq / Pish-gan pish-gan tez-roq", "Sha-mol sha-mol jon-sha-mol / Bo‘-g‘i-miz-ga kel tez-roq / Pish-gan pish-gan o‘-rik qoq"], correct:3, explain:"✅ To‘g‘ri javob:<br><b>Sha-mol sha-mol jon-sha-mol</b><br><b>Bo‘-g‘i-miz-ga kel tez-roq</b><br><b>Pish-gan pish-gan o‘-rik qoq</b><br><br>📖 Qo‘shiq so‘zlari bo‘g‘inlarga bo‘linib, notalar o‘rniga ketma-ket joylanadi. Matn tartibi: avval «Shamol-shamol jonshamol», so‘ng «Bog‘imizga kel tezroq», oxirida «Pishgan-pishgan o‘rik qoq».<br><br>❌ Qatorlar tartibi almashgan yoki so‘zlar boshqa qatorga o‘tkazilgan variantlar noto‘g‘ri."},
+  {"q": "Katta guruh yoshidagi bolalar bilan nechta ertalik o‘tkaziladi?", "a": ["2 ta", "4 ta", "3 ta", "5 ta"], "correct": 1, "explain": "✅ To‘g‘ri javob: 4 ta.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
+  {"q": "«Mustaqillik bayrami» ertaligi qachon o‘tkaziladi?", "a": ["25-sentyabr – 1-oktyabr", "25-avgust – 30-avgust", "25-oktyabr – 5-noyabr", "25-dekabr – 30-dekabr"], "correct": 1, "explain": "✅ To‘g‘ri javob: 25-avgust – 30-avgust.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
+  {"q": "«O‘qituvchi va murabbiylar kuni» ertaligi qachon o‘tkaziladi?", "a": ["25-avgust – 30-avgust", "25-sentyabr – 1-oktyabr", "25-oktyabr – 5-noyabr", "25-dekabr – 30-dekabr"], "correct": 1, "explain": "✅ To‘g‘ri javob: 25-sentyabr – 1-oktyabr.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
+  {"q": "«Hosil bayrami» ertaligi qachon o‘tkaziladi?", "a": ["25-avgust – 30-avgust", "25-sentyabr – 1-oktyabr", "25-dekabr – 30-dekabr", "25-oktyabr – 5-noyabr"], "correct": 3, "explain": "✅ To‘g‘ri javob: 25-oktyabr – 5-noyabr.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
+  {"q": "«Yangi yil» ertaligi qachon o‘tkaziladi?", "a": ["25-dekabr – 30-dekabr", "25-avgust – 30-avgust", "25-sentyabr – 1-oktyabr", "25-oktyabr – 5-noyabr"], "correct": 0, "explain": "✅ To‘g‘ri javob: 25-dekabr – 30-dekabr.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
+  {"q": "25-oktyabr – 5-noyabr oralig‘ida qaysi ertalik o‘tkaziladi?", "a": ["Mustaqillik bayrami", "Yangi yil", "O‘qituvchi va murabbiylar kuni", "Hosil bayrami"], "correct": 3, "explain": "✅ To‘g‘ri javob: Hosil bayrami.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
+  {"q": "Ertaliklar o‘tkazilish tartibi bo‘yicha qaysi qatorda to‘g‘ri berilgan?", "a": ["Mustaqillik bayrami, O‘qituvchi va murabbiylar kuni, Hosil bayrami, Yangi yil", "Hosil bayrami, Mustaqillik bayrami, O‘qituvchi va murabbiylar kuni, Yangi yil", "Yangi yil, Mustaqillik bayrami, Hosil bayrami, O‘qituvchi va murabbiylar kuni", "O‘qituvchi va murabbiylar kuni, Mustaqillik bayrami, Yangi yil, Hosil bayrami"], "correct": 0, "explain": "✅ To‘g‘ri javob: Mustaqillik bayrami, O‘qituvchi va murabbiylar kuni, Hosil bayrami, Yangi yil.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."},
 ];
 
 const mtt2021V5Questions = [
@@ -9877,7 +9916,1812 @@ const mtt2021V7Questions = [
   {q:"Tovushlarning qaysi xususiyatlariga ko‘ra farqlash haqidagi tushunchalar aniqlanadi va mustahkamlanadi?", a:["Uzunligi, kuchi va tezligiga ko‘ra", "Tembri, davomiyligi va ijrochilar soniga ko‘ra", "Balandligi, muallifi va yozilgan yiliga ko‘ra", "Tembri, balandligi va registriga ko‘ra"], correct:3, explain:"✅ To‘g‘ri javob: Tembri, balandligi va registriga ko‘ra.<br><br>📖 Matn: Tovushlarning tembri, balandligi va registriga ko‘ra farqlash haqidagi tushunchalarini aniqlash va mustahkamlash."},
   {q:"Qo‘ng‘iroqcha, buben, shiqildoq kabi bolalar cholg‘ularida kattalarga jo‘r bo‘lib chalishda qaysi asarlar keltirilgan?", a:["P. Chaykovskiy «Kasal qo‘g‘irchoq»; R. Shuman «Pyesa»; A. Berlin «Archa»", "D. Omonullayeva «Navro‘z»; A. Mansurov «Muzqaymoq»; X. Rahimov «Do‘mboqchalar qo‘shig‘i»", "O‘zbek xalq qo‘shig‘i «Andijon polkasi»; B. Giyenko «Chumchuqcha»; Ik. Akbarov «Podachi»", "S. Abramova «Kuz»; Ik. Akbarov «Bahor»; E. Grig «В пещере горного короля»"], correct:2, explain:"✅ To‘g‘ri javob: O‘zbek xalq qo‘shig‘i «Andijon polkasi»; B. Giyenko «Chumchuqcha»; Ik. Akbarov «Podachi».<br><br>📖 Matn: Qo‘ng‘iroqcha, buben, shiqildoq va boshqa bolalar cholg‘ularida kattalarga jo‘r bo‘lib chalish (o‘zbek xalq qo‘shig‘i «Andijon polkasi»; B. Giyenko «Chumchuqcha»; Ik. Akbarov «Podachi»)."},
   {q:"Cholg‘u chalish bilan bog‘liq asarlarni ularning mualliflari yoki turi bilan moslashtiring.\n1) «Andijon polkasi»\n2) «Bulba»\n3) «Chumchuqcha»\n4) «Podachi»\nA) O‘zbek xalq kuyi\nB) B. Giyenko\nD) Belorus xalq kuyi\nE) Ik. Akbarov", numLeft:true, a:["1-A, 2-D, 3-E, 4-E", "1-A, 2-D, 3-B, 4-E", "1-A, 2-E, 3-B, 4-E", "1-A, 2-D, 3-E, 4-B"], correct:1, explain:"✅ To‘g‘ri javob: 1-A, 2-D, 3-B, 4-E.<br><br>📖 Matn: «Andijon polkasi» — o‘zbek xalq kuyi; «Bulba» — belorus xalq kuyi; «Chumchuqcha» — B. Giyenko; «Podachi» — Ik. Akbarov."},
+  {q:"Quyidagi nota qaysi qo‘shiqdan?", img:"images/Kulcha%20non.jpg", a:["«Muzqaymoq»", "«Kulcha non»", "«Chumchuqcha»", "«Navro‘z»"], correct:1, explain:"✅ To‘g‘ri javob: «Kulcha non».<br><br>📖 Rasmda keltirilgan nota «Kulcha non» qo‘shig‘iga tegishli."},
+  {q:"Taktga mos so‘zlarni joylang.", img:"images/KulchaParcha.jpg", a:["O‘-yim yop-di-lar kul-cha", "Moy kul-cha moy kul-cha", "Kul-cha o‘x-shar gul-cha-ga"], correct:0, explain:"✅ To‘g‘ri javob: «O‘-yim yop-di-lar kul-cha».<br><br>📖 Rasmdagi taktlarga so‘z bo‘g‘inlari mos keladigan qator tanlanadi."},
+  {q:"Qaysi qo‘shiqdan parcha?", img:"images/Ozbekistonjannat.jpg", a:["«Kulcha non»", "«Navro‘z»", "«O‘zbekiston jannat»", "«Chumchuqcha»"], correct:2, explain:"✅ To‘g‘ri javob: «O‘zbekiston jannat».<br><br>📖 Rasmda keltirilgan parcha «O‘zbekiston jannat» qo‘shig‘iga tegishli."},
+  {q:"Nota ostiga mos matnni joylang.", img:"images/OzJanPar.jpg", a:["Yo‘-lov-chi-ga bir pi-yo-la", "Sig‘-ma-sa-xam o‘-zi do‘st-ga", "Jo-yi bor u-ning"], correct:0, explain:"✅ To‘g‘ri javob: «Yo‘-lov-chi-ga bir pi-yo-la».<br><br>📖 Nota ostiga bo‘g‘inlari taktlarga mos keladigan matn qatori joylashtiriladi."},
+  {q:"Qaysi qo‘shiqdan parcha?", img:"images/Kapalak%20va%20kamalak.jpg", a:["«Kapalak va kamalak»", "«Kulcha non»", "«O‘zbekiston jannat»", "«Navro‘z»"], correct:0, explain:"✅ To‘g‘ri javob: «Kapalak va kamalak».<br><br>📖 Rasmda keltirilgan parcha «Kapalak va kamalak» qo‘shig‘iga tegishli."},
+  {q:"Notaga mos qatorni belgilang.", img:"images/KapalakPar.jpg", a:["Ko‘k-da chaq-nab ka-ma-lak", "Qa-not-la-rin o‘y-na-tar", "Sen-xam men-day sho‘x-mi-san"], correct:0, explain:"✅ To‘g‘ri javob: «Ko‘k-da chaq-nab ka-ma-lak».<br><br>📖 Notadagi taktlarga bo‘g‘inlari mos keladigan qator tanlanadi."}
 ];
+
+// ===== Darslik (111–115-betlar) asosidagi yangi variantlar (8–17) =====
+const mtt2021V8Questions = [
+ {
+  "q": "Musiqa tinglash bo‘yicha bolada qaysi sifatlarni shakllantirishda davom etiladi?",
+  "a": [
+   "Ritm va temp tuyg‘usi, nota yozuvini tez o‘qish hamda cholg‘u chalish malakasini",
+   "Texnik mahorat, ijrochilik jasorati, sahnada o‘zini tutish va yakka kuylash ko‘nikmasini",
+   "Nota savodi, solfedjio, musiqa nazariyasi bo‘yicha bilim va yodlash malakasini",
+   "Emotsional munosabat, estetik idrok, musiqiy did, tafakkur, xotira va musiqa madaniyatini"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Emotsional munosabat, estetik idrok, musiqiy did, tafakkur, xotira va musiqa madaniyatini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Musiqa tinglash bo‘limida bolaning nimasini rag‘batlantirish ko‘zda tutiladi?",
+  "a": [
+   "Nota yozishga bo‘lgan qiziqishi va mahoratini",
+   "Raqsga tushishdagi tezligi va epchilligini",
+   "Cholg‘u chalishdagi tezligi va chaqqonligini",
+   "Musiqa tinglashga bo‘lgan ishtiyoqi va havasini"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Musiqa tinglashga bo‘lgan ishtiyoqi va havasini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Bola qanday tovushlarni ajrata olishga o‘rgatiladi?",
+  "a": [
+   "Erkaklar va ayollar ovozlarini",
+   "Musiqiy va shovqinli tovushlarni",
+   "Katta va kichik asboblar tovushlarini",
+   "Yaqin va uzoq masofadagi tovushlarni"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Musiqiy va shovqinli tovushlarni.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Musiqa janrlari haqidagi tushunchalarni aniqlash va mustahkamlashda qaysi janrlar keltirilgan?",
+  "a": [
+   "Opera, balet, simfoniya, kantata",
+   "Romans, ariya, oratoriya, kantata",
+   "Gimn, rekviem, serenada, nokturn",
+   "Marsh, qo‘shiq, raqs, vals, polka, alla"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Marsh, qo‘shiq, raqs, vals, polka, alla.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "2–3 qismli musiqa asarida bola nimalarni payqashga o‘rgatiladi?",
+  "a": [
+   "Asar muallifining ismi-sharifi va tug‘ilgan yilini",
+   "Asar yozilgan yil va ijro etilgan zalni nomlashni",
+   "Cholg‘ular soni va ijrochilarning kiyimlarini",
+   "O‘zgarishlarni va kayfiyatni (quvnoq, osoyishta)"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: O‘zgarishlarni va kayfiyatni (quvnoq, osoyishta).<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Musiqaning qaysi qismlarini farqlashga o‘rgatiladi?",
+  "a": [
+   "Ekspozitsiya, ishlanma, repriza va kodani",
+   "Uvertyura, intermediya, final va epilogni",
+   "Kirish qismi, boshlanishi, xotima va naqarotni",
+   "Pereklichka, kadensiya, fermata va sinkopani"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Kirish qismi, boshlanishi, xotima va naqarotni.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Bola kuy qaysi cholg‘uda chalinayotganini qanday aniqlashga o‘rgatiladi?",
+  "a": [
+   "Rahbar aytishi bilan",
+   "Tengdoshi javobiga qarab",
+   "Asbob rasmiga qarab",
+   "Mustaqil aniqlashga"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Mustaqil aniqlashga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Bola o‘zi tinglamoqchi bo‘lgan musiqa asarini tanlashda qanday imkoniyatga ega bo‘ladi?",
+  "a": [
+   "Tanlovni musiqa rahbari amalga oshiradi",
+   "Ota-onasi tavsiyasi bilan tanlanadi",
+   "Uni mustaqil tanlashiga imkon beriladi",
+   "Tinglash uchun bitta asar belgilanadi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Uni mustaqil tanlashiga imkon beriladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Vokal va cholg‘u asarlaridan bahramand qilish orqali nimaga erishiladi?",
+  "a": [
+   "Bolaga nota yozish o‘rgatiladi",
+   "Bola orkestr dirijyori bo‘ladi",
+   "Bu janrlar haqida tushuncha hosil qilinadi",
+   "Bola raqs harakatlarini yodlaydi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Bu janrlar haqida tushuncha hosil qilinadi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Quyidagi asarlarni ularning muallifi yoki turi bilan moslashtiring.\n1) «Oromijon»\n2) «Vatanginam»\n3) «So‘zsiz qo‘shiq»\n4) «Salimjonning tovug‘i»\nA) A. Mansurov\nB) O‘zbek xalq kuyi\nD) I. Akbarov\nE) F. Nazarov",
+  "a": [
+   "1-A, 2-B, 3-E, 4-D",
+   "1-B, 2-A, 3-E, 4-D",
+   "1-B, 2-E, 3-A, 4-D",
+   "1-D, 2-A, 3-E, 4-B"
+  ],
+  "correct": 1,
+  "numLeft": true,
+  "explain": "✅ To‘g‘ri javob: 1-B, 2-A, 3-E, 4-D.<br><br>📖 • «Oromijon» — O‘zbek xalq kuyi<br>• «Vatanginam» — A. Mansurov<br>• «So‘zsiz qo‘shiq» — F. Nazarov<br>• «Salimjonning tovug‘i» — I. Akbarov<br><br>Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "«Masxarabozlar» asarining muallifi kim?",
+  "a": [
+   "D. Kabalevskiy",
+   "I. Akbarov",
+   "A. Mansurov",
+   "M. Leviyev"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: D. Kabalevskiy.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Birgalikda tinglash uchun tavsiya etilgan o‘zbek xalq kuylari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "«Ufor», «Rohat», «Dutor bayoti», «Norim-norim»",
+   "«Qorbo‘ron», «Boylandi», «Shaftoli-shakar», «Gulchambar»",
+   "«Toychog‘im», «Do‘ppi kiygan bola», «Kuz», «Do‘lana»",
+   "«Annushka», «Quvnoq g‘ozlar», «Vals», «Bayram marshi»"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: «Ufor», «Rohat», «Dutor bayoti», «Norim-norim».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Quyidagi asarlarni ularning muallifi yoki ijrochisi (turi) bilan moslashtiring.\n1) «Vatanim»\n2) «Oppoq qor»\n3) «Askariy»\nA) F. Nazarov\nB) O‘zbek xalq kuyi\nD) A. Mansurov\nE) «Marvarid» guruhi",
+  "a": [
+   "1-E, 2-A, 3-B",
+   "1-A, 2-B, 3-E",
+   "1-A, 2-E, 3-B",
+   "1-B, 2-E, 3-A"
+  ],
+  "correct": 2,
+  "numLeft": true,
+  "explain": "✅ To‘g‘ri javob: 1-A, 2-E, 3-B.<br><br>📖 • «Vatanim» — F. Nazarov<br>• «Oppoq qor» — «Marvarid» guruhi<br>• «Askariy» — O‘zbek xalq kuyi<br><br>Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+ {
+  "q": "Bolani o‘zbek milliy kuylari bilan bir qatorda nimadan bahramand qilish kerak?",
+  "a": [
+   "Katta yoshlilar uchun mo‘ljallangan estrada qo‘shiqlaridan",
+   "Murakkab opera va balet spektakllaridan",
+   "Shovqinli zarbli cholg‘u kompozitsiyalaridan",
+   "Turli xalqlar kuylaridan"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Turli xalqlar kuylaridan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 111-bet."
+ },
+  {q:"Qaysi qo‘shiqdan parcha?", img:"images/TemurBobom.jpg", a:["«Kulcha non»", "«Temur bobom»", "«Kapalak va kamalak»", "«Navro‘z»"], correct:1, explain:"✅ To‘g‘ri javob: «Temur bobom» («Mening bobom»).<br><br>📖 Rasmda keltirilgan parcha «Temur bobom» qo‘shig‘iga tegishli."},
+  {q:"«Prujina» mashqini taktlari bilan moslashtiring.\n1) 1–8-taktlar\n2) 9–16-taktlar\nA) Ikki oyoq bir joyda, qo‘llar belda: «bir» deganda yarim cho‘nqayiladi, «ikki» deganda dastlabki holatga qaytiladi\nB) «Bir» deganda qo‘llar oldinga gorizontal holda ko‘tarilib cho‘nqayiladi, «ikki» deganda avvalgi holatga qaytiladi\nD) «Bir» deganda qo‘llar yon tomonga ko‘tarilib sakraladi, «ikki» deganda oyoqlar yig‘iladi\nE) «Bir» deganda qo‘llar yuqoriga cho‘zilib tik turiladi, «ikki» deganda qo‘llar tushiriladi", img:"images/Prujina.jpg", a:["1-B, 2-A", "1-A, 2-E", "1-A, 2-B", "1-D, 2-B"], correct:2, explain:"✅ To‘g‘ri javob: 1-A, 2-B.<br><br>📖 1–8-taktlar: ikki oyoq bir joyda, qo‘llar belda, «bir» deganda yarim cho‘nqayiladi, «ikki» deganda dastlabki holatga qaytiladi.<br>9–16-taktlar: «bir» deganda qo‘llar oldinga gorizontal holda ko‘tarilib cho‘nqayiladi, «ikki» deganda avvalgi holatga qaytiladi."},
+  {q:"«Paxta» raqsida quyidagi harakatlar nechanchi taktlarga mos keladi?\n9 nafar qizcha qo‘lida bir chanoqdan paxta ushlab, oyoq uchida maydonga chiqadi, uch qatorga uch kishidan bo‘linib, cho‘nqayib o‘tiradilar va ikki qo‘llab boshlarini yerga engashtiradilar.", img:"images/IMG_20261204_135249.jpg", a:["7–10-taktlar", "1–2-taktlar", "11–18-taktlar", "3–6-taktlar"], correct:1, explain:"✅ To‘g‘ri javob: 1–2-taktlar.<br><br>📖 «Paxta» raqsi tavsifi: 9 nafar qizcha qo‘lida bir chanoqdan paxta ushlab, oyoq uchida maydonga chiqadi, uch qatorga uch kishidan bo‘linib, cho‘nqayib o‘tiradilar va ikki qo‘llab boshlarini yerga engashtiradilar."},
+  {q:"«Paxta» raqsida quyidagi harakatlar nechanchi taktlarga mos keladi?\nAsta-sekin o‘ng qo‘lni yuqoriga ko‘tarib, qomat tiklanadi; har ikkala qo‘l ikki marta chapga va o‘ngga qarab tebratiladi; erkin qadam tashlab, sekin-asta qo‘llarini yuqoriga ko‘tarib, davra markaziga yig‘iladilar; qadam almashtirib, qo‘llarini yuqoridan chapga va o‘ngga qarab tebratib, davra bo‘ylab yuradilar.", img:"images/IMG_20261204_135249.jpg", a:["11–18-taktlar", "7–10-taktlar", "3–6-taktlar", "1–2-taktlar"], correct:2, explain:"✅ To‘g‘ri javob: 3–6-taktlar.<br><br>📖 «Paxta» raqsi tavsifi: Asta-sekin o‘ng qo‘lni yuqoriga ko‘tarib, qomat tiklanadi; har ikkala qo‘l ikki marta chapga va o‘ngga qarab tebratiladi; erkin qadam tashlab, sekin-asta qo‘llarini yuqoriga ko‘tarib, davra markaziga yig‘iladilar; qadam almashtirib, qo‘llarini yuqoridan chapga va o‘ngga qarab tebratib, davra bo‘ylab yuradilar."},
+  {q:"«Paxta» raqsida quyidagi harakatlar nechanchi taktlarga mos keladi?\nAsta-sekin chap qo‘l yuqoriga ko‘tariladi; qizchalar joylaridan asta-sekin turadilar; erkin qadam tashlab, qo‘llarini asta-sekin pastga tushirib, yana joylariga qaytadilar; zalning o‘rtasida bolalar yig‘ilib, bir tizzada o‘tirib, boshlarini egib, qo‘llarini pastga tushirib, musiqa oxirida qo‘llarini yozib, paxta ochilishini tasvirlaydilar.", img:"images/IMG_20261204_135249.jpg", a:["3–6-taktlar", "11–18-taktlar", "1–2-taktlar", "7–10-taktlar"], correct:3, explain:"✅ To‘g‘ri javob: 7–10-taktlar.<br><br>📖 «Paxta» raqsi tavsifi: Asta-sekin chap qo‘l yuqoriga ko‘tariladi; qizchalar joylaridan asta-sekin turadilar; erkin qadam tashlab, qo‘llarini asta-sekin pastga tushirib, yana joylariga qaytadilar; zalning o‘rtasida bolalar yig‘ilib, bir tizzada o‘tirib, boshlarini egib, qo‘llarini pastga tushirib, musiqa oxirida qo‘llarini yozib, paxta ochilishini tasvirlaydilar."},
+  {q:"«Paxta» raqsida quyidagi harakatlar nechanchi taktlarga mos keladi?\nBir chanoq paxtani ko‘krakka yaqin ushlab, o‘z joylarida aylanadilar.", img:"images/IMG_20261204_135249.jpg", a:["1–2-taktlar", "7–10-taktlar", "11–18-taktlar", "3–6-taktlar"], correct:2, explain:"✅ To‘g‘ri javob: 11–18-taktlar.<br><br>📖 «Paxta» raqsi tavsifi: Bir chanoq paxtani ko‘krakka yaqin ushlab, o‘z joylarida aylanadilar."},
+  {q:"Qaysi raqsdan parcha?", img:"images/Dilxiroj.jpg", a:["«Qarinavo»", "«Paxta»", "«Dilxiroj»", "«Andijon polkasi»"], correct:2, explain:"✅ To‘g‘ri javob: «Dilxiroj».<br><br>📖 Rasmda keltirilgan parcha «Dilxiroj» raqsiga tegishli."},
+  {q:"«Qorparchalar» raqsini taktlari bilan moslashtiring.\n1) 1–2-taktlar\n2) 7–10-taktlar\n3) 3–6-taktlar\n4) 3–6-taktlar (1-qaytarilish)\nA) Birinchi qaytarishda o‘ng va chap qo‘lni navbat bilan yuqoriga ko‘tarib, pastga tushiradilar; ikkinchi qaytarishda qo‘llarini yelka barobar ko‘tarib, o‘ng va chapga qarab, o‘z joylarida aylanadilar\nB) Qizchalar oq yaltiroq iplardan yasalgan «qor parcha»larni baland ko‘targan holda chopib chiqib, archa atrofida davra quradilar\nD) 8–10 nafar oq kiyim kiygan qizchalar saf tortib, maydonga chiqishga hozirlanadilar\nE) Archa atrofida yengil chopadilar", img:"images/Qorparchalar.jpg", a:["1-B, 2-A, 3-D, 4-E", "1-D, 2-A, 3-B, 4-E", "1-D, 2-A, 3-E, 4-B", "1-D, 2-E, 3-B, 4-A"], correct:1, explain:"✅ To‘g‘ri javob: 1-D, 2-A, 3-B, 4-E.<br><br>📖 1–2-taktlar: 8–10 nafar oq kiyim kiygan qizchalar saf tortib, maydonga chiqishga hozirlanadilar.<br>3–6-taktlar: qizchalar oq yaltiroq iplardan yasalgan «qor parcha»larni baland ko‘targan holda chopib chiqib, archa atrofida davra quradilar.<br>7–10-taktlar: birinchi qaytarishda o‘ng va chap qo‘lni navbat bilan yuqoriga ko‘tarib, pastga tushiradilar; ikkinchi qaytarishda qo‘llarini yelka barobar ko‘tarib, o‘ng va chapga qarab, o‘z joylarida aylanadilar.<br>3–6-taktlar (1-qaytarilish): archa atrofida yengil chopadilar."},
+  {q:"«Qorparchalar» raqsini taktlari bilan moslashtiring.\n1) 7–10-taktlar (1-qaytarilish)\n2) 7–10-taktlar (2-qaytarilish)\n3) 3–6-taktlar (2-qaytarilish)\nA) O‘ng va chap qo‘lni navbat bilan yuqoriga ko‘tarib, pastga tushiradilar\nB) Qo‘llarini yelka barobar ko‘tarib, o‘ng va chapga qarab, o‘z joylarida aylanadilar\nD) O‘z joylarida aylanadilar\nE) Archa atrofida yengil chopadilar", img:"images/Qorparchalar.jpg", a:["1-B, 2-A, 3-D", "1-A, 2-B, 3-E", "1-A, 2-D, 3-B", "1-A, 2-B, 3-D"], correct:3, explain:"✅ To‘g‘ri javob: 1-A, 2-B, 3-D.<br><br>📖 7–10-taktlar: birinchi qaytarishda o‘ng va chap qo‘lni navbat bilan yuqoriga ko‘tarib, pastga tushiradilar; ikkinchi qaytarishda qo‘llarini yelka barobar ko‘tarib, o‘ng va chapga qarab, o‘z joylarida aylanadilar.<br>3–6-taktlar: birinchi qaytarishda archa atrofida yengil chopadilar, ikkinchi qaytarishda o‘z joylarida aylanadilar."},
+  {q:"«Qashqarcha» raqsi harakatlarini to‘g‘ri moslashtiring.\n1) 1-harakat (1–12-taktlar)\n2) 3-harakat (9–12-taktlar)\n3) 4-harakat (1–8-taktlar)\nA) O‘ng oyoq bilan depsinib, qarsak chalib yuradilar va davra hosil qiladilar\nB) Davra bo‘ylab yurib, bir qatorga saflanadilar; 1, 3, 5-qizlar o‘tiradi, qolganlari ular atrofida aylanadilar\nD) O‘z joylarida aylanadilar, davra bo‘ylab yuradilar va 1 qatorga saflanib, salom berib chiqib ketadilar\nE) 1, 3, 5-qizlar davra o‘rtasiga yig‘ilib, yana joylariga qaytadilar", img:"images/Qashqarcha.jpg", a:["1-B, 2-A, 3-D", "1-A, 2-D, 3-B", "1-A, 2-B, 3-D", "1-A, 2-B, 3-E"], correct:2, explain:"✅ To‘g‘ri javob: 1-A, 2-B, 3-D.<br><br>📖 1-harakat (1–12-taktlar): 6 ta qiz o‘ng oyoq bilan depsinib, qo‘llari yuqorida qarsak chalib yuradilar, davra bo‘ylab yurib doira hosil qiladilar.<br>3-harakat (9–12-taktlar): qizlar davra bo‘ylab yurib bir qatorga saflanadilar; 1, 3, 5-qizlar o‘tirib, qolgan qizlar ular atrofida aylanadilar (2 marta).<br>4-harakat (1–8-taktlar): qizlar o‘z joylarida o‘ng va chap tomonga aylanadilar, davra bo‘ylab yuradilar va 1 qatorga saflanib, salom berib chiqib ketadilar.<br>(2-harakat, 1–8-taktlar: 1, 3, 5-qizlar davra o‘rtasiga yig‘ilib, yana joylariga qaytadilar.)"}
+];
+
+const mtt2021V9Questions = [
+ {
+  "q": "Bayramlar va ko‘ngilochar tadbirlarda, musiqali va ko‘rgazmali faoliyatlarda bolaning nimasi rag‘batlantiriladi?",
+  "a": [
+   "Chetdan turib kuzatishga qiziqish bildirishi",
+   "Tadbir mazmunini daftarga yozib olishi",
+   "Faol ishtirok etishga qiziqish bildirishi",
+   "Sahna ortida yordamchi bo‘lishga intilishi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Faol ishtirok etishga qiziqish bildirishi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "D. Zokirov qaysi asarlar muallifi sifatida keltirilgan (repertuar)?",
+  "a": [
+   "«Binafsha qo‘shig‘i», «Bayram marshi»",
+   "«Qo‘shig‘im, jon, qo‘shig‘im», «Vals»",
+   "«Toychog‘im», «Salom bergan bolalar»",
+   "«Kuz», «Oq paxta»"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: «Binafsha qo‘shig‘i», «Bayram marshi».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "«Qo‘shig‘im, jon, qo‘shig‘im» asarining muallifi kim?",
+  "a": [
+   "A. Mansurov",
+   "D. Zokirov",
+   "M. Leviyev",
+   "S. Boboyev"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: A. Mansurov.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "«Vals» asarining muallifi kim (repertuar)?",
+  "a": [
+   "D. Zokirov",
+   "A. Mansurov",
+   "M. Leviyev",
+   "F. Nazarov"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: M. Leviyev.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Musiqa rahbari o‘z imkoniyatidan kelib chiqib nimalardan foydalanishi mumkin?",
+  "a": [
+   "Zarbli cholg‘u orkestri ijrosidagi kuy-qo‘shiqlar yozuvidan, audio-video yozuvlaridan va boshqa ovozli texnikalardan",
+   "Bolalarning kundalik daftarlaridagi yozuvlardan, ota-onalar bilan suhbat daftaridan va maktab jurnalidagi baholardan",
+   "Dirijyorlar uchun mo‘ljallangan murakkab partituralardan, nazariy darsliklardan va ilmiy maqolalardan",
+   "Qadimiy cholg‘ularning muzey ko‘rgazmalaridan, tarixiy kitoblardan va xalq og‘zaki ijodi to‘plamlaridan"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Zarbli cholg‘u orkestri ijrosidagi kuy-qo‘shiqlar yozuvidan, audio-video yozuvlaridan va boshqa ovozli texnikalardan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Bolalar dutorini chalishga o‘rgatish uchun avval qanday xirgoyilardan foydalaniladi?",
+  "a": [
+   "Ikki ovozga qurilgan xirgoyilardan",
+   "Uch-to‘rt ovozga qurilgan xirgoyilardan",
+   "Bitta ovozdagi sodda xirgoyilardan",
+   "Murakkab ko‘p ovozli asarlardan"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Bitta ovozdagi sodda xirgoyilardan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Bitta ovozdagi sodda xirgoyilar bolaga nimaga imkon beradi?",
+  "a": [
+   "Nota yozuvini mustaqil tuzishga, murakkab ritmlarni kuylab aytishga, yakka ijrochilik mahoratini oshirishga",
+   "Orkestrga rahbarlik qilishga, cholg‘ularni o‘zaro uyg‘unlashtirishga va sahnada yakka chiqish qilishga o‘rganishga",
+   "Ritmik manzarasini ijro etishga, umumiy sur’atga rioya qilishga, chalishni bir paytda boshlash va tamomlashga o‘rganishga",
+   "Cholg‘uni baland ovozda chalishga, boshqalardan oldinroq tugatishga va tezlikda raqobatlashishga o‘rganishga"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Ritmik manzarasini ijro etishga, umumiy sur’atga rioya qilishga, chalishni bir paytda boshlash va tamomlashga o‘rganishga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Ikki ovozga qurilgan xirgoyilar nimani rivojlantirishga ko‘maklashadi?",
+  "a": [
+   "Ritmni yozishni",
+   "Raqs harakatlarini",
+   "Ovoz balandligini eshitishni",
+   "Qo‘shiq so‘zlarini yodlashni"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Ovoz balandligini eshitishni.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Keyinroq bolalar necha ovozga qurilgan xirgoyilarni o‘rganadi?",
+  "a": [
+   "Uch-to‘rt va ortiq ovozga qurilgan",
+   "Bitta ovozga qurilgan sodda xirgoyilar",
+   "Ikki ovozga qurilgan qisqa xirgoyilar",
+   "Xirgoyilar bundan keyin o‘rganilmaydi"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Uch-to‘rt va ortiq ovozga qurilgan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Cholg‘u asboblarini chalishga o‘rgatish jarayonida nimalardan ko‘proq foydalanish kerak?",
+  "a": [
+   "Yakka tartibdagi jimgina mashqlardan",
+   "Nazariy ma’ruzalar tinglashdan",
+   "Nota ko‘chirib yozish mashqlaridan",
+   "Ta’limiy-musiqiy o‘yinlardan"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Ta’limiy-musiqiy o‘yinlardan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Bola asarni o‘rganib olgach, nima qilish mumkin?",
+  "a": [
+   "Chalishni butunlay to‘xtatib qo‘yish",
+   "Boshqa cholg‘u asboblarini ham kiritish",
+   "Asarni boshidan qaytadan o‘rganib chiqish",
+   "Doimo bitta asbobda ijro etishda qolish"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Boshqa cholg‘u asboblarini ham kiritish.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Bolaning musiqa asboblariga qiziqish bildirishida nima rag‘batlantiriladi?",
+  "a": [
+   "Ularni ijro etishga intilishi",
+   "Chetdan tomosha qilib turishi",
+   "Asbob suratlarini chizib chiqishi",
+   "Asbob narxini bilib olishi"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Ularni ijro etishga intilishi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ }
+];
+
+const mtt2021V10Questions = [
+ {
+  "q": "Bolada musiqiy asardagi qaysi xususiyatlarni his etish ko‘nikmasi shakllantiriladi?",
+  "a": [
+   "Ritm, dinamika va fakturani",
+   "Ritm, temp va tembrni",
+   "Tembr, registr va dinamikani",
+   "Lad, tonallik va metrni"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Ritm, temp va tembrni.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Yurish turlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "Yengil, tez, mayda qadamlar bilan",
+   "Bir oyoqlab, hakkalab, ikki oyoqlab, oyoqlarni almashlab",
+   "Sho‘xchang, ohista, yengil, prujinasimon",
+   "Oldinga va orqaga, yonga qadam tashlash"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Sho‘xchang, ohista, yengil, prujinasimon.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Yugurish turlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "Sho‘xchang, ohista, yengil, prujinasimon",
+   "Bir oyoqlab, hakkalab, ikki oyoqlab, oyoqlarni almashlab",
+   "Yengil, tez, mayda qadamlar bilan",
+   "Oldinga va orqaga, yonga qadam tashlash"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Yengil, tez, mayda qadamlar bilan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Sakrash turlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "Sho‘xchang, ohista, yengil, prujinasimon qadamlar bilan",
+   "Bir oyoqlab, hakkalab, ikki oyoqlab, oyoqlarni almashlab, yengil",
+   "Yengil, tez, mayda qadamlar bilan, oyoq uchida",
+   "Oldinga va orqaga, yonga qadam tashlab, o‘rnida turib"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Bir oyoqlab, hakkalab, ikki oyoqlab, oyoqlarni almashlab, yengil.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Qo‘shiq bilan birgalikda nima sifatli bajariladi?",
+  "a": [
+   "Cholg‘u chalish",
+   "Nota yozish",
+   "Raqs harakatlari",
+   "Dirijyorlik"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Raqs harakatlari.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Bola musiqa ostida qanday doiralar hosil qilishga o‘rgatiladi?",
+  "a": [
+   "Katta va kichik doiralar, bir nechta kichik doirachalar",
+   "Bir-biriga o‘xshash ikkita bir xil kattalikdagi doira",
+   "Yarim doira va to‘g‘ri chiziq shaklidagi saflar",
+   "Bitta katta doira, uni to‘xtovsiz aylanib yurish"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Katta va kichik doiralar, bir nechta kichik doirachalar.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Raqs elementlarida oyoq to‘pillatish bilan bir vaqtda nima qilinadi?",
+  "a": [
+   "Qo‘llar tushiriladi",
+   "Sakrab aylaniladi",
+   "Chapak chalinadi",
+   "Cho‘kkalab o‘tiriladi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Chapak chalinadi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Juftlikda qanday harakat bajariladi?",
+  "a": [
+   "Orqama-orqa turib yuriladi",
+   "Qo‘l ushlashib aylaniladi",
+   "Bir-biridan uzoqlashib yuguriladi",
+   "Qo‘llar bosh ustiga ko‘tarilib o‘tiriladi"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Qo‘l ushlashib aylaniladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Harakatlar (ixtiyoriy kuy ostida) qaysi buyumlar bilan yengil bajariladi?",
+  "a": [
+   "Soyabonlar, qoshiqlar, koptoklar bilan",
+   "Doira, nog‘ora, baraban bilan",
+   "Bargchalar, gullar, bayroqchalar, tasmalar bilan",
+   "Qo‘ng‘iroqcha, buben, metallofon bilan"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Bargchalar, gullar, bayroqchalar, tasmalar bilan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Ritmik harakatlarni mustahkamlash uchun qaysi musiqali-harakatli o‘yinlar o‘ynaladi?",
+  "a": [
+   "«Dilxiroj», «Palov», «Ha-yu, chitti gul», «Popuri»",
+   "«Koptokni yuqoriga ot», «Ko‘zguga qara», «Maysani sila», «Qo‘llarimiz chiroyli»",
+   "«Qorbo‘ron», «Ro‘molchani ol», «Boylandi», «Shaftoli-shakar», «Gulchambar»",
+   "«Paxta», «Juftli raqs», «Soyabonlar bilan raqs», «Sariq barglar raqsi»"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: «Qorbo‘ron», «Ro‘molchani ol», «Boylandi», «Shaftoli-shakar», «Gulchambar».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Quyidagilardan qaysi biri musiqali-harakatli o‘yinlar qatoriga kirmaydi?",
+  "a": [
+   "«Dilxiroj»",
+   "«Qorbo‘ron»",
+   "«Boylandi»",
+   "«Gulchambar»"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: «Dilxiroj».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ },
+ {
+  "q": "Ritmik harakatlar musiqali-harakatli o‘yinlarda qanday amalga oshiriladi?",
+  "a": [
+   "Bir marta ko‘rsatib, o‘tib ketiladi",
+   "Bolalar chetdan kuzatib turishadi",
+   "Takrorlab va mustahkamlab boriladi",
+   "Rasmlarga qarab yodlab olinadi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Takrorlab va mustahkamlab boriladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112-bet."
+ }
+];
+
+const mtt2021V11Questions = [
+ {
+  "q": "Raqs bo‘limida musiqa qismlarining o‘zgarishi qanday ifodalanadi?",
+  "a": [
+   "Qat’iy, kuchli va keskin raqs harakatlari orqali",
+   "Baland ovozda qo‘shiq aytish va chapak chalish orqali",
+   "Bir joyda qotib turib, ohangni tinglash orqali",
+   "Tabiiy, yengil va nafis raqs harakatlari orqali"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Tabiiy, yengil va nafis raqs harakatlari orqali.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Musiqa ohangining tezligiga muvofiq bola nimaga o‘rgatiladi?",
+  "a": [
+   "Sekin va tez harakatlanishga",
+   "Bir xil tezlikda harakatlanishga",
+   "Musiqadan oldinroq harakatlanishga",
+   "Harakatlarni to‘xtatib turishga"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Sekin va tez harakatlanishga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Bola qanday holatlarda erkin harakatlanishga o‘rgatiladi?",
+  "a": [
+   "Yakka holda, o‘z o‘rnidan jilmasdan va qat’iy tartibda turib",
+   "Guruh bo‘lib, kichik guruhlarga bo‘linib, yakka holda va keng zal bo‘ylab",
+   "Juftlikda, qo‘l ushlashib va o‘qituvchi ko‘rsatgan joyda turib",
+   "Qatorga saflanib, bir-birining orqasidan yurib va bir joyda turib"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Guruh bo‘lib, kichik guruhlarga bo‘linib, yakka holda va keng zal bo‘ylab.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Zalning bir qismidan ikkinchi qismiga o‘tish yo‘nalishlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "Devor bo‘ylab yurib, doiradan tashqariga chiqib",
+   "Bir joyda aylanib turib, qadamni sekinlashtirib",
+   "Markazdan burchakka, o‘ngdan chapga va hokazo",
+   "Orqaga qadam tashlab, zalning o‘rtasida to‘xtab"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Markazdan burchakka, o‘ngdan chapga va hokazo.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Kattalar bilan birgalikda bajariladigan raqs elementlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "«Qorbo‘ron», «Boylandi», «Shaftoli-shakar», «Gulchambar», «Ro‘molchani ol»",
+   "«Koptokni yuqoriga ot», «Ko‘zguga qara», «Maysani sila», «Qo‘llarimiz chiroyli»",
+   "«Dilxiroj», «Palov», «Ha-yu, chitti gul», «Popuri», «Andijon polkasi»",
+   "«Toychog‘im», «Kuz», «Do‘lana», «Chinnigul», «Salom bergan bolalar»"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «Koptokni yuqoriga ot», «Ko‘zguga qara», «Maysani sila», «Qo‘llarimiz chiroyli».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Yugurish vaqtida qo‘llar qayerga qo‘yiladi?",
+  "a": [
+   "Boshga",
+   "Yelkaga",
+   "Ko‘krak oldiga",
+   "Belga"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Belga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Bir qo‘l bosh tepasiga ko‘tarilganda, ikkinchi qo‘l qanday holatga keltiriladi?",
+  "a": [
+   "Orqaga yashiriladi",
+   "Ko‘ksiga qo‘yiladi",
+   "Tizzaga qo‘yiladi",
+   "Yon tomonga uzatiladi"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Yon tomonga uzatiladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Raqs harakatlarida tizzalarni yarim bukib nima qilinadi?",
+  "a": [
+   "Yotib turiladi",
+   "Orqaga yuriladi",
+   "Sakraladi",
+   "O‘tirib-turiladi"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: O‘tirib-turiladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Raqs o‘yinlari uchun tavsiya etilgan o‘zbek xalq kuylari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "«Dilxiroj», «Palov», «Ha-yu, chitti gul», «Popuri»",
+   "«Ufor», «Rohat», «Dutor bayoti», «Norim-norim»",
+   "«Qorbo‘ron», «Boylandi», «Shaftoli-shakar», «Gulchambar»",
+   "«Oromijon», «Askariy», «Salimjon», «Vatanginam»"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: «Dilxiroj», «Palov», «Ha-yu, chitti gul», «Popuri».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Raqs o‘yinlari ro‘yxatida M. Burxonov nomi qaysi raqs bilan birga keltirilgan?",
+  "a": [
+   "«Qarinavo»",
+   "«Andijon polkasi»",
+   "«Annushka»",
+   "«Paxta» raqsi"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: «Paxta» raqsi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Qaysi qatorda tavsiya etilgan raqs o‘yinlari to‘g‘ri sanalgan?",
+  "a": [
+   "«Juftli raqs», «Gulchambar», «Sariq barglar raqsi», «Qorparchalar raqsi»",
+   "«Paxta» raqsi, «Boylandi», «Soyabonlar bilan raqs», «Qorparchalar raqsi»",
+   "«Juftli raqs», «Soyabonlar bilan raqs», «Sariq barglar raqsi», «Qorparchalar raqsi»",
+   "«Juftli raqs», «Soyabonlar bilan raqs», «Qorbo‘ron», «Sariq barglar raqsi»"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: «Juftli raqs», «Soyabonlar bilan raqs», «Sariq barglar raqsi», «Qorparchalar raqsi».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Quyidagi qaysi qatorda tavsiya etilgan bolalar raqslari to‘g‘ri berilgan?",
+  "a": [
+   "«Quvnoq bolalar raqsi», «Ayiqpolvonlar raqsi», «Qizaloqlar raqsi», «Sho‘x bolalar raqsi»",
+   "«Quvnoq bolalar raqsi», «O‘yinchoqlar bilan raqs», «Qizaloqlar raqsi», «Sho‘x bolalar raqsi»",
+   "«Quvnoq bolalar raqsi», «O‘yinchoqlar bilan raqs», «Qizaloqlar raqsi», «Kapalaklar raqsi»",
+   "«Quvnoq bolalar raqsi», «Gullar raqsi», «Qizaloqlar raqsi», «Sho‘x bolalar raqsi»"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «Quvnoq bolalar raqsi», «O‘yinchoqlar bilan raqs», «Qizaloqlar raqsi», «Sho‘x bolalar raqsi».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "«Andijon polkasi» kuyi qaysi raqs o‘yini nomi bilan birga keltirilgan?",
+  "a": [
+   "«Qizaloqlar raqsi»",
+   "«Sho‘x bolalar raqsi»",
+   "«O‘yinchoqlar bilan raqs»",
+   "«O‘g‘il bolalar raqsi»"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: «O‘g‘il bolalar raqsi».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "«Qarinavo» kuyi qaysi raqs o‘yini nomi bilan birga keltirilgan?",
+  "a": [
+   "«Zamonaviy raqs»",
+   "«Juftli raqs»",
+   "«Qorparchalar raqsi»",
+   "«O‘zbekcha raqs»"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: «O‘zbekcha raqs».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "«Zamonaviy raqs» qanday kuy ostida ijro etiladi?",
+  "a": [
+   "«Qarinavo» kuyi ostida",
+   "Ixtiyoriy kuy ostida",
+   "«Andijon polkasi» kuyi ostida",
+   "O‘zbek xalq kuyi ostida"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Ixtiyoriy kuy ostida.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Quyidagi asarlarni ularning muallifi yoki turi bilan moslashtiring.\n1) «Annushka»\n2) «Quvnoq g‘ozlar»\n3) «Toychog‘im»\n4) «Salom bergan bolalar»\nA) Rus xalq qo‘shig‘i\nB) Chex xalq kuyi\nD) N. Norxo‘jayev\nE) S. Boboyev",
+  "a": [
+   "1-B, 2-A, 3-E, 4-D",
+   "1-A, 2-B, 3-E, 4-D",
+   "1-B, 2-E, 3-A, 4-D",
+   "1-D, 2-A, 3-E, 4-B"
+  ],
+  "correct": 0,
+  "numLeft": true,
+  "explain": "✅ To‘g‘ri javob: 1-B, 2-A, 3-E, 4-D.<br><br>📖 • «Annushka» — Chex xalq kuyi<br>• «Quvnoq g‘ozlar» — Rus xalq qo‘shig‘i<br>• «Toychog‘im» — S. Boboyev<br>• «Salom bergan bolalar» — N. Norxo‘jayev<br><br>Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Y. Litovko qaysi asarning muallifi sifatida keltirilgan?",
+  "a": [
+   "«Andijon polkasi»",
+   "«Веселые лягушата»",
+   "«Quvnoq g‘ozlar»",
+   "«Salom bergan bolalar»"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «Веселые лягушата».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Bolaga turli xalqlar raqslarini o‘rgatish qaysi raqslar bilan bir qatorda davom ettiriladi?",
+  "a": [
+   "O‘zbek milliy va zamonaviy raqslar bilan",
+   "Qadimiy xorovod va sahna raqslari bilan",
+   "Klassik balet va xalq o‘yinlari bilan",
+   "Sirk va akrobatika harakatlari bilan"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: O‘zbek milliy va zamonaviy raqslar bilan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Bolaning o‘zi yoqtirgan musiqani eshitganida nima qilishi rag‘batlantiriladi?",
+  "a": [
+   "Qo‘shiq aytishi",
+   "Raqsga tushishi",
+   "Nota yozishi",
+   "Cholg‘u chalishi"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Raqsga tushishi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ },
+ {
+  "q": "Raqsga oid ijodkorlikni yo‘naltirishda bola nimaga undaladi?",
+  "a": [
+   "O‘qituvchi ko‘rsatgan harakatlarni aynan takrorlashga va xatosiz yodlab olishga",
+   "Raqs uchun yangi harakatlar o‘ylab topishga va ularni erkin namoyish qilishga",
+   "Ko‘p marta mashq qilib, harakatlarni bir xil tartibda ijro etishga",
+   "Boshqa bolalar raqsini kuzatib, ularning harakatlarini nusxalashga"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Raqs uchun yangi harakatlar o‘ylab topishga va ularni erkin namoyish qilishga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 112–113-betlar."
+ }
+];
+
+const mtt2021V12Questions = [
+ {
+  "q": "Bolani qo‘shiq kuylashga o‘rgatayotganda qanday ovozda kuylashiga e’tibor beriladi?",
+  "a": [
+   "Tabiiy, yengil, sof ovozda, zo‘riqmasdan",
+   "Baland, kuchli va zo‘riqib, qichqirib",
+   "Past, bo‘g‘iq va xirillab, ovozni bosib",
+   "Pichirlab, juda sekin va ohangsiz tarzda"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Tabiiy, yengil, sof ovozda, zo‘riqmasdan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Qo‘shiq so‘zlariga nisbatan qanday talab qo‘yiladi?",
+  "a": [
+   "Tez talaffuz etish",
+   "Aniq talaffuz etish",
+   "Past ovozda talaffuz etish",
+   "Qisqartirib talaffuz etish"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Aniq talaffuz etish.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Qo‘shiq aytishda qaysi ko‘nikma va malakalar shakllantirishda davom etiladi?",
+  "a": [
+   "To‘g‘ri nafas olish va qomatni tik tutish",
+   "Tez-tez, yuzaki nafas olish va yelkani ko‘tarish",
+   "Boshni egib turib va ko‘krakni bukib kuylash",
+   "Orqaga suyanib, qomatni bukib o‘tirib kuylash"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: To‘g‘ri nafas olish va qomatni tik tutish.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Bola qaysi shakllarda kuylashga o‘rgatiladi?",
+  "a": [
+   "Kichik ansamblda va yakka holda",
+   "Orkestr tarkibida va cholg‘u jo‘rligida",
+   "Dirijyorsiz, jo‘rsiz va nota ko‘rmasdan",
+   "Ovozsiz, lablarni qimirlatib turib"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Kichik ansamblda va yakka holda.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "S. Boboyev «Toychog‘im», N. Norxo‘jayev «Salom bergan bolalar» bilan bir qatorda qaysi qo‘shiq tavsiya etilgan?",
+  "a": [
+   "«Tinchlik bo‘lsin»",
+   "«Do‘ppi kiygan bola»",
+   "«Navro‘z qo‘shig‘i»",
+   "«Quvnoq bolalar»"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «Do‘ppi kiygan bola».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Qo‘shiq kuylayotganda tempni va jarangdorlikni qanday o‘zgartirish o‘rgatiladi?",
+  "a": [
+   "Keskin va to‘satdan: ovozni baland qilib, tezlikni birdan o‘zgartirib",
+   "O‘zgartirmasdan, boshidan oxirigacha bir xil kuch va tezlikda",
+   "Asta-sekin: kuchaytirish, bo‘shashtirish, tezlatish yoki sekinlatish",
+   "Tempni va ovozni o‘qituvchi imo-ishorasisiz o‘zi xohlagancha"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Asta-sekin: kuchaytirish, bo‘shashtirish, tezlatish yoki sekinlatish.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Qo‘shiq oxirini qanday kuylashga o‘rgatiladi?",
+  "a": [
+   "Mayin yoki keskinroq",
+   "Baland ovozda qichqirib",
+   "Pichirlab, ovozsiz",
+   "Nafasni uzib, jimgina"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Mayin yoki keskinroq.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "«O‘zbekistonim» qo‘shig‘ining muallifi kim?",
+  "a": [
+   "M. Dadaboyev",
+   "M. Ikromova",
+   "N. Rahimov",
+   "K. Abdullayev"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: M. Dadaboyev.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "«O‘zbekistonim» qaysi mavzudagi qo‘shiqlar qatorida keltirilgan?",
+  "a": [
+   "Tabiat va fasllar haqida",
+   "Odob, axloq, do‘stlik",
+   "Turli kayfiyatdagi ona Vatan",
+   "Bayram va tantanalar mavzusi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Turli kayfiyatdagi ona Vatan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Quyidagi qo‘shiqlarni ularning muallifi bilan moslashtiring.\n1) «Mehrjon bayrami»\n2) «Kuz»\n3) «Oq paxta»\n4) «Oltin paxtam»\nA) M. Burxonov\nB) N. Norxo‘jayev\nD) M. Ikromova\nE) K. Abdullayev",
+  "a": [
+   "1-B, 2-D, 3-A, 4-E",
+   "1-D, 2-A, 3-B, 4-E",
+   "1-E, 2-B, 3-A, 4-D",
+   "1-D, 2-B, 3-A, 4-E"
+  ],
+  "correct": 3,
+  "numLeft": true,
+  "explain": "✅ To‘g‘ri javob: 1-D, 2-B, 3-A, 4-E.<br><br>📖 • «Mehrjon bayrami» — M. Ikromova<br>• «Kuz» — N. Norxo‘jayev<br>• «Oq paxta» — M. Burxonov<br>• «Oltin paxtam» — K. Abdullayev<br><br>Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Quyidagi qo‘shiqlarni ularning muallifi yoki turi bilan moslashtiring.\n1) «Do‘lana»\n2) «O‘ynaylik omon»\n3) «Bu juda soz»\n4) «Ay-yay-yay»\nA) M. Ikromova\nB) Sh. Yormatov\nD) O‘zbek xalq qo‘shig‘i\nE) N. Rahimov",
+  "a": [
+   "1-D, 2-E, 3-A, 4-B",
+   "1-E, 2-D, 3-A, 4-B",
+   "1-E, 2-A, 3-D, 4-B",
+   "1-B, 2-D, 3-A, 4-E"
+  ],
+  "correct": 1,
+  "numLeft": true,
+  "explain": "✅ To‘g‘ri javob: 1-E, 2-D, 3-A, 4-B.<br><br>📖 • «Do‘lana» — N. Rahimov<br>• «O‘ynaylik omon» — O‘zbek xalq qo‘shig‘i<br>• «Bu juda soz» — M. Ikromova<br>• «Ay-yay-yay» — Sh. Yormatov<br><br>Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "«Mehrjon bayrami», «Kuz», «Oq paxta», «Oltin paxtam», «Do‘lana» qaysi mavzudagi qo‘shiqlar?",
+  "a": [
+   "Ona Vatan",
+   "Odob va do‘stlik",
+   "Tinchlik",
+   "Tabiat"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Tabiat.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Odob, axloq, do‘stlik mavzusidagi qo‘shiqlar qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "«O‘ynaylik omon», «Bu juda soz», «Ay-yay-yay»",
+   "«Mehrjon bayrami», «Kuz», «Oq paxta»",
+   "«O‘zbekistonim», «Do‘lana», «Oltin paxtam»",
+   "«Toychog‘im», «Onajonim», «Qorbobo»"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: «O‘ynaylik omon», «Bu juda soz», «Ay-yay-yay».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Quyidagi qo‘shiqlarni ularning muallifi yoki turi bilan moslashtiring.\n1) «Bu bog‘chada olicha»\n2) «Quvnoq bolalar»\n3) «Ayiqpolvonlar bog‘chasi»\n4) «Onajonim»\nA) T. Toshmatov\nB) M. Dadaboyev\nD) A. Mansurov\nE) O‘zbek xalq qo‘shig‘i",
+  "a": [
+   "1-D, 2-E, 3-A, 4-B",
+   "1-E, 2-A, 3-D, 4-B",
+   "1-E, 2-D, 3-A, 4-B",
+   "1-B, 2-D, 3-A, 4-E"
+  ],
+  "correct": 2,
+  "numLeft": true,
+  "explain": "✅ To‘g‘ri javob: 1-E, 2-D, 3-A, 4-B.<br><br>📖 • «Bu bog‘chada olicha» — O‘zbek xalq qo‘shig‘i<br>• «Quvnoq bolalar» — A. Mansurov<br>• «Ayiqpolvonlar bog‘chasi» — T. Toshmatov<br>• «Onajonim» — M. Dadaboyev<br><br>Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Qo‘shiq xarakteriga mos harakatlar bilan kuylash uchun tavsiya etilgan Sh. Yormatov qo‘shiqlari qaysilar?",
+  "a": [
+   "«Toychog‘im», «Salom bergan bolalar»",
+   "«Kuz», «Chuchmoma»",
+   "«Gullar», «Guldor kapalak»",
+   "«Islom bobo», «Bog‘chamiz»"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: «Islom bobo», «Bog‘chamiz».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Harakatlar bilan kuylash uchun tavsiya etilgan M. Ikromova qo‘shiqlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "«Islom bobo», «Bog‘chamiz», «Onajonim»",
+   "«Kapalak va kamalak», «Chuchmoma», «Chinnigul»",
+   "«Tinchlik bo‘lsin», «Navro‘z qo‘shig‘i», «Binafsha»",
+   "«Gullar», «Guldor kapalak», «Qorbobo»"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: «Tinchlik bo‘lsin», «Navro‘z qo‘shig‘i», «Binafsha».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Harakatlar bilan kuylash uchun tavsiya etilgan N. Norxo‘jayev qo‘shiqlari qaysi qatorda to‘g‘ri berilgan?",
+  "a": [
+   "«Tinchlik bo‘lsin», «Navro‘z qo‘shig‘i», «Binafsha», «Kuz», «Oq paxta»",
+   "«Quvnoqlar qo‘shig‘i», «Kapalak va kamalak», «Chuchmoma», «Chinnigul»",
+   "«Islom bobo», «Bog‘chamiz», «Quvnoq bolalar», «Bu juda soz»",
+   "«Gullar», «Guldor kapalak», «Qorbobo», «Ay-yay-yay»"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «Quvnoqlar qo‘shig‘i», «Kapalak va kamalak», «Chuchmoma», «Chinnigul».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "G‘. Qodirovning qaysi qo‘shiqlari tavsiya etilgan?",
+  "a": [
+   "«Onajonim», «Ayiqpolvonlar bog‘chasi»",
+   "«Chuchmoma», «Chinnigul», «Kuz»",
+   "«Binafsha», «Navro‘z qo‘shig‘i», «Tinchlik bo‘lsin»",
+   "«Gullar», «Guldor kapalak», «Qorbobo»"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: «Gullar», «Guldor kapalak», «Qorbobo».<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Bolaning o‘zi o‘rgangan qo‘shig‘idan parchani nima qilishiga imkon beriladi?",
+  "a": [
+   "Cholg‘u jo‘rligida kuylashiga",
+   "Daftarga yozib olishiga",
+   "Mustaqil kuylashiga",
+   "Boshqalarga o‘rgatishiga"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Mustaqil kuylashiga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ },
+ {
+  "q": "Turli kayfiyatdagi ohanglar, qo‘shiqlar bo‘yicha bolada qaysi malaka shakllantiriladi?",
+  "a": [
+   "O‘ylab topish malakalari",
+   "Nota o‘qish malakalari",
+   "Dirijyorlik malakalari",
+   "Cholg‘u ta’mirlash malakalari"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: O‘ylab topish malakalari.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 113-bet."
+ }
+];
+
+
+const mtt2021V14Questions = [
+ {
+  "q": "Bolalar tovushlarning nimasi bilan tanishtiriladi?",
+  "a": [
+   "Rangi va shakli bilan",
+   "Og‘irligi va zichligi bilan",
+   "Cho‘zimi bilan",
+   "Hajmi va balandligi bilan"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Cho‘zimi bilan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Opera va balet haqida bolada nima paydo qilinadi?",
+  "a": [
+   "Dirijyorlik malakasi va mahorati",
+   "Raqs choreografiyasi bo‘yicha bilim",
+   "Tasavvur",
+   "Nota yozish ko‘nikmasi va tezligi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Tasavvur.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Musiqa rahbari va cholg‘u asbobiga jo‘r bo‘lib bola nimaga o‘rgatiladi?",
+  "a": [
+   "Asarlarni jim o‘tirib, diqqat bilan tinglashga",
+   "Turli mazmundagi asarlarni bolalar cholg‘ularida chalishga",
+   "Cholg‘uga jo‘r bo‘lib, mustaqil ravishda raqsga tushishga",
+   "Eshitgan asarlarini nota daftariga yozib olishga"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Turli mazmundagi asarlarni bolalar cholg‘ularida chalishga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Bola musiqa asbobida chalish bilan bir vaqtda nimaga o‘rgatiladi?",
+  "a": [
+   "Kuylashga",
+   "Raqsga tushishga",
+   "Dirijyorlik qilishga",
+   "Nota yozishga"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Kuylashga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Bolada cholg‘uchilikka oid ijodkorlikni shakllantirishda nima rag‘batlantiriladi?",
+  "a": [
+   "Tayyor kuylarni notadan takrorlashi",
+   "Biror-bir kuy o‘ylab topishi",
+   "Notalarni daftarga ko‘chirishi",
+   "Asbobni parvarishlab tozalashi"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Biror-bir kuy o‘ylab topishi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Musiqiy ta’limiy o‘yinda bola nimaga qiziqtiriladi?",
+  "a": [
+   "Nota yozish mashqlariga qiziqishi",
+   "Musiqani jim tinglab o‘tirishga",
+   "Qo‘shiqlarni sahnalashtirishga",
+   "Orkestrni mustaqil boshqarishga"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Qo‘shiqlarni sahnalashtirishga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Davra qo‘shiqlarida qaysi uyg‘unlikni chiroyli ifodalashga qiziqtiriladi?",
+  "a": [
+   "Ritm, temp va dinamika uyg‘unligini",
+   "Nota, tovushqator va hajm uyg‘unligini",
+   "Rang, shakl va tovush uyg‘unligini",
+   "So‘z, musiqa va harakat uyg‘unligini"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: So‘z, musiqa va harakat uyg‘unligini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Ta’limiy o‘yinlarda bola nimani mujassam holda namoyon etishga o‘rgatiladi?",
+  "a": [
+   "Musiqa mashg‘ulotining barcha bo‘limlarida olgan bilimlarini",
+   "O‘yin qoidalari va g‘olibni aniqlash tartibini mukammal bilishni",
+   "Qo‘shiq so‘zlarini yod olib, xatosiz takrorlashni",
+   "Raqs elementlarini bir xil tartibda ijro etishni"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Musiqa mashg‘ulotining barcha bo‘limlarida olgan bilimlarini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Obrazli harakatlarni bajarishda bola qanday yo‘nalishda yetaklanadi?",
+  "a": [
+   "Yakkalikdan umumiy bajarish sari",
+   "Taqlid qilishdan kattalar yordamiga tayanish sari",
+   "Umumiylikdan mustaqil va yakka bajarish sari",
+   "Kattalar yordamida bajarishdan tayyor namunani takrorlash sari"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Umumiylikdan mustaqil va yakka bajarish sari.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Obrazli harakatlar orqali bolada qaysi xususiyatlar rivojlantiriladi?",
+  "a": [
+   "Jismoniy kuch, chaqqonlik, bardoshlilik va epchillik",
+   "Nota o‘qish tezligi, hisoblash va yozish ko‘nikmasi",
+   "Yodlash qobiliyati, diqqat va xotira tezligi",
+   "Obrazli tasavvur, mustaqil fikrlash, ijodkorlik"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Obrazli tasavvur, mustaqil fikrlash, ijodkorlik.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Musiqiy-ta’limiy o‘yinlar vositasida bola qaysi tovushlar haqidagi tushunchalarini kengaytiradi?",
+  "a": [
+   "Tabiat tovushlari va shovqinlar",
+   "Odam ovozi va uning tembrlari",
+   "Musiqiy va nomusiqiy tovushlar",
+   "Zarbli cholg‘u tovushlari va ritmi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Musiqiy va nomusiqiy tovushlar.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Musiqiy-ta’limiy o‘yinlar orqali qaysi ko‘nikma mustahkamlanadi?",
+  "a": [
+   "Nota yozish va ko‘chirish",
+   "Orkestr boshqarish mahorati",
+   "Temp va tembrni farqlash",
+   "Cholg‘u ta’mirlash va sozlash"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Temp va tembrni farqlash.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Musiqiy-ta’limiy o‘yinlar vositasida qaysi xotira rivojlantiriladi?",
+  "a": [
+   "Ko‘rish xotirasi",
+   "Sezgi xotirasi",
+   "Harakat xotirasi",
+   "Musiqiy xotira"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Musiqiy xotira.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "«Musiqaga oid ma’lumotlar» bo‘limida bola nima bilan tanishtiriladi?",
+  "a": [
+   "Opera artistlari hayoti bilan",
+   "Nota va tovushqator bilan",
+   "Bastakorlar tarjimai holi bilan",
+   "Cholg‘u ustalari ishlari bilan"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Nota va tovushqator bilan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Musiqaga oid ma’lumotlar bo‘limida qaysi tushunchalar kengaytiriladi?",
+  "a": [
+   "Simfonik orkestr va uning cholg‘ulari haqidagi",
+   "Katta xor va uning turlari haqidagi",
+   "Opera va balet janrlari haqidagi",
+   "Zarbli orkestr va xalq cholg‘ulari haqidagi"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Zarbli orkestr va xalq cholg‘ulari haqidagi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Tovushning qaysi xususiyatlari bolaning yoshi va imkoniyatiga mos holda tushuntiriladi?",
+  "a": [
+   "Balandlik, tembr, dinamik xususiyatlari",
+   "Rang, hajm, og‘irlik va shakl",
+   "Balandlik va uzunlik xususiyatlari",
+   "Uzunlik va rang xususiyatlari"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Balandlik, tembr, dinamik xususiyatlari.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Tovush xususiyatlari qanday usullarda tushuntiriladi?",
+  "a": [
+   "Nazariy ta’rif va yodlatish orqali",
+   "Ko‘rgazmalilik, qiziqarli voqealar misolida",
+   "Yozma topshiriq va test orqali",
+   "Doimiy takrorlash va yodlash orqali"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Ko‘rgazmalilik, qiziqarli voqealar misolida.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ },
+ {
+  "q": "Qaysi cholg‘ular ijrosidagi kuylardan bahramand qilinadi?",
+  "a": [
+   "Skripka, truba, baraban, karnay hamda gitara, klarnet va arfa",
+   "Fortepiano, doira cholg‘ulari hamda metallofon, buben, qo‘ng‘iroqcha",
+   "Dutor, rubob, chang, sunray hamda g‘ijjak, tanbur va qo‘biz",
+   "Fleyta, arfa, skripka, safoil hamda viola, alt va violonchel"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Fortepiano, doira cholg‘ulari hamda metallofon, buben, qo‘ng‘iroqcha.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114-bet."
+ }
+];
+
+const mtt2021V15Questions = [
+ {
+  "q": "O‘quv yili oxirida bola tanish musiqa asarini qanday tinglaydi?",
+  "a": [
+   "Befarq tinglaydi va hech qanday munosabat bildirmaydi",
+   "Astoydil tinglaydi va emotsional munosabat bildiradi",
+   "Qisqa vaqt tinglaydi va tezda chalg‘ib ketadi",
+   "Tinglashdan bosh tortadi va xonadan chiqib ketadi"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Astoydil tinglaydi va emotsional munosabat bildiradi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola qaysi tovushlarni ajrata oladi?",
+  "a": [
+   "Katta va kichik asboblar tovushlarini",
+   "Qishki va yozgi fasl tovushlarini",
+   "Yaqin va uzoqdan eshitilgan tovushlarni",
+   "Musiqiy va shovqinli tovushlarni"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Musiqiy va shovqinli tovushlarni.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola musiqiy asar mazmunini tushunadi va nimani farqlaydi?",
+  "a": [
+   "Muallifining yoshini",
+   "Yozilgan yilini",
+   "Nota hajmini",
+   "Kayfiyatini"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Kayfiyatini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola qaysi janrlarni idrok etadi?",
+  "a": [
+   "Opera, balet, simfoniya, kantata",
+   "Romans, ariya, kantata, oratoriya",
+   "Marsh, vals, polka, alla",
+   "Gimn, rekviem, serenada, nokturn"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Marsh, vals, polka, alla.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola o‘zi o‘rgangan qo‘shiqdan parchani qanday kuylaydi?",
+  "a": [
+   "Mustaqil kuylaydi",
+   "Rahbar bilan kuylaydi",
+   "Yozuv ostida kuylaydi",
+   "Kuylashdan bosh tortadi"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Mustaqil kuylaydi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola musiqa asboblariga nisbatan qanday bo‘ladi?",
+  "a": [
+   "Befarq bo‘ladi va ularga e’tibor bermaydi",
+   "Chetdan tomosha qiladi va ularga yaqinlashmaydi",
+   "Ulardan qo‘rqadi va uzoqlashishga intiladi",
+   "Qiziqadi va ularda ijro etishga harakat qiladi"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Qiziqadi va ularda ijro etishga harakat qiladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola musiqali va ko‘rgazmali faoliyatlarda nimaga qiziqadi?",
+  "a": [
+   "Ishtirok etishga",
+   "Tomosha qilishga",
+   "Nazorat qilishga",
+   "Nota yozishga"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Ishtirok etishga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola raqs harakatlarini qanday bajaradi?",
+  "a": [
+   "Yordam bilan bajaradi",
+   "Guruhda taqlid bajaradi",
+   "Mustaqil bajaradi",
+   "Bajarishdan bosh tortadi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Mustaqil bajaradi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola tinglagan kuy va qo‘shiqning nimasini biladi?",
+  "a": [
+   "Nomi va ijodkorini",
+   "Nomi va yilini",
+   "Yozilgan joyi va yilini",
+   "Ijrochi guruhi va zalini"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Nomi va ijodkorini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola nota va tovush qatori haqida qanday tushunchaga ega bo‘ladi?",
+  "a": [
+   "Dastlabki tushunchaga",
+   "Chuqur nazariy tushunchaga",
+   "Hech qanday tushunchaga",
+   "Nota yozish tushunchasiga"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Dastlabki tushunchaga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola qaysi musiqani farqlay oladi?",
+  "a": [
+   "Zarbli va shovqinli musiqani",
+   "Vokal va elektron musiqani",
+   "Folklor va estrada musiqasini",
+   "Vokal va cholg‘u musiqasini"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Vokal va cholg‘u musiqasini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola orkestr va xor haqida qanday tushunchaga ega bo‘ladi?",
+  "a": [
+   "Chuqur kasbiy tushunchaga",
+   "Umumiy tushunchaga",
+   "Orkestr haqida tushunchaga",
+   "Hech qanday tushunchaga"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Umumiy tushunchaga.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola musiqaga mos holda qanday harakatlana oladi?",
+  "a": [
+   "Yordam bilan harakatlana oladi",
+   "Qo‘l ushlab harakatlana oladi",
+   "Mustaqil harakatlana oladi",
+   "Harakatlanishga qiynaladi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Mustaqil harakatlana oladi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola qaysi cholg‘u asboblarini taniydi va nomini biladi?",
+  "a": [
+   "Skripka, baraban, doira, dutor, karnay, nay",
+   "Skripka, truba, nog‘ora, chang, karnay",
+   "Fortepiano, metallofon, buben, qo‘ng‘iroqcha",
+   "Arfa, fleyta, rubob, safoil"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Skripka, baraban, doira, dutor, karnay, nay.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola obrazli harakatlar bilan nima qiladi?",
+  "a": [
+   "Turli obrazli harakatlar o‘ylab topadi",
+   "Tayyor harakatlarni aynan takrorlaydi",
+   "Harakatlarni chetdan tomosha qiladi",
+   "Harakatlardan qochib, chetda turadi"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Turli obrazli harakatlar o‘ylab topadi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ },
+ {
+  "q": "O‘quv yili oxirida bola qaysi tadbirlarda faol ishtirok etadi?",
+  "a": [
+   "Nazorat ishi va yozma imtihon soatlarida",
+   "Bayram ertaliklari va ko‘ngil ochish soatlarida",
+   "Sport musobaqalari va yurish mashg‘ulotlarida",
+   "Ota-onalar yig‘ilishi va maslahat soatlarida"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Bayram ertaliklari va ko‘ngil ochish soatlarida.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 114–115-betlar."
+ }
+];
+
+const mtt2021V16Questions = [
+ {
+  "q": "O‘zbekiston Respublikasi madhiyasi kuyi va qo‘shig‘ini bola nimalardan farqlaydi (1-band)?",
+  "a": [
+   "Boshqa musiqiy asarlardan",
+   "Davlat bayrog‘i va gerbidan",
+   "Mashhur shoirlar she’rlaridan",
+   "Davlat bayramlari tarixidan"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Boshqa musiqiy asarlardan.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Tinglagan musiqiy asarining nimasini bola o‘z-o‘zi bilan tasdiqlaydi (2-band)?",
+  "a": [
+   "Muallifini",
+   "Yozilgan yilini",
+   "Cholg‘ulari sonini",
+   "Xarakterini"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Xarakterini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Qo‘shiq xarakteri va kuy intonatsiyasini bola qanday izohlaydi (3-band)?",
+  "a": [
+   "Yordam bilan izohlaydi",
+   "Guruh bilan izohlaydi",
+   "Mustaqil izohlaydi",
+   "Izohlashga qiynaladi"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Mustaqil izohlaydi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Qo‘shiq qismlari qaysi qatorda to‘g‘ri berilgan (4-band)?",
+  "a": [
+   "Kirish, ekspozitsiya, ishlanma, repriza",
+   "Kirish, kulminatsiya, koda, interlyudiya",
+   "Naqarot, kadensiya, finale, uvertyura",
+   "Musiqiy kirish, kuplet, naqarot, musiqiy yakuniy qism"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Musiqiy kirish, kuplet, naqarot, musiqiy yakuniy qism.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Qo‘shiqlarni qanday kuylaydi (5-band)?",
+  "a": [
+   "Baland ovozda, tempga qaramay, ohang xarakteriga e’tibor bermasdan",
+   "Bir xil dinamikada, to‘xtovsiz, nafas olishga e’tibor bermay va tezlashtirib",
+   "Nafas olishga e’tibor bermay, har bir so‘zni cho‘zib, tempni o‘zgartirib",
+   "Musiqa tempi, to‘g‘ri nafas olib, intonatsiya va xarakteriga mos"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Musiqa tempi, to‘g‘ri nafas olib, intonatsiya va xarakteriga mos.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Qaysi xarakterdagi qo‘shiqlarni kuylaydi (6-band)?",
+  "a": [
+   "Lirik xarakterdagi",
+   "Marsh xarakteridagi",
+   "Hajviy xarakterdagi",
+   "Epik xarakterdagi"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Lirik xarakterdagi.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Qaysi musiqiy atamalarni biladi va farqlaydi (7-band)?",
+  "a": [
+   "Fermata, sinkopa, kadensiya, arpedjio va staccato",
+   "Ariya, romans, kantata, oratoriya va rekviem",
+   "Nota tovushqatori, butun nota, chorak nota",
+   "Lad, tonallik, modulyatsiya va sekvensiya"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Nota tovushqatori, butun nota, chorak nota.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "8-bandga ko‘ra, bola nimalar haqida biladi?",
+  "a": [
+   "Barcha rassomlar haqida",
+   "Ayrim shoirlar haqida",
+   "Ayrim bastakorlar haqida",
+   "Ayrim raqqosalar haqida"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Ayrim bastakorlar haqida.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Raqs harakatlarini qaysi shakllarda to‘g‘ri bajaradi (10-band)?",
+  "a": [
+   "Doira bo‘lib, qatorda va orqama-orqa turib",
+   "Yakkaxon, juftlik va uch kishilik jamoada (to‘rtlik)",
+   "Yakkaxon, juftlik, jamoaviy juftlikda (xorovod)",
+   "Jamoada, juftliksiz, bir xil harakatlar bilan"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Yakkaxon, juftlik, jamoaviy juftlikda (xorovod).<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Doira bo‘ylab juftlikda qaysi harakatlarni bajaradi (10-band)?",
+  "a": [
+   "Yurish, yugurish, hakkalab sakrab yurish, keng va tor doira bo‘lish va ikkita doira bo‘lib yurish",
+   "Yurish, yugurish, bir joyda turib aylanish, qo‘l ushlab doira bo‘lish va juftlikda ketma-ket saflanish",
+   "Hakkalab sakrab yurish, orqaga qadam tashlash, tor doirada to‘xtab turish va juftlikda tepaga sakrash",
+   "Bitta katta doira hosil qilish, doira markaziga yig‘ilish, qarsak chalib o‘tirish va yakka raqsga tushish"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Yurish, yugurish, hakkalab sakrab yurish, keng va tor doira bo‘lish va ikkita doira bo‘lib yurish.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Milliy kuyga sahnalashtirilgan nimaning xarakterini tushunadi (11-band)?",
+  "a": [
+   "Qo‘shiq xarakterini",
+   "Marsh xarakterini",
+   "Raqs xarakterini",
+   "Alla xarakterini"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Raqs xarakterini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "11-bandda keltirilgan milliy raqs elementlari qaysilar?",
+  "a": [
+   "Ko‘zguga qara, maysani sila",
+   "Qorbo‘ron, boylandi",
+   "Dilxiroj, palov",
+   "Annushka, quvnoq g‘ozlar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Ko‘zguga qara, maysani sila.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Yoqtirgan kuyiga mos nimani mustahkam o‘ylab topadi (12-band)?",
+  "a": [
+   "Raqs harakatlarini",
+   "Qo‘shiq so‘zlarini",
+   "Cholg‘u asbobini",
+   "Nota yozuvini"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Raqs harakatlarini.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Orkestr haqida tushunchaga ega bo‘lishda qaysi tushunchalar keltirilgan (13-band)?",
+  "a": [
+   "Orkestr, xor va dutor, nay, karnay",
+   "Orkestr, simfonik orkestr va skripka, fleyta, arfa",
+   "Zarbli orkestr va baraban, doira, nog‘ora",
+   "Xor, ansambl va fortepiano, metallofon, buben"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Orkestr, simfonik orkestr va skripka, fleyta, arfa.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "14-bandga ko‘ra, bola nima haqida tushunchaga ega bo‘ladi?",
+  "a": [
+   "Simfoniya va kantata haqida",
+   "Romans va ariya haqida",
+   "Balet va sirk haqida",
+   "Opera va balet haqida"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Opera va balet haqida.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Ovozidan farqlaydigan milliy musiqiy cholg‘u asboblari qaysi qatorda to‘g‘ri berilgan (15-band)?",
+  "a": [
+   "Baraban, doira, triangel, kastanyet",
+   "Doira, nog‘ora, safoil, taxta qarsak",
+   "Skripka, fleyta, arfa, truba va fagot",
+   "Fortepiano, metallofon, buben, ksilofon"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Doira, nog‘ora, safoil, taxta qarsak.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Ovozidan farqlaydigan zarbli musiqiy cholg‘u asboblari qaysi qatorda to‘g‘ri berilgan (16-band)?",
+  "a": [
+   "Karnay, surnay, nay",
+   "Baraban, doira",
+   "Skripka, fleyta",
+   "Dutor, rubob"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Baraban, doira.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ },
+ {
+  "q": "Yoshiga mos musiqiy asboblarni qanday chaladi (17-band)?",
+  "a": [
+   "Orkestr va xor tarkibida",
+   "Dirijyor boshqaruvida jo‘rsiz",
+   "Notasiz, yodlab, jo‘rsiz",
+   "Yakkaxon va ansamblda"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Yakkaxon va ansamblda.<br><br>📖 Manba: «Maktabgacha ta’lim muassasalarida musiqa …» darsligi, 115-bet."
+ }
+];
+
+const mtt2021V17Questions = [
+ {
+  "q": "Tavsifda «Utochka» («O‘rdak») o‘yinining nechta varianti berilgan?",
+  "a": [
+   "Bitta varianti",
+   "Uchta varianti",
+   "To‘rtta varianti",
+   "Ikkita varianti"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Ikkita varianti.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "O‘yin boshida bolalar qanday shaklda turadilar?",
+  "a": [
+   "Doira shaklida qo‘llarini ushlashib turadilar",
+   "Ikki qator bo‘lib yelkama-yelka turadilar",
+   "Yarim doira shaklida qo‘llarini belga qo‘yib turadilar",
+   "Bir qator bo‘lib bir-birining ortidan turadilar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Doira shaklida qo‘llarini ushlashib turadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "«Ona o‘rdak» va «o‘rdakchalar» o‘yin boshida qayerda turadilar?",
+  "a": [
+   "Doira o‘rtasida bir-biriga yaqin turadilar",
+   "Doira tashqarisida turadilar",
+   "Bolalar orasida qo‘l ushlashib turadilar",
+   "Doiraning bir chetida o‘tirib turadilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Doira tashqarisida turadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "Qo‘shiqning 1-bandida bolalar nima qiladilar?",
+  "a": [
+   "Joyida to‘xtab, qarsak chalib kuylaydilar",
+   "Doira o‘rtasiga yig‘ilib raqsga tushadilar",
+   "Aylanib kuylaydilar",
+   "O‘tirib, surnay chalishga taqlid qiladilar"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Aylanib kuylaydilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "1-bandda «Ona o‘rdak» va «o‘rdakchalar» qaysi tomonga harakatlanadilar?",
+  "a": [
+   "Bolalar bilan bir tomonga, ularning ketidan",
+   "Doira ichida joyida aylanib",
+   "Doira o‘rtasiga qarab",
+   "Bolalarga qarama-qarshi tomonga"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Bolalarga qarama-qarshi tomonga.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "1-band tugayotganda bolalar qanday harakatlarga taqlid qilib, harakatlarni bajaradilar?",
+  "a": [
+   "Surnaychada chalish harakatlariga",
+   "Nog‘ora chalish harakatlariga",
+   "Doira chalish harakatlariga",
+   "Qo‘ng‘iroq chalish harakatlariga"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Surnaychada chalish harakatlariga.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "1-band tugayotgan paytda «Ona o‘rdak» va «o‘rdakchalar» nima qiladilar?",
+  "a": [
+   "Doira tashqarisiga chiqib ketadilar",
+   "Doira ichiga kirib oladilar",
+   "Tik turgan bolalar orasidan o‘tadilar",
+   "Doira bo‘ylab yugurib aylanadilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Doira ichiga kirib oladilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-bandda bolalar nima qiladilar?",
+  "a": [
+   "Qarsak chalib, joyida turadilar",
+   "Doira o‘rtasiga kirib o‘tirib oladilar",
+   "Qo‘llarini ushlab doira bo‘ylab harakatlanadilar",
+   "Qo‘llarini tushirib, teskari tomonga yuradilar"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Qo‘llarini ushlab doira bo‘ylab harakatlanadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-bandda «Ona o‘rdak» va «o‘rdakchalar» doira ichida qanday harakatlanadilar?",
+  "a": [
+   "Qanotlarini yelpib, raqsga tushib",
+   "Xuddi suvda suzayotganday har tomonga",
+   "Bir joyda o‘tirib, boshlarini silkitib",
+   "Doira bo‘ylab yugurib, qarsak chalib"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Xuddi suvda suzayotganday har tomonga.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-band tugayotganda bolalar surnaychada chalishga taqlid qilganda qanday holatda bo‘ladilar?",
+  "a": [
+   "Cho‘nqayib o‘tirgan holda, qo‘llarini ushlab",
+   "Doira bo‘ylab yurayotgan holda",
+   "Qo‘llarini ushlab aylanayotgan holda",
+   "Tik turgan holda, bir joyda"
+  ],
+  "correct": 3,
+  "explain": "✅ To‘g‘ri javob: Tik turgan holda, bir joyda.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-band tugayotganda «Ona o‘rdak» va «o‘rdakchalar» nima qiladilar?",
+  "a": [
+   "Doiradan tashqariga chiqib ketadilar",
+   "Xuddi suvda suzayotganday harakatlanishni davom ettiradilar",
+   "Bolalarga qo‘shilib, surnay chalishga taqlid qiladilar",
+   "Doira o‘rtasida o‘tirib dam oladilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Xuddi suvda suzayotganday harakatlanishni davom ettiradilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "3-bandda «Ona o‘rdak» va «o‘rdakchalar» nima qiladilar?",
+  "a": [
+   "Doira ichida suvda suzayotganday harakatlanadilar",
+   "Qarsak chalib, doira bo‘ylab yuguradilar",
+   "Goh u, goh bu tomonga qanotlari (qo‘llari) bilan yelpinib, raqsga tushadilar",
+   "Doiradan chiqib, bolalar orqasiga o‘tadilar"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Goh u, goh bu tomonga qanotlari (qo‘llari) bilan yelpinib, raqsga tushadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "3-band tugayotganda bolalar nima qiladilar?",
+  "a": [
+   "Qo‘llarini ushlab, doira bo‘ylab yuguradilar",
+   "Surnaychada chalish harakatlariga taqlid qiladilar",
+   "Qanotlarini yelpib, raqsga tushadilar",
+   "Qo‘llarini ko‘tarib, joyida aylanadilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Surnaychada chalish harakatlariga taqlid qiladilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "4-bandda bolalar nima qiladilar?",
+  "a": [
+   "Qo‘llarini ushlab, doira bo‘ylab harakatlanadilar",
+   "Joyida turib, qarsak chaladilar",
+   "Doira ichiga kirib, suzishga taqlid qiladilar",
+   "O‘tirib, qo‘shiqni sekin kuylaydilar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Qo‘llarini ushlab, doira bo‘ylab harakatlanadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "4-bandda «Ona o‘rdak» va «o‘rdakchalar» qanday harakatlanadilar?",
+  "a": [
+   "Doira tashqarisida bolalar bilan birga yuradilar",
+   "Doira ichida suvda suzayotganday",
+   "Doira o‘rtasida yelpinib, raqsga tushib",
+   "Bolalar orasida to‘xtab turadilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Doira ichida suvda suzayotganday.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "4-band tugayotganda «Ona o‘rdak» va «o‘rdakchalar» qanday harakat qiladilar?",
+  "a": [
+   "Xuddi suvdan «qirg‘oqqa» chiqqandek tik turgan bolalar orasidan o‘tadilar",
+   "Doira ichida suzishni davom ettirib, o‘tirib oladilar",
+   "Bolalar bilan qo‘l ushlashib, doira bo‘ylab yuradilar",
+   "Doira tashqarisiga chiqib, qarsak chaladilar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Xuddi suvdan «qirg‘oqqa» chiqqandek tik turgan bolalar orasidan o‘tadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "1-variantda qo‘shiq nechta banddan iborat?",
+  "a": [
+   "2 ta band",
+   "3 ta band",
+   "4 ta band",
+   "5 ta band"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: 4 ta band.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-variantda «Ona o‘rdak» va «o‘rdakchalar» qanday tanlanadi?",
+  "a": [
+   "Bolalar orasidan doira ichida maxsus belgilar ustida o‘tirgan bolalar tanlanadi",
+   "Musiqa rahbari o‘zi xohlagan bolalarni tanlaydi",
+   "Bolalar sanashib, qur’a tashlash orqali tanlanadi",
+   "Doira tashqarisida turgan bolalar tanlanadi"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Bolalar orasidan doira ichida maxsus belgilar ustida o‘tirgan bolalar tanlanadi.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-variantning 1-bandida bolalar nima qiladilar?",
+  "a": [
+   "Qo‘llarini ushlab, chap tomonga yuradilar",
+   "Qo‘llarini ushlab, o‘ng tomonga yuradilar",
+   "Qarsak chalib, joyida aylanadilar",
+   "Qo‘llarini ushlab, doira o‘rtasiga yuradilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Qo‘llarini ushlab, o‘ng tomonga yuradilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-variantning 1-bandida «o‘rdakchalar» va «Ona o‘rdak» qayerda o‘tirishibdi?",
+  "a": [
+   "«Ona o‘rdak» doira o‘rtasida, «o‘rdakchalar» doira tashqarisida",
+   "«O‘rdakchalar» doira o‘rtasida, «Ona o‘rdak» doira tashqarisida",
+   "Ikkalasi ham doira o‘rtasida",
+   "Ikkalasi ham doira tashqarisida"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «O‘rdakchalar» doira o‘rtasida, «Ona o‘rdak» doira tashqarisida.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-bandda doira bo‘ylab yurayotgan bolalar nima qiladilar?",
+  "a": [
+   "Bir joyda to‘xtaydilar",
+   "Tezroq yugurishga o‘tadilar",
+   "Qarsak chalib yuradilar",
+   "Orqaga qaytib yuradilar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Bir joyda to‘xtaydilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "2-bandda «o‘rdakchalar» nima qiladilar?",
+  "a": [
+   "Doira ichiga kirayotgan «Ona o‘rdak» ketidan yuguradilar",
+   "Doira o‘rtasida o‘tirib qoladilar",
+   "Bolalar bilan birga to‘xtab turadilar",
+   "Raqsga tushib, qarsak chaladilar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Doira ichiga kirayotgan «Ona o‘rdak» ketidan yuguradilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "3-bandda doira bo‘lib turgan bolalar nima qiladilar?",
+  "a": [
+   "Surnay chalishga taqlid qiladilar",
+   "Qarsak chaladilar",
+   "Doira bo‘ylab yuguradilar",
+   "Qo‘llarini ushlab aylanadilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Qarsak chaladilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "3-bandda «o‘rdakchalar» nima qiladilar?",
+  "a": [
+   "Qarsak chaladilar",
+   "Doiradan chiqib yuguradilar",
+   "Raqsga tushadilar",
+   "Surnaychalarni chaladilar"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: Raqsga tushadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "4-bandda bolalar nima qiladilar?",
+  "a": [
+   "Surnaychalarni chaladilar",
+   "Qarsak chaladilar",
+   "Raqsga tushadilar",
+   "Doira bo‘ylab yuguradilar"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: Surnaychalarni chaladilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "4-bandda «o‘rdakchalar» «Ona o‘rdak»ka ergashib nima qiladilar?",
+  "a": [
+   "Doira ichida suzishni davom ettiradilar",
+   "Doira ichidan chiqadilar va doira bo‘ylab yuguradilar",
+   "Bolalar orasiga kirib o‘tirib oladilar",
+   "Doira o‘rtasida raqsga tushadilar"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: Doira ichidan chiqadilar va doira bo‘ylab yuguradilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "Qo‘shiq naqaroti tugayotganda «o‘rdakchalar» qayerda to‘xtaydilar?",
+  "a": [
+   "O‘zlarining ro‘parasidagi bolalar orqa tomonida",
+   "Doira o‘rtasida, bir-birining yonida",
+   "«Ona o‘rdak»ning yonida, doira tashqarisida",
+   "Eng yaqin bolalarning yon tomonida"
+  ],
+  "correct": 0,
+  "explain": "✅ To‘g‘ri javob: O‘zlarining ro‘parasidagi bolalar orqa tomonida.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "«O‘rdakchalar» o‘sha bolalarni qanday harakat qiladilar?",
+  "a": [
+   "Qo‘llaridan ushlab tortadilar",
+   "Orqaga qarab sekin itaradilar",
+   "O‘rtaga qarab yengil turtadilar",
+   "Yelkasiga qo‘l qo‘yib to‘xtatadilar"
+  ],
+  "correct": 2,
+  "explain": "✅ To‘g‘ri javob: O‘rtaga qarab yengil turtadilar.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ },
+ {
+  "q": "Turtilgan bolalar kimlarga aylanadilar?",
+  "a": [
+   "«Ona o‘rdak»ka",
+   "«O‘rdakchalar»ga",
+   "Surnaychilarga",
+   "Doira tashqarisidagi tomoshabinlarga"
+  ],
+  "correct": 1,
+  "explain": "✅ To‘g‘ri javob: «O‘rdakchalar»ga.<br><br>📖 Manba: «Utochka» («O‘rdak») o‘yini tavsifi."
+ }
+];
+
+const mtt2021Extra = {mtt2021v8:mtt2021V8Questions,mtt2021v9:mtt2021V9Questions,mtt2021v10:mtt2021V10Questions,mtt2021v11:mtt2021V11Questions,mtt2021v12:mtt2021V12Questions,mtt2021v14:mtt2021V14Questions,mtt2021v15:mtt2021V15Questions,mtt2021v16:mtt2021V16Questions,mtt2021v17:mtt2021V17Questions};
+
+const mtt2021ExtraNames = {"mtt2021v8": "8-variant: Musiqa tinglash", "mtt2021v9": "9-variant: Musiqiy qobiliyat, bayramlar va repertuar", "mtt2021v10": "10-variant: Musiqiy-ritmik harakatlar", "mtt2021v11": "11-variant: Raqs", "mtt2021v12": "12-variant: Qo‘shiq aytish", "mtt2021v14": "13-variant: Musiqiy-ta’limiy o‘yin va musiqaga oid ma’lumotlar", "mtt2021v15": "14-variant: O‘quv yili oxirida bola …", "mtt2021v17": "16-variant: «Utochka» («O‘rdak») o‘yini", "mtt2021v16": "15-variant: Davlat talablari asosida musiqiy qobiliyatlarni rivojlantirish"};
+
 
 
 const mttMusiqa1Questions = [
@@ -11020,10 +12864,10 @@ function _watchPremiumVideoPaid(btn) {
 document.addEventListener('DOMContentLoaded', renderDailyQuiz);
 
 // Kunlik test yoqilgan (vaqtincha o'chirish uchun false qiling)
-const DAILY_TEST_ENABLED = true;
+const DAILY_TEST_ENABLED = false;
 
 function openDailyPanel(){
-  if(!DAILY_TEST_ENABLED) return;
+  if(!DAILY_TEST_ENABLED){ showToast('🛠️ Profilaktik'); return; }
   document.getElementById('daily-panel').classList.add('open');
   renderDailyQuiz();
 }
@@ -15694,8 +17538,21 @@ window.showScreen=showScreen=function(id,push){
     list.scrollTop = 0;
   }
 
+  var srchHist = false;
+  function srchTgBack(show) {
+    try {
+      var tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && tg.BackButton) {
+        if (show) tg.BackButton.show();
+        else if (typeof navStack !== 'undefined' && navStack[navStack.length - 1] === 'home') tg.BackButton.hide();
+      }
+    } catch (e) {}
+  }
   window.srchShow = function () {
     var ov = $('srch-overlay'); ov.classList.add('on');
+    // Orqaga harakati platformani yopmasligi uchun qidiruvga alohida history yozuvi qo'yamiz
+    if (!srchHist) { try { history.pushState({ srch: 1 }, '', ''); srchHist = true; } catch (e) {} }
+    srchTgBack(true);
     document.body.style.overflow = 'hidden';
     if (!IDX) build();
     if (!$('srch-input').value) run();
@@ -15706,10 +17563,16 @@ window.showScreen=showScreen=function(id,push){
       try { checkAccess().then(function () { if (RES.length) render(false); }, function () {}); } catch (e) {}
     }
   };
-  window.srchClose = function () {
+  // mode: 'pop' — history yozuvi tizim orqaga harakati bilan olingan; 'keep' — history'ga tegmaymiz
+  window.srchClose = function (mode) {
     $('srch-overlay').classList.remove('on');
     document.body.style.overflow = '';
     try { $('srch-input').blur(); } catch (e) {}
+    if (srchHist) {
+      srchHist = false;
+      if (mode !== 'pop' && mode !== 'keep') { window.__srchSkipPop = 1; try { history.back(); } catch (e) { window.__srchSkipPop = 0; } }
+    }
+    srchTgBack(false);
   };
   window.srchClear = function () { $('srch-input').value = ''; run(); $('srch-input').focus(); };
   window.srchMore = function () { render(true); };
@@ -15722,7 +17585,7 @@ window.showScreen=showScreen=function(id,push){
   window.srchLocked = function () { if (typeof showNoAccessPopup === 'function') showNoAccessPopup(); };
   window.srchOpen = function (i) {
     var it = RES[i]; if (!it || !it.open) return;
-    window.srchClose();
+    window.srchClose('keep');
     var t = it.open[0], v = it.open[1];
     try {
       if (t === 't' && typeof openTheoryVariant === 'function') openTheoryVariant(v, null);
