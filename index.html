@@ -2419,7 +2419,7 @@ body.gm-board .hf-tile,body.gm-board .hf-slot{width:92px;height:100px;font-size:
       <div class="hf-pic" id="hf-pic"></div>
       <div class="hf-row" id="hf-tiles"></div>
       <div class="hf-row hf-slots" id="hf-slots"></div>
-      <div class="ng-btns"><button class="ng-btn b2" id="hf-hint">💡 Yordam</button><button class="ng-btn b1" id="hf-clr">↺ Tozalash</button><button class="ng-btn b4" id="hf-skip">⏭ O'tkazish</button><button class="ng-btn b3" id="hf-new">▶ Boshlash</button></div>
+      <div class="ng-btns"><button class="ng-btn b2" id="hf-hint">💡 Yordam (3)</button><button class="ng-btn b1" id="hf-clr">↺ Tozalash</button><button class="ng-btn b4" id="hf-skip">⏭ O'tkazish</button><button class="ng-btn b3" id="hf-new">▶ Boshlash</button></div>
     </div>
   </div>
 </div>
@@ -18120,7 +18120,7 @@ function hPool(){const a=[];Object.keys(POOL).forEach(g=>POOL[g].forEach(x=>{if(
 function hSetMsg(h,small){$('hf-msg').innerHTML=h+(small?'<small>'+small+'</small>':'');}
 function hBestGet(){try{return +localStorage.getItem('mq_harf_best')||0;}catch(_){return 0;}}
 function hBestSet(v){try{localStorage.setItem('mq_harf_best',String(v));}catch(_){}}
-function hStats(){$('hf-fd').textContent=H.found;$('hf-hl').textContent=H.hints;}
+function hStats(){$('hf-fd').textContent=H.found;$('hf-hl').textContent=H.hints;const hb=$('hf-hint');hb.textContent='💡 Yordam ('+H.hints+')';hb.classList.toggle('off',H.hints<=0);}
 function hTmShow(sec){
   const m=Math.floor(sec/60),r=sec%60,el=$('hf-tm');
   el.textContent=m+':'+(r<10?'0':'')+r;
