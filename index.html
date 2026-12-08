@@ -1003,13 +1003,12 @@ body.gm-board .hf-tile,body.gm-board .hf-slot{width:92px;height:100px;font-size:
       </div>
     </div>
 
-    <div class="card" onclick="showScreen('books')">
+    <div class="card" onclick="showScreen('maktab-spets')">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="card-icon" style="background:linear-gradient(150deg,rgba(76,175,125,0.22),rgba(76,175,125,0.06));color:#7dd4a8">📖</div>
-        <div><div style="font-size:15px;font-weight:600">Maktab darsliklari</div><div style="font-size:12px;color:var(--muted)">1-7 sinf darsliklari + testlar</div></div>
+        <div class="card-icon" style="background:linear-gradient(150deg,rgba(76,175,125,0.22),rgba(76,175,125,0.06));color:#7dd4a8">📘</div>
+        <div><div style="font-size:15px;font-weight:600">Maktab spetsifikatsiyasi</div><div style="font-size:12px;color:var(--muted)">Maktab darsliklari va S. Begmatov</div></div>
         <span style="margin-left:auto;color:var(--accent)">›</span>
       </div>
-
     </div>
 
     <div class="card" onclick="showScreen('theory')">
@@ -1064,9 +1063,42 @@ body.gm-board .hf-tile,body.gm-board .hf-slot{width:92px;height:100px;font-size:
   </div>
 </div>
 
+<!-- MAKTAB SPETSIFIKATSIYASI -->
+<div id="screen-maktab-spets" class="screen">
+  <button class="back-btn" onclick="showScreen('home')">‹ Orqaga</button>
+  <div class="header" style="padding-top:8px">
+    <span class="note-icon">📘</span>
+    <h1>Maktab spetsifikatsiyasi</h1>
+    <p>Maktab darsliklari va O'zbek musiqa tarixi</p>
+  </div>
+  <div class="page-content">
+    <div class="card" onclick="showScreen('books')">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:34px">📖</span>
+        <div>
+          <div style="font-size:15px;font-weight:600">Maktab darsliklari</div>
+          <div style="font-size:12px;color:var(--muted)">1-7 sinf darsliklari + testlar</div>
+        </div>
+        <span style="margin-left:auto;color:var(--accent);font-size:18px">›</span>
+      </div>
+    </div>
+    <div class="card" onclick="showScreen('tarix')">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:34px">📜</span>
+        <div>
+          <div style="font-size:15px;font-weight:600">S. Begmatov</div>
+          <div style="font-size:12px;color:var(--muted)">O'zbek musiqa tarixi — S. Begmatov, 2018</div>
+        </div>
+        <span style="margin-left:auto;color:var(--accent);font-size:18px">›</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MAKTAB DARSLIKLARI -->
 <div id="screen-books" class="screen">
-  <div class="header">
+  <button class="back-btn" onclick="showScreen('maktab-spets')">‹ Orqaga</button>
+  <div class="header" style="padding-top:8px">
     <span class="note-icon">📖</span>
     <h1>Maktab darsliklari</h1>
     <p>O'qish, yuklab olish va test ishlash</p>
@@ -1338,16 +1370,6 @@ body.gm-board .hf-tile,body.gm-board .hf-slot{width:92px;height:100px;font-size:
         <div>
           <div style="font-size:15px;font-weight:600">Eski</div>
           <div style="font-size:12px;color:var(--muted)">21 ta variant, jami 510 ta savol</div>
-        </div>
-        <span style="margin-left:auto;color:var(--accent);font-size:20px">›</span>
-      </div>
-    </div>
-    <div class="card" onclick="showScreen('tarix')">
-      <div style="display:flex;align-items:center;gap:12px">
-        <span style="font-size:32px">📜</span>
-        <div>
-          <div style="font-size:15px;font-weight:600">Yangi S.Begmatov</div>
-          <div style="font-size:12px;color:var(--muted)">O'zbek musiqa tarixi — S. Begmatov, 2018</div>
         </div>
         <span style="margin-left:auto;color:var(--accent);font-size:20px">›</span>
       </div>
@@ -2029,7 +2051,7 @@ body.gm-board .hf-tile,body.gm-board .hf-slot{width:92px;height:100px;font-size:
 
 <!-- O'ZBEK MUSIQA TARIXI (S. Begmatov) -->
 <div id="screen-tarix" class="screen">
-  <button class="back-btn" onclick="showScreen('adabiyot-uzbek')">‹ Orqaga</button>
+  <button class="back-btn" onclick="showScreen('maktab-spets')">‹ Orqaga</button>
   <div class="header" style="padding-top:8px">
     <span class="note-icon">📜</span>
     <h1>O'zbek musiqa tarixi</h1>
