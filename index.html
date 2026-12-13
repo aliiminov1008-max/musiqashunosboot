@@ -9334,8 +9334,6 @@ renderBooks();
 function notifyAdmin(accessStatus) {
   try {
     const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-    const BOT_TOKEN = '8041175037:AAE7clXjIIgWW3VtO0C8-NqgytJiOBf0swM';
-    const ADMIN_ID = '5060424574';
 
     // Markdown ishlatmaymiz — ism/username ichida "_", "*", "[", "`" kabi belgilar
     // bo'lsa, Telegram parse_mode xatoligi qaytarib, butun xabarni rad etadi va
@@ -9362,25 +9360,15 @@ function notifyAdmin(accessStatus) {
     }
 
     function send(attemptsLeft) {
-      fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: ADMIN_ID,
-          text: text
-        })
-      }).then(function(res){
-        if (!res.ok && attemptsLeft > 0) {
+      // Xabar Apps Script (server) orqali yuboriladi — bot tokeni brauzer kodida saqlanmaydi
+      sessApi('sendMessage', { text: text }, false).then(function(d){
+        if (d && d.ok && d.result && d.result.message_id) {
+          // Xabarni jonli hisobot kartasiga aylantirish uchun message_id ni olamiz
+          try { sessAttachCard(d.result.message_id, text); } catch(e) {}
+        } else if (attemptsLeft > 0) {
           // Vaqtinchalik tarmoq/server xatosi bo'lsa — qayta urinib ko'ramiz
           setTimeout(function(){ send(attemptsLeft - 1); }, 1200);
-        } else if (res.ok) {
-          // Xabarni jonli hisobot kartasiga aylantirish uchun message_id ni olamiz
-          res.json().then(function(d){
-            try { if (d && d.result && d.result.message_id) sessAttachCard(d.result.message_id, text); } catch(e) {}
-          }).catch(function(){});
         }
-      }).catch(function(){
-        if (attemptsLeft > 0) setTimeout(function(){ send(attemptsLeft - 1); }, 1200);
       });
     }
     send(2);
@@ -9392,7 +9380,7 @@ function notifyAdmin(accessStatus) {
 // xabari jonli kartaga aylantiriladi: u har ~45 soniyada va bo'lim almashganda yangilanib turadi
 // (oxirgi faollik vaqti + kirilgan bo'limlar). Chiqish hodisasi kelsa — alohida «Chiqdi» xabari ham yuboriladi.
 var SESS = { entered: Date.now(), visits: [], cur: null, exited: false, msgId: null, base: '', editTimer: null };
-var SESS_BOT = '8041175037:AAE7clXjIIgWW3VtO0C8-NqgytJiOBf0swM';
+var SESS_RELAY = "https://script.google.com/macros/s/AKfycbxPRIqqPwArdmHfo6_NC_Ums6hieFgwdmjxbe4FXwjgBw56mB1vvhZvqjjWvhVrVy1A/exec"; // hisobotlar Apps Script orqali yuboriladi (token serverda)
 var SESS_ADMIN = '5060424574';
 
 function sessLabel(id) {
@@ -9443,12 +9431,15 @@ function sessUserText() {
 // Telegram Bot API chaqiruvi. beacon=true — sahifa yopilayotganda ham ketishi uchun.
 function sessApi(method, params, beacon) {
   try {
-    var url = 'https://api.telegram.org/bot' + SESS_BOT + '/' + method;
-    var body = new URLSearchParams(params);
+    var body = JSON.stringify({
+      action: method === 'editMessageText' ? 'edit' : 'send',
+      text: params.text,
+      message_id: params.message_id
+    });
     if (beacon && navigator.sendBeacon) {
-      try { if (navigator.sendBeacon(url, body)) return Promise.resolve(null); } catch (e) {}
+      try { if (navigator.sendBeacon(SESS_RELAY, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return Promise.resolve(null); } catch (e) {}
     }
-    return fetch(url, { method: 'POST', body: body, keepalive: true })
+    return fetch(SESS_RELAY, { method: 'POST', body: body, keepalive: true })
       .then(function (r) { return r.json(); })
       .catch(function () { return null; });
   } catch (e) { return Promise.resolve(null); }
