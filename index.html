@@ -20696,6 +20696,11 @@ window.wtOkIcon=function(d){ return (document.body && document.body.classList.co
 .bdg-big img{width:110px;height:110px;animation:bdgPop .7s ease-out both}
 @keyframes bdgPop{0%{transform:scale(.2) rotate(-40deg);opacity:0}70%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 .bl-wins{margin-top:10px;font-size:14px;line-height:1.5}
+.bl-rules{margin:0;padding:0;list-style:none;counter-reset:blr;display:grid;gap:8px}
+.bl-rules li{counter-increment:blr;display:flex;gap:9px;font-size:13.5px;line-height:1.45;align-items:flex-start}
+.bl-rules li::before{content:counter(blr);flex:none;width:22px;height:22px;border-radius:50%;background:rgba(212,175,106,.18);border:1px solid var(--accent);color:var(--accent2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.bl-secs{display:flex;flex-wrap:wrap;gap:6px}
+.bl-secs span{font-size:12px;line-height:1.2;padding:6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border)}
 @media (prefers-reduced-motion:reduce){.bdg-big img{animation:none}}
 </style>
 
@@ -20706,7 +20711,7 @@ window.wtOkIcon=function(d){ return (document.body && document.body.classList.co
 var FB_CFG={apiKey:"AIzaSyCneVdsbT6oFggQIPuJMkI-kYCfvFVgHag",authDomain:"musiqashunos-bellashuv.firebaseapp.com",databaseURL:"https://musiqashunos-bellashuv-default-rtdb.europe-west1.firebasedatabase.app",projectId:"musiqashunos-bellashuv",storageBucket:"musiqashunos-bellashuv.firebasestorage.app",messagingSenderId:"1090061057442",appId:"1:1090061057442:web:6c77d140f27830940506fb"};
 var SDK=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'];
 var N_Q=10,Q_MS=30000,REVEAL_MS=3000,CYC=Q_MS+REVEAL_MS,LOBBY_MS=59000,EXTEND_MS=30000,START_DELAY=4000;
-var S={source:'school',db:null,offset:0,id:null,meta:null,players:{},scores:{},left:{},leftRef:null,qs:[],qi:-1,shown:'',phase:'idle',my:{score:0,correct:0},ans:{},pts:{},timer:null,refs:[],busy:false,dutyAt:0,startSeen:false,lbAt:0};
+var S={source:'all',db:null,offset:0,id:null,meta:null,players:{},scores:{},left:{},leftRef:null,qs:[],qi:-1,shown:'',phase:'idle',my:{score:0,correct:0},ans:{},pts:{},timer:null,refs:[],busy:false,dutyAt:0,startSeen:false,lbAt:0};
 var sdkP=null;
 function $(i){return document.getElementById(i);}
 function root(){return $('bl-root');}
@@ -20737,19 +20742,40 @@ function initDb(){
 function off(){S.refs.forEach(function(r){try{r.off();}catch(e){}}); S.refs=[];}
 function hash(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return h>>>0;}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function buildQs(){
-  var n=S.meta.bilet, pool=[];
-  /* Bellashuvda Kasb standarti savollari kirmaydi: bilet tarkibidan faqat musiqa savollari olinadi */
-  try{
-    var vs=S.meta.source==='mtt'?getBiletVariantsMTT():getBiletVariants();
-    var v=vs[(Number(n)||1)-1]; pool=v?v.music:[];
-  }catch(e){pool=[];}
-  pool=(pool||[]).filter(function(q){return q&&q.q&&Array.isArray(q.a)&&q.a.length>=2&&typeof q.correct==='number'&&!/kasb\s*standart/i.test(String(q._src||''));});
-  var r=rng(hash(S.id)), a=pool.slice();
-  for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
-  S.qs=a.slice(0,N_Q);
+/* Bellashuv savollari: faqat quyidagi bo'limlardan, har bo'limdan teng ulushda olinadi */
+var BL_SECTIONS=['Musiqa nazariyasi','Intervallar testi','O\'zbek musiqa adabiyoti','Jahon musiqa adabiyoti','O\'zbek kompozitorlari','S. Begmatov','Maktab darsliklari','Imtixonda tushgan savollar','Milliy sertifikat'];
+function secOf(q){
+  var s=String(q._src||''), base=s.split(' \u2014 ')[0];
+  if(/Milliy sertifikat/i.test(s)) return 'Milliy sertifikat';
+  if(base==='Maktab darsliklari' && /^Maktab darsliklari \u2014 tarix_v/.test(s)) return 'S. Begmatov';
+  return base;
 }
-function totalBilets(src){try{return (src==='mtt'?getBiletVariantsMTT():getBiletVariants()).length||1;}catch(e){return 1;}}
+function buildQs(){
+  var pool=[];
+  try{ pool=getAllTestQuestions()||[]; }catch(e){ pool=[]; }
+  var groups={};
+  pool.forEach(function(q){
+    if(!(q&&q.q&&Array.isArray(q.a)&&q.a.length>=2&&typeof q.correct==='number')) return;
+    if(/kasb\s*standart/i.test(String(q._src||''))) return;
+    var sc=secOf(q); if(BL_SECTIONS.indexOf(sc)<0) return;
+    (groups[sc]=groups[sc]||[]).push(q);
+  });
+  var r=rng(hash(S.id)), names=Object.keys(groups).sort();
+  function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  /* hamma qurilmada bir xil tartib: avval savol matni bo'yicha saralab, keyin seed bilan aralashtiramiz */
+  names.forEach(function(n){groups[n].sort(function(x,y){return String(x.q)<String(y.q)?-1:(String(x.q)>String(y.q)?1:0);}); groups[n]=shuf(groups[n]);});
+  names=shuf(names);
+  var out=[],k=0;
+  while(out.length<N_Q&&names.length){
+    var progressed=false;
+    for(var i=0;i<names.length&&out.length<N_Q;i++){
+      var g=groups[names[i]];
+      if(k<g.length){out.push(g[k]);progressed=true;}
+    }
+    k++; if(!progressed) break;
+  }
+  S.qs=out;
+}
 
 /* ---------- NISHONLAR: g'alabalar hisobi (Firebase: battle/wins/<uid>) ---------- */
 var WIN_STEP=5, MIN_CORRECT=5; /* nishon uchun 1-o'rin + kamida MIN_CORRECT ta to'g'ri javob */
@@ -20874,11 +20900,19 @@ function qHtml(text){
 function renderMenu(){
   S.phase='menu';
   root().innerHTML=
-   '<div class="bl-box"><div class="bl-h">1. Qaysi biletlar bo\'yicha bellashasiz?</div><div class="bl-src">'+
-   '<button id="bl-s-school" class="'+(S.source==='school'?'on':'')+'" onclick="BL.setSource(\'school\')">🏫 Maktab<small>maktab biletlari testlari</small></button>'+
-   '<button id="bl-s-mtt" class="'+(S.source==='mtt'?'on':'')+'" onclick="BL.setSource(\'mtt\')">🌱 MTT<small>maktabgacha biletlar testlari</small></button></div></div>'+
-   '<button class="bl-go" onclick="BL.search()">⚔️ Jamoa izlash</button>'+
-   '<div class="bl-note">Siz kabi bellashuv izlayotganlar bilan bir jamoaga tushasiz. Hammaga bir xil '+N_Q+' ta savol beriladi. Har savolga 30 soniya. G\'olib — eng ko\'p to\'g\'ri javob bergan; teng bo\'lsa, ball (tezlik) hal qiladi.</div>';
+   '<div class="bl-box"><div class="bl-h">📜 Bellashuv qoidalari</div><ol class="bl-rules">'+
+   '<li><span>«Jamoa izlash» tugmasini bosing — siz kabi bellashuv izlayotganlar bilan bir jamoaga tushasiz. Boshlanishi uchun kamida 2 kishi kerak.</span></li>'+
+   '<li><span>Hammaga bir xil '+N_Q+' ta savol beriladi.</span></li>'+
+   '<li><span>Har bir savolga 30 soniya beriladi. Javob berishingiz bilan to\'g\'ri javob va izoh ko\'rinadi.</span></li>'+
+   '<li><span>Har to\'g\'ri javob uchun 100 ball, tez javob bergan uchun 50 ballgacha qo\'shimcha bonus.</span></li>'+
+   '<li><span>G\'olib — eng ko\'p to\'g\'ri javob bergan ishtirokchi. Teng bo\'lsa, ball (tezlik) hal qiladi.</span></li>'+
+   '<li><span>O\'yin davomida chiqib ketsangiz, jadvalda «Tark etdi» deb belgilanadi.</span></li>'+
+   '<li><span>Kamida '+MIN_CORRECT+' ta to\'g\'ri javob bilan 1-o\'rinni olsangiz, g\'alaba hisoblanadi. Har '+WIN_STEP+' ta g\'alaba — yangi nishon.</span></li>'+
+   '</ol></div>'+
+   '<div class="bl-box"><div class="bl-h">📚 Savollar quyidagi bo\'limlardan olinadi</div><div class="bl-secs">'+
+   BL_SECTIONS.map(function(s){return '<span>'+escH(s)+'</span>';}).join('')+
+   '</div></div>'+
+   '<button class="bl-go" onclick="BL.search()">⚔️ Jamoa izlash</button>';
 }
 function setMsg(t,withBack){
   root().innerHTML='<div class="bl-box bl-c"><div style="font-size:15px;line-height:1.5">'+t+'</div></div>'+(withBack?'<button class="bl-go sec" onclick="BL.menu()">‹ Orqaga</button>':'');
@@ -20891,7 +20925,7 @@ function playersHtml(){
 }
 function renderLobby(){
   S.phase='lobby';
-  root().innerHTML='<div class="bl-box bl-c"><div class="bl-h">'+(S.meta&&S.meta.source==='mtt'?'🌱 MTT biletlari':'🏫 Maktab biletlari')+' · '+N_Q+' ta savol</div>'+
+  root().innerHTML='<div class="bl-box bl-c"><div class="bl-h">'+'⚔️ Aralash bo\'limlar'+' · '+N_Q+' ta savol</div>'+
    '<div class="bl-big" id="bl-big">…</div><div id="bl-lt" style="font-size:14px"></div>'+
    '<div class="bl-pl" id="bl-pl"></div></div>'+
    '<button class="bl-go sec" onclick="BL.cancel()">Bekor qilish</button>'+
@@ -20956,7 +20990,7 @@ function renderResult(){
    '<div class="bl-note">O\'rin to\'g\'ri javoblar soniga qarab belgilanadi. To\'g\'ri javoblar soni teng bo\'lsa, ball hal qiladi (har to\'g\'ri javob 100 ball + tezlik bonusi 50 gacha).</div></div>'+
    '<div class="bl-box"><div class="bl-h">Natijalar jadvali</div><div class="bl-lb">'+lbHtml(10)+'</div></div>'+
    '<button class="bl-go" onclick="BL.again()">🔁 Yana bellashaman</button>'+
-   '<button class="bl-go sec" onclick="BL.menu()">Manbani o\'zgartirish</button>'+
+   '<button class="bl-go sec" onclick="BL.menu()">📜 Qoidalar</button>'+
    '<button class="bl-go sec" onclick="showScreen(\'home\')">Chiqish</button>';
   return {pos:pos,total:a.length,correct:S.my.correct};
 }
@@ -20990,7 +21024,7 @@ function findOrCreate(){
   }
   function create(stale,n){
     var id=S.db.ref('battle/lobbies').push().key;
-    var meta={source:S.source,bilet:1+Math.floor(Math.random()*totalBilets(S.source)),created:sNow(),until:sNow()+LOBBY_MS};
+    var meta={source:S.source,created:sNow(),until:sNow()+LOBBY_MS};
     return S.db.ref('battle/lobbies/'+id+'/meta').set(meta).then(function(){
       if(n>=3) return open.set(id).then(function(){return {committed:true};});
       return open.transaction(function(c){return (c===(stale||null))?id:undefined;});
@@ -21111,7 +21145,7 @@ function pick(i){
   try{S.db.ref('battle/lobbies/'+S.id+'/scores/'+myUid()).set({n:myName(),s:S.my.score,c:S.my.correct});}catch(e){}
 }
 window.BL={
-  setSource:function(s){S.source=s;var a=$('bl-s-school'),b=$('bl-s-mtt');if(a)a.classList.toggle('on',s==='school');if(b)b.classList.toggle('on',s==='mtt');},
+  setSource:function(){},
   search:function(){
     if(typeof window.requireGroup==='function') window.requireGroup(search); else search();
   },
