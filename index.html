@@ -20,6 +20,9 @@
   .screen{display:none;animation:fadeIn 0.18s ease;}
   .screen.active{display:block;}
   @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes mqNewBounce{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}25%{transform:translateY(-5px) rotate(4deg) scale(1.12)}50%{transform:translateY(0) rotate(-6deg) scale(1)}75%{transform:translateY(-2px) rotate(3deg) scale(1.05)}}
+  @keyframes mqNewGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,0,.7)}50%{box-shadow:0 0 0 8px rgba(255,214,0,0)}}
+  .mq-new-badge{position:absolute;top:-11px;left:12px;background:linear-gradient(135deg,#ffe600,#ff7a00);color:#2a1200;font-size:13px;font-weight:900;letter-spacing:1.5px;padding:4px 13px;border:2px solid #fff;border-radius:999px;animation:mqNewBounce 1.6s ease-in-out infinite,mqNewGlow 1.6s ease-out infinite;pointer-events:none;z-index:2}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   @keyframes shimmer{0%{background-position:-120% 0}100%{background-position:220% 0}}
   @keyframes driftNote{0%{left:-4%;opacity:0}10%{opacity:.95}90%{opacity:.95}100%{left:102%;opacity:0}}
@@ -1919,6 +1922,14 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
       <h2>Bo'limlar</h2>
       <p>Nashrni tanlang</p>
       <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px">
+        <div onclick="showScreen('mtt-musiqa-2021')" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;position:relative">
+          <span class="mq-new-badge">NEW</span>
+          <div style="font-size:26px">🎶</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#fff">MTT da musiqa 2021</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">16 ta variant, 386 ta savol</div>
+          </div>
+        </div>
         <div onclick="showScreen('mttrahbar')" style="background:linear-gradient(135deg,#4a3a12,#c9962b);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px">
           <div style="font-size:26px">🎼</div>
           <div>
@@ -1947,13 +1958,6 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
             <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">6 ta variant, 126 ta savol</div>
           </div>
         </div>
-        <div onclick="showScreen('mtt-musiqa-2021')" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px">
-          <div style="font-size:26px">🎶</div>
-          <div>
-            <div style="font-size:14px;font-weight:600;color:#fff">MTT da musiqa 2021</div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">4 ta variant, 78 ta savol</div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -1970,7 +1974,7 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
     <div class="test-header" style="margin-top:8px">
       <div class="big">🎶</div>
       <h2>MTT da musiqa 2021</h2>
-      <p>Variantni tanlang</p>
+      <p>16 ta variant, jami <strong style="color:var(--accent)">386 ta</strong> savol</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
         <div onclick="startQuiz('mtt2021v1',null)" style="background:linear-gradient(135deg,#4a1a2c,#e84393);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">1-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
         <div onclick="startQuiz('mtt2021v2',null)" style="background:linear-gradient(135deg,#1a2a47,#2980b9);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">2-variant</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
@@ -1979,7 +1983,7 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
         <div onclick="startQuiz('mtt2021v5',null)" style="background:linear-gradient(135deg,#3a1a4a,#a03ae0);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">5-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqa tinglash va musiqiy-ritmik harakatlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">35 ta savol</div></div>
         <div onclick="startQuiz('mtt2021v6',null)" style="background:linear-gradient(135deg,#1a3a4a,#3ac9c0);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">6-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Qo‘shiq aytish va musiqiy ta’limiy o‘yinlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
         <div onclick="startQuiz('mtt2021v7',null)" style="background:linear-gradient(135deg,#4a3a1a,#e0a83a);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">7-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Bolalar cholg‘u asboblari bilan tanishtirish</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">30 ta savol</div></div>
-        <div onclick="startQuiz('mtt2021v8',null)" style="background:linear-gradient(135deg,#4a1a1a,#e74c3c);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">8-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqa tinglash</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">24 ta savol</div></div>
+        <div onclick="startQuiz('mtt2021v8',null)" style="background:linear-gradient(135deg,#4a1a1a,#e74c3c);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">8-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqa tinglash</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">26 ta savol</div></div>
         <div onclick="startQuiz('mtt2021v9',null)" style="background:linear-gradient(135deg,#1a2a47,#5b8def);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">9-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqiy qobiliyat, bayramlar va repertuar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">12 ta savol</div></div>
         <div onclick="startQuiz('mtt2021v10',null)" style="background:linear-gradient(135deg,#1a472a,#7bd957);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">10-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Musiqiy-ritmik harakatlar</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">12 ta savol</div></div>
         <div onclick="startQuiz('mtt2021v11',null)" style="background:linear-gradient(135deg,#4a2a1a,#e67e22);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;min-height:56px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:12px;font-weight:600;color:#fff;line-height:1.25">11-variant</div><div style="font-size:10px;color:rgba(255,255,255,0.92);margin-top:2px;line-height:1.2">Raqs</div><div style="font-size:10.5px;color:rgba(255,255,255,0.8);margin-top:3px">20 ta savol</div></div>
