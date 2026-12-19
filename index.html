@@ -8140,9 +8140,7 @@ function showSinfTest(testKey, sinfName) {
 // ============================================================
 let dailyQuizState = { current: 0, answered: {} };
 
-// Platformadagi test savollari (maktab darsliklari, jahon/o'zbek adabiyoti, kompozitorlar,
-// nazariya, intervallar, asarlar tahlili, metodika, imtixon va h.k). MTT va Kasb standarti
-// bo'limlarining savollari kunlik testlarga KIRITILMAYDI.
+// Platformadagi test savollari (butun baza) — kunlik testlar uchun alohida tanlov dailyBuildGroups() da.
 function getAllTestQuestions() {
   const sourceGroups = [
     {arr: intervalsQuestions, label: "Intervallar testi — 1-variant"},
@@ -8272,15 +8270,41 @@ function getAllTestQuestions() {
   });
 }
 
-// Bo'lim nomi: "Jahon musiqa adabiyoti — 3-variant" -> "Jahon musiqa adabiyoti"
-function dailySectionOf(q) {
-  return String(q._src || 'Boshqa').split(' — ')[0];
+// Kunlik test bo'limlari: Musiqa nazariyasi, Jahon musiqa adabiyoti, S. Begmatov, Intervallar,
+// MTT bo'limi (hammasi) va Musiqa metodikasi. Har kuni shulardan jami 10 ta savol chiqadi.
+const DAILY_SECTIONS = ['Musiqa nazariyasi', 'Jahon musiqa adabiyoti', 'S. Begmatov', 'Intervallar testi', "MTT bo'limi", 'Musiqa metodikasi'];
+function dailyBuildGroups() {
+  const groups = {}; DAILY_SECTIONS.forEach(s => { groups[s] = []; });
+  const seen = new Set();
+  function add(sec, q) {
+    if (!(q && q.q && Array.isArray(q.a) && q.a.length >= 2 && typeof q.correct === 'number')) return;
+    const k = String(q.q).replace(/\s+/g, ' ').trim().toLowerCase();
+    if (seen.has(k)) return; seen.add(k);
+    groups[sec].push(q);
+  }
+  try {
+    getAllTestQuestions().forEach(q => {
+      const s = String(q._src || ''), base = s.split(' — ')[0];
+      let sec = null;
+      if (base === 'Musiqa nazariyasi') sec = 'Musiqa nazariyasi';
+      else if (base === 'Jahon musiqa adabiyoti') sec = 'Jahon musiqa adabiyoti';
+      else if (s.indexOf('Maktab darsliklari — tarix_v') === 0) sec = 'S. Begmatov';
+      else if (base === 'Intervallar testi') sec = 'Intervallar testi';
+      else if (base === 'Metodika') sec = 'Musiqa metodikasi';
+      if (sec) add(sec, q);
+    });
+  } catch (e) {}
+  // MTT bo'limi: MTT-Musiqa, Ilk qadam (2- va 3-nashr), MTT metodikasi, MTT attestatsiya, MTT 2021
+  try { getAllMTTBiletQuestions().forEach(q => add("MTT bo'limi", q)); } catch (e) {}
+  [typeof MTT_MET_V5 !== 'undefined' ? MTT_MET_V5 : [], typeof MTT_MET_V6 !== 'undefined' ? MTT_MET_V6 : []].forEach(arr => arr.forEach(q => add("MTT bo'limi", q)));
+  [mtt2021V1Questions, mtt2021V2Questions, mtt2021V3Questions, mtt2021V4Questions, mtt2021V5Questions, mtt2021V6Questions, mtt2021V7Questions, mtt2021V8Questions, mtt2021V9Questions, mtt2021V10Questions, mtt2021V11Questions, mtt2021V12Questions, mtt2021V14Questions, mtt2021V15Questions, mtt2021V16Questions, mtt2021V17Questions]
+    .forEach(arr => (arr || []).forEach(q => add("MTT bo'limi", q)));
+  return groups;
 }
 
 function getDailyQuestions() {
   const today = new Date();
   const seed = today.getFullYear() * 10000 + (today.getMonth()+1) * 100 + today.getDate();
-  const allPool = getAllTestQuestions();
   // Seededrandom (LCG) — bir kun ichida hamma uchun bir xil savollar
   let s = seed;
   function rnd() { s = (s * 1664525 + 1013904223) & 0xffffffff; return (s >>> 0) / 0xffffffff; }
@@ -8293,11 +8317,13 @@ function getDailyQuestions() {
     return r;
   }
   // Savollarni bo'limlar bo'yicha guruhlaymiz — har kuni turli bo'limlardan 10 ta savol chiqadi
-  const bySection = {};
-  allPool.forEach(q => { (bySection[dailySectionOf(q)] = bySection[dailySectionOf(q)] || []).push(q); });
-  const sections = shuffleSeeded(Object.keys(bySection).sort());
+  const bySection = dailyBuildGroups();
+  const sections = shuffleSeeded(Object.keys(bySection).filter(n => bySection[n].length).sort());
   const pools = {};
-  sections.forEach(name => { pools[name] = shuffleSeeded(bySection[name]); });
+  sections.forEach(name => {
+    bySection[name].sort((x, y) => (String(x.q) < String(y.q) ? -1 : (String(x.q) > String(y.q) ? 1 : 0)));
+    pools[name] = shuffleSeeded(bySection[name]);
+  });
   const picked = [];
   // Har aylanishda har bir bo'limdan bittadan savol olamiz, 10 ta to'lguncha
   while (picked.length < 10) {
@@ -8324,7 +8350,7 @@ function renderDailyQuiz() {
         <h2>📝 Kunlik bepul testlar</h2>
         <span class="daily-badge">🗓 ${dateStr}</span>
       </div>
-      <div class="daily-sub">Platformadagi turli bo'limlardan (darsliklar, adabiyot, nazariya, intervallar, metodika va boshqalar) — har kuni yangi 10 ta savol</div>
+      <div class="daily-sub" style="font-size:12.5px;line-height:1.5;text-align:center;color:var(--dq-accent);font-weight:600;padding:2px 4px 10px">Atigi 45.000 so'm to'lov qilib, to'liq testlarni cheklanmagan tartibda ishlang. Eng muhimi — o'zingiz istalgan bo'sh vaqtda 🤗</div>
     </div>`;
 
   // Faqat joriy savol ko'rsatiladi: 1-savol javoblansa, uning o'rniga 2-savol,
@@ -14718,7 +14744,7 @@ function _watchPremiumVideoPaid(btn) {
 document.addEventListener('DOMContentLoaded', renderDailyQuiz);
 
 // Kunlik test yoqilgan (vaqtincha o'chirish uchun false qiling)
-const DAILY_TEST_ENABLED = false;
+const DAILY_TEST_ENABLED = true;
 
 function openDailyPanel(){
   if(!DAILY_TEST_ENABLED){ showToast('🛠️ Profilaktik'); return; }
