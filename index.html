@@ -1857,7 +1857,7 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
       <div style="font-size:26px">🏫</div>
       <div>
         <div style="font-size:14px;font-weight:600;color:#fff">Umumiy o'rta ta'lim maktabi</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">Imtixon biletlari · har birida 40 ta savol</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">Imtixon biletlari · har birida <span class="bilet-size-n">40</span> ta savol</div>
       </div>
       <span style="margin-left:auto;color:#fff;opacity:.8">›</span>
     </div>
@@ -1865,7 +1865,7 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
       <div style="font-size:26px">🌱</div>
       <div>
         <div style="font-size:14px;font-weight:600;color:#fff">Maktabgacha ta'lim muassasalari</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">Imtixon biletlari · har birida 40 ta savol</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px">Imtixon biletlari · har birida <span class="bilet-size-n">40</span> ta savol</div>
       </div>
       <span style="margin-left:auto;color:#fff;opacity:.8">›</span>
     </div>
@@ -1887,7 +1887,8 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
     <p id="bilet-mtt-sub">Test biletlari · variantni tanlang</p>
   </div>
   <div class="page-content" style="padding-top:8px">
-    <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:12px;line-height:1.4">Har bir variantda o'zgarmas 40 ta savol: 5 tasi Kasb standarti, 35 tasi musiqa savollari (1–23-biletlar: MTT musiqa rahbarlari va imtixonda tushgan MTT savollari; keyingilari: musiqa nazariyasi, intervallar, o'zbek va jahon musiqa adabiyoti, maktab darsliklari). ⏱ Vaqt: 90 daqiqa. Istalgan vaqt qayta yechish mumkin.</div>
+    <div class="bilet-note-wrap"><div id="bilet-mtt-note" class="bilet-note-txt">Har bir variantda o'zgarmas 40 ta savol: 5 tasi Kasb standarti, 35 tasi musiqa savollari.</div><button id="bilet-mtt-mode-btn" class="bilet-mode-btn" onclick="toggleBiletMode('mtt')" aria-pressed="false"><span class="bm-lab">40 talik</span><span class="bm-sw"><i></i></span></button></div>
+    <div id="bilet-mtt-tip" class="bilet-tip" onclick="this.classList.remove('show')"></div>
     <div id="bilet-mtt-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
   </div>
 </div>
@@ -1911,7 +1912,7 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
     <p>Rasmiy "Test varianti tafsiloti" hujjatiga muvofiq namunaviy test</p>
   </div>
   <div class="page-content">
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px"><div onclick="startQuiz('sertifikat1',null)" style="background:linear-gradient(135deg,#4a3a1a,#c9a44c);border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;box-shadow:0 6px 18px rgba(201,164,76,0.25)"><div style="font-size:24px;margin-bottom:2px">🎓</div><div style="font-size:13px;font-weight:700;color:#fff;line-height:1.25">🔒 Milliy sertifikat<br>1-variant</div><div style="font-size:11px;color:rgba(255,255,255,0.85);margin-top:3px">80 ta savol</div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px"><div onclick="startQuiz('sertifikat1',null)" style="background:linear-gradient(135deg,#4a3a1a,#c9a44c);border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;box-shadow:0 6px 18px rgba(201,164,76,0.25)"><div style="font-size:24px;margin-bottom:2px">🎓</div><div style="font-size:13px;font-weight:700;color:#fff;line-height:1.25">Milliy sertifikat<br>1-variant</div><div style="font-size:11px;color:rgba(255,255,255,0.85);margin-top:3px">80 ta savol</div></div></div>
   </div>
 </div>
 
@@ -2130,7 +2131,8 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
   </div>
   <div class="page-content" style="padding-top:8px">
     <div onclick="startQuiz('spets',null)" style="background:linear-gradient(135deg,#1f3a5f,#4a90d9);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;margin-bottom:12px"><div style="font-size:26px">📘</div><div><div style="font-size:15px;font-weight:700;color:#fff">Spetsifikatsiya</div><div style="font-size:11px;color:rgba(255,255,255,0.85);margin-top:2px">Me'yoriy asoslar · <span id="spets-cnt">12</span> ta savol</div></div></div>
-    <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:12px;line-height:1.4">Har bir variantda o'zgarmas 40 ta savol: 5 tasi Kasb standarti, 35 tasi boshqa bo'limlardan. ⏱ Vaqt: 90 daqiqa. Istalgan vaqt qayta yechish mumkin.</div>
+    <div class="bilet-note-wrap"><div id="bilet-note" class="bilet-note-txt">Har bir variantda o'zgarmas 40 ta savol: 5 tasi Kasb standarti, 35 tasi boshqa bo'limlardan. ⏱ Vaqt: 90 daqiqa. Istalgan vaqt qayta yechish mumkin.</div><button id="bilet-mode-btn" class="bilet-mode-btn" onclick="toggleBiletMode()" aria-pressed="false"><span class="bm-lab">40 talik</span><span class="bm-sw"><i></i></span></button></div>
+    <div id="bilet-tip" class="bilet-tip" onclick="this.classList.remove('show')"></div>
     <div id="bilet-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
   </div>
 </div>
@@ -7838,6 +7840,7 @@ function showScreen(id, pushHistory = true) {
   if(id==='books') renderBooks();
   if(id==='oyin-harf') { try { window.scrollTo(0,0); } catch(e) {} }
   if(id==='tarix') { try { renderTarix(); } catch(e) { console.error(e); } }
+  try { biletModeSyncTexts(); } catch(e) {}
   if(id==='bilet') { try { renderBiletGrid(); } catch(e) { console.error(e); } }
   if(id==='test-biletlari-mtt') { try { renderBiletGrid('mtt'); } catch(e) { console.error(e); } }
 
@@ -8441,6 +8444,8 @@ function answerDaily(qIdx, chosenOrigIdx) {
   if (nextBtn) nextBtn.removeAttribute('disabled');
 }
 
+// Barcha bo'limlarning 1-varianti bepul: faqat guruh a'zoligi kerak (Maktab darsliklari — 'sinf' va S. Begmatov 'tarix' — bundan mustasno)
+var FREE_FIRST_VARIANTS = ['theory','theory1','intervals','adabiyot','kompozitorlar1','jahon_v1','metodika_v1','kasb1','imtixon1','sertifikat1','mttmusiqa1','ilkqadam1','nashr3v-1','shakl1','mtt2021v1','mttmet1'];
 function startQuiz(type, key) {
   if (/^mtt2021v([1-9]|1[0-7])$/.test(type) && !(({mtt2021v1:mtt2021V1Questions,mtt2021v2:mtt2021V2Questions,mtt2021v3:mtt2021V3Questions,mtt2021v4:mtt2021V4Questions,mtt2021v5:mtt2021V5Questions,mtt2021v6:mtt2021V6Questions,mtt2021v7:mtt2021V7Questions})[type] || mtt2021Extra[type] || []).length) {
     try { window.Telegram.WebApp.showAlert("Savollar tez orada qo'shiladi"); } catch (e) { alert("Savollar tez orada qo'shiladi"); }
@@ -8452,7 +8457,7 @@ function startQuiz(type, key) {
   }
   // 2026 kuzgi/bahorgi attestatsiya savollari, MTT metodikasi va Imtixon biletlarining 1–3-variantlari bepul: faqat guruh a'zoligi kerak
   // (4-variantdan boshlab: guruh a'zoligi + to'lov)
-  if (/^mttmet[1-6]$/.test(type) || type === 'mttatt1' || type === 'mttatt2' || type === 'mttatt3' || type === 'mttatt4' || type === 'spets' || type === 'imtixonKuzgi' || type === 'imtixonKuzgi2' || type === 'imtixonKuzgi3' || type === 'imtixonBahorgi' || type === 'imtixonMilliy' || ((type === 'bilet' || type === 'bilet_mtt') && Number(key) >= 1 && Number(key) <= 3)) {
+  if (/^mttmet[1-6]$/.test(type) || type === 'mttatt1' || type === 'mttatt2' || type === 'mttatt3' || type === 'mttatt4' || type === 'spets' || type === 'imtixonKuzgi' || type === 'imtixonKuzgi2' || type === 'imtixonKuzgi3' || type === 'imtixonBahorgi' || type === 'imtixonMilliy' || FREE_FIRST_VARIANTS.indexOf(type) >= 0 || ((type === 'bilet' || type === 'bilet_mtt') && Number(key) >= 1 && Number(key) <= 3)) {
     if (typeof window.requireGroup === 'function') window.requireGroup(function () { _doStartQuiz(type, key); });
     else _doStartQuiz(type, key);
     return;
@@ -8807,7 +8812,10 @@ function _doStartQuiz(type, key) {
 // (seed'li) tartibda yig'iladi. Har bir variant: 5 Kasb standarti +
 // 35 boshqa bo'limlardan (MTT musiqa kirmaydi). Fayl hajmi oshmaydi.
 // ============================================================
-const BILET_KASB = 5, BILET_MUSIC = 35;
+/* ---- Bilet rejimi: '40' = eski 40 talik biletlar (5+35), '25' = yangi 25 talik (3+22). Natijalar har rejim uchun alohida saqlanadi. ---- */
+const BILET_MODES = { '40': { kasb: 5, music: 35 }, '25': { kasb: 3, music: 22 } };
+let BILET_MODE = (function () { try { return localStorage.getItem('musiqa_bilet_mode') === '25' ? '25' : '40'; } catch (e) { return '40'; } })();
+let BILET_KASB = BILET_MODES[BILET_MODE].kasb, BILET_MUSIC = BILET_MODES[BILET_MODE].music;
 let _biletCache = null;
 
 function _biletRng(seed) {           // mulberry32 — har safar bir xil ketma-ketlik
@@ -8889,7 +8897,7 @@ function buildBiletPool(n) {
 // testlar" bo'limidagi MTT attestatsiya savollari (mttAtt1–4). Takrorsiz,
 // qat'iy (seed'li) tartibda: variant raqami o'zgarmaydi.
 // ============================================================
-const BILET_MTT_EXTRA_MAX = 100; // yangi (N+1 dan boshlab) biletlarning eng ko'p soni; kamaytirish mumkin
+const BILET_MTT_EXTRA_MAX = 200; // yangi (N+1 dan boshlab) biletlarning eng ko'p soni; kamaytirish mumkin
 let _biletCacheMTT = null;
 function getAllMTTBiletQuestions() {
   const groups = [
@@ -9091,7 +9099,50 @@ function buildBiletPoolMTT(n) {
   return [...v.kasb, ...v.music];
 }
 
-function _biletStoreKey(kind){ return (kind==='mtt' ? 'musiqa_bilet_mtt_' : 'musiqa_bilet_') + statsNamespace(); }
+function _biletStoreKey(kind){ return (BILET_MODE==='25' ? 'musiqa_bilet25_' : 'musiqa_bilet_') + (kind==='mtt' ? 'mtt_' : '') + statsNamespace(); }
+
+/* ---- Rejim tugmasi va ogohlantirish ---- */
+function biletSize(){ return BILET_KASB + BILET_MUSIC; }
+var _biletTipTimers = {};
+function biletModeSyncTexts(){
+  document.querySelectorAll('.bilet-size-n').forEach(function (e) { e.textContent = String(biletSize()); });
+  document.querySelectorAll('.bilet-mode-btn .bm-lab').forEach(function (e) { e.textContent = biletSize() + ' talik'; });
+}
+function biletModeUI(kind, showTip){
+  var isMtt = kind === 'mtt', n = biletSize();
+  biletModeSyncTexts();
+  var note = document.getElementById(isMtt ? 'bilet-mtt-note' : 'bilet-note');
+  if (note) {
+    var txt = 'Har bir variantda o\'zgarmas ' + n + ' ta savol: ' + BILET_KASB + ' tasi Kasb standarti, ' + BILET_MUSIC + ' tasi ';
+    if (isMtt) {
+      var N = 0; try { N = Math.floor(getAllMTTBiletQuestions().length / BILET_MUSIC); } catch (e) {}
+      txt += 'musiqa savollari (1–' + N + '-biletlar: MTT musiqa rahbarlari va imtixonda tushgan MTT savollari; keyingilari: musiqa nazariyasi, intervallar, o\'zbek va jahon musiqa adabiyoti, maktab darsliklari).';
+    } else { txt += 'boshqa bo\'limlardan.'; }
+    note.textContent = txt + ' ⏱ Vaqt: 90 daqiqa. Istalgan vaqt qayta yechish mumkin.';
+  }
+  var btn = document.getElementById(isMtt ? 'bilet-mtt-mode-btn' : 'bilet-mode-btn');
+  if (btn) { var on = BILET_MODE === '25'; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (showTip) biletModeTip(kind);
+}
+// Har safar ekranga kirilganda qisqa ogohlantirish chiqadi va o'zi yashirinadi (bosilsa ham yopiladi)
+function biletModeTip(kind){
+  var isMtt = kind === 'mtt', tip = document.getElementById(isMtt ? 'bilet-mtt-tip' : 'bilet-tip');
+  if (!tip) return;
+  var on = BILET_MODE === '25';
+  tip.innerHTML = on
+    ? '<b>25 talik rejim yoqilgan.</b> O\'chirsangiz, eski 40 talik biletlar va avvalgi natijalaringiz qaytadi.'
+    : '🆕 <b>Yangi tugma:</b> «25 talik» rejimni yoqsangiz, biletlar 25 tadan bo\'linadi va natijalar noldan boshlanadi. Keyin o\'chirsangiz, eski natijalaringiz saqlanib qoladi.';
+  clearTimeout(_biletTipTimers[kind || 'school']);
+  tip.classList.remove('show'); void tip.offsetWidth; tip.classList.add('show');
+  _biletTipTimers[kind || 'school'] = setTimeout(function () { tip.classList.remove('show'); }, 7500);
+}
+function toggleBiletMode(kind){
+  BILET_MODE = BILET_MODE === '25' ? '40' : '25';
+  try { localStorage.setItem('musiqa_bilet_mode', BILET_MODE); } catch (e) {}
+  BILET_KASB = BILET_MODES[BILET_MODE].kasb; BILET_MUSIC = BILET_MODES[BILET_MODE].music;
+  _biletCache = null; _biletCacheMTT = null;
+  renderBiletGrid(kind);
+}
 function loadBiletResults(kind){
   try{ return JSON.parse(localStorage.getItem(_biletStoreKey(kind)) || '{}') || {}; }catch(e){ return {}; }
 }
@@ -9109,7 +9160,9 @@ function renderBiletGrid(kind) {
   const isMtt = kind === 'mtt';
   const grid = document.getElementById(isMtt ? 'bilet-mtt-grid' : 'bilet-grid');
   if (!grid) return;
-  const total = (isMtt ? getBiletVariantsMTT() : getBiletVariants()).length;
+  biletModeUI(kind, !window.__biletNoTip);
+  const vsAll = isMtt ? getBiletVariantsMTT() : getBiletVariants();
+  const total = vsAll.length;
   const res = loadBiletResults(kind);
   const sub = document.getElementById(isMtt ? 'bilet-mtt-sub' : 'bilet-sub');
   if (sub) {
@@ -9121,6 +9174,8 @@ function renderBiletGrid(kind) {
     const r = res[i];
     let bg = 'linear-gradient(160deg,var(--card) 0%,var(--surface) 100%)';
     let border = 'var(--border)', numClr = 'var(--accent)', subHtml = '';
+    const vi = vsAll[i - 1], qCnt = vi ? (vi.kasb.length + vi.music.length) : (BILET_KASB + BILET_MUSIC);
+    const cntHtml = '<div style="font-size:11px;color:' + (r ? 'rgba(255,255,255,0.85)' : 'var(--muted)') + ';margin-top:3px">' + qCnt + ' savol</div>';
     if (r) {
       const t = r.t || (BILET_KASB + BILET_MUSIC);
       const wrong = t - r.c;                       // o'tkazilganlar ham xato hisoblanadi
@@ -9132,6 +9187,7 @@ function renderBiletGrid(kind) {
       border = 'rgba(255,255,255,0.28)'; numClr = '#fff';
       subHtml = '<div style="font-size:13px;font-weight:700;color:#fff;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,0.3)">' + r.c + '/' + t + '</div>';
     }
+    subHtml += cntHtml;
     html += '<div onclick="startQuiz(\'' + (isMtt ? 'bilet_mtt' : 'bilet') + '\',' + i + ')" style="background:' + bg + ';border:1px solid ' + border + ';border-radius:14px;padding:16px 4px;text-align:center;cursor:pointer;box-shadow:var(--shadow);min-height:78px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:24px;font-weight:700;color:' + numClr + ';line-height:1.1">' + i + '</div>' + subHtml + '</div>';
   }
   grid.innerHTML = html;
@@ -20701,6 +20757,15 @@ window.wtOkIcon=function(d){ return (document.body && document.body.classList.co
 .bl-rules li::before{content:counter(blr);flex:none;width:22px;height:22px;border-radius:50%;background:rgba(212,175,106,.18);border:1px solid var(--accent);color:var(--accent2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .bl-secs{display:flex;flex-wrap:wrap;gap:6px}
 .bl-secs span{font-size:12px;line-height:1.2;padding:6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+.bilet-note-wrap{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.bilet-note-txt{flex:1;min-width:0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.4}
+.bilet-mode-btn{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 10px;border-radius:12px;border:1px solid var(--accent);background:rgba(212,175,106,.12);color:var(--accent2,var(--accent));font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1}
+.bilet-mode-btn .bm-sw{width:34px;height:18px;border-radius:9px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+.bilet-mode-btn .bm-sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.bilet-mode-btn.on .bm-sw{background:#2ecc71}
+.bilet-mode-btn.on .bm-sw i{left:18px}
+.bilet-tip{position:relative;margin:0 0 12px;padding:0 12px;border-radius:12px;background:rgba(212,175,106,.14);border:1px solid var(--accent);color:var(--text);font-size:12px;line-height:1.45;text-align:left;max-height:0;opacity:0;overflow:hidden;border-width:0;transform:translateY(-6px);transition:max-height .35s ease,opacity .35s ease,transform .35s ease,padding .35s ease,margin .35s ease}
+.bilet-tip.show{max-height:140px;opacity:1;padding:9px 12px;border-width:1px;transform:none}
 @media (prefers-reduced-motion:reduce){.bdg-big img{animation:none}}
 </style>
 
