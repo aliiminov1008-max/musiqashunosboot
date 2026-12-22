@@ -1,0 +1,68 @@
+name: Make listen audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Rejim: sample = ikki ovoz namunasi, generate = audio yaratish, estimate = faqat hisoblash"
+        type: choice
+        options:
+          - sample
+          - generate
+          - estimate
+        default: sample
+      voice:
+        description: "Ovoz (generate uchun)"
+        type: choice
+        options:
+          - madina
+          - sardor
+        default: madina
+      limit:
+        description: "Nechta savol (0 = hammasi)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install edge-tts
+
+      - name: Prepare
+        run: |
+          mkdir -p tools/audio
+          cp audio/make_audio.py audio/listen_questions_bilet1.json tools/
+          cp audio/manifest.json tools/audio/ 2>/dev/null || true
+
+      - name: Run
+        run: |
+          cd tools
+          if [ "${{ inputs.mode }}" = "estimate" ]; then
+            python make_audio.py --estimate
+          elif [ "${{ inputs.mode }}" = "sample" ]; then
+            python make_audio.py --sample
+          else
+            python make_audio.py --voice ${{ inputs.voice }} --limit ${{ inputs.limit }}
+          fi
+
+      - name: Commit audio
+        if: ${{ inputs.mode != 'estimate' }}
+        run: |
+          cp -r tools/audio/. audio/
+          git config user.name "audio-bot"
+          git config user.email "audio-bot@users.noreply.github.com"
+          git add audio
+          git commit -m "Tinglash audio (${{ inputs.mode }})" || echo "O'zgarish yo'q"
+          git push
+          
