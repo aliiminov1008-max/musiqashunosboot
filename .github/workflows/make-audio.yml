@@ -22,6 +22,10 @@ on:
         description: "Nechta savol (0 = hammasi)"
         type: string
         default: "0"
+      rate:
+        description: "O'qish tezligi: +0% oddiy, +10% biroz tezroq, +20% tezroq, -10% sekinroq"
+        type: string
+        default: "+10%"
 
 permissions:
   contents: write
@@ -51,9 +55,9 @@ jobs:
           if [ "${{ inputs.mode }}" = "estimate" ]; then
             python make_audio.py --estimate
           elif [ "${{ inputs.mode }}" = "sample" ]; then
-            python make_audio.py --sample
+            python make_audio.py --sample --rate="${{ inputs.rate }}"
           else
-            python make_audio.py --voice ${{ inputs.voice }} --limit ${{ inputs.limit }}
+            python make_audio.py --voice ${{ inputs.voice }} --limit ${{ inputs.limit }} --rate="${{ inputs.rate }}"
           fi
 
       - name: Commit audio
