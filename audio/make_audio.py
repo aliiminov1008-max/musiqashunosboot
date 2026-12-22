@@ -11,11 +11,33 @@ Musiqashunos — "Tinglash" rejimi uchun o'zbekcha audio yaratish (bepul, edge-t
 Tayyor fayllar qayta yaratilmaydi, ish to'xtab qolsa qayta ishga tushirish mumkin.
 Ovozni bir marta tanlang (madina) va oxirigacha o'zgartirmang.
 """
-import asyncio, json, os, shutil, sys, time, argparse
+import asyncio, json, os, re, shutil, sys, time, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "audio")
 VOICES = {"madina": "uz-UZ-MadinaNeural", "sardor": "uz-UZ-SardorNeural"}
+
+ROMAN = {"I": "birinchi", "II": "ikkinchi", "III": "uchinchi", "IV": "to'rtinchi", "V": "beshinchi",
+         "VI": "oltinchi", "VII": "yettinchi", "VIII": "sakkizinchi", "IX": "to'qqizinchi", "X": "o'ninchi",
+         "XI": "o'n birinchi", "XII": "o'n ikkinchi", "XIII": "o'n uchinchi", "XIV": "o'n to'rtinchi",
+         "XV": "o'n beshinchi", "XVI": "o'n oltinchi", "XVII": "o'n yettinchi", "XVIII": "o'n sakkizinchi",
+         "XIX": "o'n to'qqizinchi", "XX": "yigirmanchi", "XXI": "yigirma birinchi"}
+ROMAN_RE = re.compile(r"(?<![\w'‘’ʻ])([IVX]+)(?![\w'‘’ʻ])(?!\.\s?[A-Z])(\s?[-–—])?")
+FLAT_RE = re.compile(r"(?<![\w'‘’ʻ])(do|re|mi|fa|sol|lya|si)\s?(bb|♭♭|b|♭)(?![\w'‘’ʻ])", re.I)
+
+def normalize(t):
+    """Ovoz to'g'ri o'qishi uchun matnni tayyorlaydi."""
+    def roman(m):
+        word = ROMAN.get(m.group(1))
+        return word + (" " if m.group(2) else "") if word else m.group(0)
+    t = ROMAN_RE.sub(roman, t)
+    # "Mib" -> "Mi bemol" ("si b" kabi ajratib yozilgani ham)
+    t = FLAT_RE.sub(lambda m: m.group(1) + (" dubl bemol" if len(m.group(2)) == 2 else " bemol"), t)
+    t = re.sub(r"[#♯]", " diyez", t)
+    # vergul va nuqtali vergulda nafas olish uchun nuqta (2,5 kabi sonlarga tegilmaydi)
+    t = re.sub(r"(?<!\d)\s*[,;]\s*|\s*[,;]\s*(?!\d)", ". ", t)
+    t = re.sub(r"([.?!:])\s*\.", r"\1", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 async def compress(path, kbps):
     tmp = path + ".tmp.mp3"
@@ -28,6 +50,7 @@ async def compress(path, kbps):
 
 async def synth(text, path, voice, rate, sem, kbps):
     import edge_tts
+    text = normalize(text)
     async with sem:
         for attempt in range(4):
             try:
@@ -93,14 +116,18 @@ def main():
     os.makedirs(OUT, exist_ok=True)
 
     if a.sample:
-        import edge_tts
-        it = ([x for x in items if not x.get("skip")][5])
-        text = it["q_text"] + " ... " + it["a_text"]
+        keys = ["uchtovushliklari nima deb", "engarmonik teng", "A,F,D"]
         async def smp():
             sem = asyncio.Semaphore(1)
-            for name, v in VOICES.items():
-                ok = await synth(text, os.path.join(OUT, "sample_%s.mp3" % name), v, a.rate, sem, 0)
-                print("Namuna:", name, "OK" if ok else "XATO")
+            voice = VOICES.get(a.voice.lower(), a.voice)
+            for i, key in enumerate(keys, 1):
+                it = next((x for x in items if key.lower().replace(" ", "") in (x["q_text"] + " " + x["a_text"]).lower().replace(" ", "")), None)
+                if it is None:
+                    print("Namuna", i, "topilmadi:", key); continue
+                text = it["q_text"] + ". " + it["a_text"]
+                print("Namuna", i, "matni:", normalize(text))
+                ok = await synth(text, os.path.join(OUT, "sample_%d.mp3" % i), voice, a.rate, sem, 0)
+                print("Namuna", i, "OK" if ok else "XATO")
         asyncio.run(smp()); return
 
     ok_ids, stopped = asyncio.run(run(todo, a))
