@@ -1,107 +1,109 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Musiqashunos — "Tinglash" rejimi uchun o'zbekcha audio yaratish.
+Musiqashunos — "Tinglash" rejimi uchun o'zbekcha audio yaratish (bepul, edge-tts).
 
-Standart: edge-tts (bepul, kalit kerak emas), ovoz: uz-UZ-MadinaNeural / uz-UZ-SardorNeural.
-Muqobil: --provider elevenlabs (ELEVENLABS_API_KEY kerak, pullik).
+    python make_audio.py --estimate
+    python make_audio.py --sample
+    python make_audio.py --start 1 --limit 500          # 1-500-savollar
+    python make_audio.py --start 501 --limit 500        # keyingi 500 tasi
 
-    python make_audio.py --estimate          # nechta belgi ekanini ko'rsatadi
-    python make_audio.py --sample            # Madina va Sardor namunalarini yaratadi
-    python make_audio.py --voice madina      # hamma savollarni yaratadi
-    python make_audio.py --voice sardor --limit 5
-
-Natija: audio/ papkasi (<id>.mp3, <id>_a.mp3, manifest.json). Tayyor fayllar qayta yaratilmaydi.
-DIQQAT: ovozni bir marta tanlang. Keyin ovozni almashtirsangiz, eski fayllarni o'chirib qayta yaratish kerak.
+Tayyor fayllar qayta yaratilmaydi, ish to'xtab qolsa qayta ishga tushirish mumkin.
+Ovozni bir marta tanlang (madina) va oxirigacha o'zgartirmang.
 """
-import json, os, sys, time, argparse, asyncio
+import asyncio, json, os, shutil, sys, time, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "audio")
 VOICES = {"madina": "uz-UZ-MadinaNeural", "sardor": "uz-UZ-SardorNeural"}
 
-def synth_edge(text, path, voice, rate):
+async def compress(path, kbps):
+    tmp = path + ".tmp.mp3"
+    p = await asyncio.create_subprocess_exec("ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-b:a", "%dk" % kbps, tmp)
+    await p.wait()
+    if p.returncode == 0 and os.path.exists(tmp) and os.path.getsize(tmp) > 500:
+        os.replace(tmp, path)
+    elif os.path.exists(tmp):
+        os.remove(tmp)
+
+async def synth(text, path, voice, rate, sem, kbps):
     import edge_tts
-    async def run():
-        await edge_tts.Communicate(text, voice, rate=rate).save(path)
-    for attempt in range(5):
-        try:
-            asyncio.run(run())
-            if os.path.exists(path) and os.path.getsize(path) > 1000:
-                return True
-        except Exception as e:
-            print("   xato:", str(e)[:150])
-        if os.path.exists(path):
-            os.remove(path)
-        time.sleep(2 * (attempt + 1))
+    async with sem:
+        for attempt in range(4):
+            try:
+                await edge_tts.Communicate(text, voice, rate=rate).save(path)
+                if os.path.exists(path) and os.path.getsize(path) > 1000:
+                    if kbps: await compress(path, kbps)
+                    return True
+            except Exception as e:
+                print("   xato:", str(e)[:120], flush=True)
+            if os.path.exists(path): os.remove(path)
+            await asyncio.sleep(2 * (attempt + 1))
     return False
 
-def synth_eleven(text, path, voice_id, key, model_id):
-    import requests
-    url = "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_64" % voice_id
-    headers = {"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"}
-    for with_lang in (True, False):
-        body = {"text": text, "model_id": model_id}
-        if with_lang: body["language_code"] = "uz"
-        for attempt in range(4):
-            r = requests.post(url, headers=headers, data=json.dumps(body), timeout=120)
-            if r.status_code == 200:
-                open(path, "wb").write(r.content); return True
-            if r.status_code in (429, 500, 502, 503):
-                time.sleep(3 * (attempt + 1)); continue
-            if with_lang and r.status_code in (400, 422): break
-            print("   Xato %s: %s" % (r.status_code, r.text[:200])); return False
-    return False
+def folder_mb():
+    t = 0
+    for f in os.listdir(OUT):
+        fp = os.path.join(OUT, f)
+        if os.path.isfile(fp): t += os.path.getsize(fp)
+    return t / 1e6
+
+async def run(todo, a):
+    voice = VOICES.get(a.voice.lower(), a.voice)
+    kbps = a.bitrate if (a.bitrate and shutil.which("ffmpeg")) else 0
+    if a.bitrate and not kbps: print("Ogohlantirish: ffmpeg topilmadi, siqilmaydi", flush=True)
+    sem = asyncio.Semaphore(a.conc)
+    t0 = time.time(); ok_ids = []; done = 0; stopped = False
+
+    async def one(x):
+        nonlocal done, stopped
+        if time.time() - t0 > a.max_minutes * 60:
+            stopped = True; return
+        pq = os.path.join(OUT, x["id"] + ".mp3"); pa = os.path.join(OUT, x["id"] + "_a.mp3")
+        good = True
+        if not os.path.exists(pq): good = await synth(x["q_text"], pq, voice, a.rate, sem, kbps) and good
+        if good and not os.path.exists(pa): good = await synth(x["a_text"], pa, voice, a.rate, sem, kbps) and good
+        if good: ok_ids.append(x["id"])
+        done += 1
+        if done % 25 == 0: print("  %d/%d tayyor (%.0f daqiqa)" % (done, len(todo), (time.time() - t0) / 60), flush=True)
+
+    await asyncio.gather(*[one(x) for x in todo])
+    return ok_ids, stopped
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", choices=["edge", "elevenlabs"], default="edge")
     ap.add_argument("--voice", default="madina")
-    ap.add_argument("--rate", default="-5%", help="o'qish tezligi, masalan -10% (sekinroq)")
-    ap.add_argument("--limit", type=int, default=0, help="faqat dastlabki N ta savol (0 = hammasi)")
+    ap.add_argument("--rate", default="+10%")
+    ap.add_argument("--start", type=int, default=1)
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--bitrate", type=int, default=32, help="kbps; 0 = siqmaslik")
+    ap.add_argument("--conc", type=int, default=4)
+    ap.add_argument("--max-minutes", type=float, default=300)
     ap.add_argument("--estimate", action="store_true")
     ap.add_argument("--sample", action="store_true")
-    ap.add_argument("--src", default=os.path.join(HERE, "listen_questions_bilet1.json"))
+    ap.add_argument("--src", default=os.path.join(HERE, "listen_questions_all.json"))
     a = ap.parse_args()
 
     items = json.load(open(a.src, encoding="utf-8"))["items"]
-    todo = [x for x in items if not x.get("skip")]
+    todo = [x for x in items if not x.get("skip") and x["n"] >= a.start]
     if a.limit > 0: todo = todo[:a.limit]
     chars = sum(len(x["q_text"]) + len(x["a_text"]) for x in todo)
-    print("Savollar: %d, audio yaratiladi: %d, o'tkaziladi: %d" % (len(items), len(todo), len(items) - len(todo)))
-    print("Jami belgilar: %d" % chars)
+    print("Jami savol: %d | shu safar: %d | belgilar: %d" % (len(items), len(todo), chars), flush=True)
     if a.estimate: return
-
     os.makedirs(OUT, exist_ok=True)
 
     if a.sample:
-        it = ([x for x in todo if x["n"] == 6] or todo[:1])[0]
+        import edge_tts
+        it = ([x for x in items if not x.get("skip")][5])
         text = it["q_text"] + " ... " + it["a_text"]
-        for name, v in VOICES.items():
-            p = os.path.join(OUT, "sample_%s.mp3" % name)
-            print("Namuna:", name, "OK" if synth_edge(text, p, v, a.rate) else "XATO")
-        return
+        async def smp():
+            sem = asyncio.Semaphore(1)
+            for name, v in VOICES.items():
+                ok = await synth(text, os.path.join(OUT, "sample_%s.mp3" % name), v, a.rate, sem, 0)
+                print("Namuna:", name, "OK" if ok else "XATO")
+        asyncio.run(smp()); return
 
-    if a.provider == "edge":
-        voice = VOICES.get(a.voice.lower(), a.voice)
-        syn = lambda text, path: synth_edge(text, path, voice, a.rate)
-        print("Ovoz:", voice)
-    else:
-        key = os.environ.get("ELEVENLABS_API_KEY")
-        if not key: sys.exit("ELEVENLABS_API_KEY o'rnatilmagan")
-        vid = os.environ.get("VOICE_ID", "cfWx14ZbaEUT4BjIA5tH"); mid = os.environ.get("MODEL_ID", "eleven_v4")
-        syn = lambda text, path: synth_eleven(text, path, vid, key, mid)
-
-    ok_ids = []
-    for i, x in enumerate(todo, 1):
-        pq = os.path.join(OUT, x["id"] + ".mp3"); pa = os.path.join(OUT, x["id"] + "_a.mp3")
-        print("[%d/%d] savol %s" % (i, len(todo), x["n"]))
-        good = True
-        if not os.path.exists(pq): good = syn(x["q_text"], pq) and good
-        if good and not os.path.exists(pa): good = syn(x["a_text"], pa) and good
-        if good: ok_ids.append(x["id"])
-        time.sleep(0.3)
-
+    ok_ids, stopped = asyncio.run(run(todo, a))
     mpath = os.path.join(OUT, "manifest.json")
     old = []
     if os.path.exists(mpath):
@@ -109,8 +111,9 @@ def main():
         except Exception: old = []
     ids = sorted(set(old) | set(ok_ids))
     json.dump({"v": 1, "ids": ids}, open(mpath, "w", encoding="utf-8"))
-    print("Tayyor: %d ta savol." % len(ids))
-    if len(ok_ids) < len(todo): print("Ogohlantirish: %d ta savol yaratilmadi — qayta ishga tushiring." % (len(todo) - len(ok_ids)))
+    print("Tayyor savollar (jami): %d | audio papka hajmi: %.1f MB" % (len(ids), folder_mb()), flush=True)
+    if len(ok_ids) < len(todo):
+        print("Eslatma: %d ta savol tugallanmadi%s — shu oraliqni qayta ishga tushiring." % (len(todo) - len(ok_ids), " (vaqt tugadi)" if stopped else ""), flush=True)
 
 if __name__ == "__main__":
     main()
