@@ -4,28 +4,36 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Rejim: sample = ikki ovoz namunasi, generate = audio yaratish, estimate = faqat hisoblash"
+        description: "Rejim: sample = namuna, generate = audio yaratish, estimate = faqat hisoblash"
         type: choice
         options:
-          - sample
           - generate
+          - sample
           - estimate
-        default: sample
+        default: generate
+      start:
+        description: "Qaysi savoldan boshlash (1 dan 6160 gacha)"
+        type: string
+        default: "1"
+      limit:
+        description: "Nechta savol yaratish (masalan 500)"
+        type: string
+        default: "500"
       voice:
-        description: "Ovoz (generate uchun)"
+        description: "Ovoz"
         type: choice
         options:
           - madina
           - sardor
         default: madina
-      limit:
-        description: "Nechta savol (0 = hammasi)"
-        type: string
-        default: "0"
       rate:
-        description: "O'qish tezligi: +0% oddiy, +10% biroz tezroq, +20% tezroq, -10% sekinroq"
+        description: "O'qish tezligi (+10% = biroz tezroq)"
         type: string
         default: "+10%"
+      bitrate:
+        description: "Siqish, kbps (32 = kichik hajm, 0 = siqmaslik)"
+        type: string
+        default: "32"
 
 permissions:
   contents: write
@@ -33,7 +41,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
 
@@ -46,27 +54,27 @@ jobs:
       - name: Prepare
         run: |
           mkdir -p tools/audio
-          cp audio/make_audio.py audio/listen_questions_bilet1.json tools/
+          cp audio/make_audio.py audio/listen_questions_all.json tools/
           cp audio/manifest.json tools/audio/ 2>/dev/null || true
 
       - name: Run
         run: |
           cd tools
           if [ "${{ inputs.mode }}" = "estimate" ]; then
-            python make_audio.py --estimate
+            python make_audio.py --estimate --start ${{ inputs.start }} --limit ${{ inputs.limit }}
           elif [ "${{ inputs.mode }}" = "sample" ]; then
             python make_audio.py --sample --rate="${{ inputs.rate }}"
           else
-            python make_audio.py --voice ${{ inputs.voice }} --limit ${{ inputs.limit }} --rate="${{ inputs.rate }}"
+            python make_audio.py --voice ${{ inputs.voice }} --start ${{ inputs.start }} --limit ${{ inputs.limit }} --rate="${{ inputs.rate }}" --bitrate ${{ inputs.bitrate }} --max-minutes 300
           fi
 
       - name: Commit audio
-        if: ${{ inputs.mode != 'estimate' }}
+        if: ${{ always() && inputs.mode != 'estimate' }}
         run: |
           cp -r tools/audio/. audio/
           git config user.name "audio-bot"
           git config user.email "audio-bot@users.noreply.github.com"
           git add audio
-          git commit -m "Tinglash audio (${{ inputs.mode }})" || echo "O'zgarish yo'q"
+          git commit -m "Tinglash audio (${{ inputs.start }}+${{ inputs.limit }})" || echo "O'zgarish yo'q"
+          git pull --rebase
           git push
-          
