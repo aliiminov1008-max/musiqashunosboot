@@ -1,0 +1,324 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "id": "db40f66949790103",
+   "skip": null,
+   "q_text": "Savol: Pedagog yozgi ta'til davomida onlayn kursda ishtirok etib, raqamli ta'lim vositalaridan foydalanishni o'rgandi. Bu qaysi talabga tegishli? Variantlar. A variant: Uzluksiz kasbiy rivojlanish. B variant: Bolalar rivojlanishini kuzatish. C variant: Oila bilan hamkorlik. D variant: Rivojlantiruvchi muhit yaratish.",
+   "a_text": "To'g'ri javob: A variant. Uzluksiz kasbiy rivojlanish.",
+   "correct": "A"
+  },
+  {
+   "n": 2,
+   "id": "e78861be8002d12c",
+   "skip": null,
+   "q_text": "Savol: O'quvchining darsdagi faolligini va o'zlashtirishini qayd etib borish uchun mo'ljallangan metod qaysi? Variantlar. A variant: Test. B variant: Kuzatish varaqasi. C variant: Anketa. D variant: Suhbat.",
+   "a_text": "To'g'ri javob: A variant. Test.",
+   "correct": "A"
+  },
+  {
+   "n": 3,
+   "id": "7fa89b390737e6df",
+   "skip": null,
+   "q_text": "Savol: Pedagog malaka oshirish kursida o'rgangan yangi baholash metodini o'z darslarida sinab ko'rdi va natijasini hamkasblari bilan muhokama qildi. Bu qaysi ikkita jarayonni birlashtiradi? Variantlar. A variant: Uzluksiz kasbiy rivojlanish va faoliyatni tahlil qilish. B variant: Oila bilan hamkorlik va rivojlantiruvchi muhit. C variant: Faqat baholash ko'rsatkichi. D variant: Faqat mehnat vazifasi.",
+   "a_text": "To'g'ri javob: A variant. Uzluksiz kasbiy rivojlanish va faoliyatni tahlil qilish.",
+   "correct": "A"
+  },
+  {
+   "n": 4,
+   "id": "f397bdc86b1f9c36",
+   "skip": null,
+   "q_text": "Savol: Pedagog guruhda bolalar bilan birga qoidalar ishlab chiqib, ularni hamma ko'radigan joyga osib qo'ydi. Bu qaysi talabga xizmat qiladi? Variantlar. A variant: Rivojlantiruvchi ta'lim muhitini tashkil etish. B variant: Faqat baholash ko'rsatkichi. C variant: Faqat oila bilan hamkorlik. D variant: Yakunlovchi qoidalar.",
+   "a_text": "To'g'ri javob: A variant. Rivojlantiruvchi ta'lim muhitini tashkil etish.",
+   "correct": "A"
+  },
+  {
+   "n": 5,
+   "id": "81bf7a3f453ee8e1",
+   "skip": null,
+   "q_text": "Savol: Metodlarni xususiyati bilan moslang: A: Bolalar ijodini o'rganish. B: Sotsiometriya. C: Monitoring. bir: Ta'lim sifatini doimiy kuzatib borish tizimi. ikki: Insholar va ko'rgazmalar orqali qobiliyatni aniqlash. uch: Ijtimoiy guruhdagi mavqe va o'zaro munosabatlarni aniqlash. Variantlar. A variant: A bir, B ikki, C uch. B variant: A ikki, B uch, C bir. C variant: A uch, B bir, C ikki. D variant: A ikki, B bir, C uch.",
+   "a_text": "To'g'ri javob: B variant. A ikki, B uch, C bir.",
+   "correct": "B"
+  },
+  {
+   "n": 6,
+   "id": "f3cad59efa76135c",
+   "skip": null,
+   "q_text": "Savol: Simfoniya nechanchi asrlarda paydo bo'lgan? Variantlar. A variant: o'n sakkizinchi asrlarda. B variant: o'n yettinchi asrlarda. C variant: o'n oltinchi asrlarda.",
+   "a_text": "To'g'ri javob: A variant. o'n sakkizinchi asrlarda.",
+   "correct": "A"
+  },
+  {
+   "n": 7,
+   "id": "570d551a5b833620",
+   "skip": null,
+   "q_text": "Savol: \"Rigoletto\" operasining premyerasi nechanchi yilda Milandagi namoyishidan keyin mashhurlikka erishdi? Variantlar. A variant: bir ming sakkiz yuz ellik birinchi yilda. B variant: bir ming sakkiz yuz ellik uchinchi yilda. C variant: bir ming sakkiz yuz o'ttiz birinchi yilda. D variant: bir ming sakkiz yuz yetmish to'qqizinchi yilda.",
+   "a_text": "To'g'ri javob: A variant. bir ming sakkiz yuz ellik birinchi yilda.",
+   "correct": "A"
+  },
+  {
+   "n": 8,
+   "id": "232c6e0d7165fd3b",
+   "skip": null,
+   "q_text": "Savol: Mumtoz musiqa namunalari folklor musiqasidan nimasi bilan farq qiladi? Variantlar. A variant: Xalq orasida keng va og'zaki tarqalishi bilan. B variant: Har tomonlama mukammallik kasb etishi bilan. C variant: Shakl jihatidan soddaligi va qisqaligi bilan. D variant: Yozib olinmay, og'zaki holda saqlanishi bilan.",
+   "a_text": "To'g'ri javob: B variant. Har tomonlama mukammallik kasb etishi bilan.",
+   "correct": "B"
+  },
+  {
+   "n": 9,
+   "id": "ff227fcc88a3d09a",
+   "skip": null,
+   "q_text": "Savol: Chang cholg'usi qaysi cholg'ular guruhiga kiradi? Variantlar. A variant: Puflama. B variant: Kamonli. C variant: Urma torli.",
+   "a_text": "To'g'ri javob: C variant. Urma torli.",
+   "correct": "C"
+  },
+  {
+   "n": 10,
+   "id": "04880ec7bef40f45",
+   "skip": null,
+   "q_text": "Savol: Kozlovskiy asarlarida qaysi termin kam ishlatilgan? Variantlar. A variant: Poema. B variant: Partitura. C variant: Simfoniya. D variant: \"Qayta ishlash\".",
+   "a_text": "To'g'ri javob: D variant. \"Qayta ishlash\".",
+   "correct": "D"
+  },
+  {
+   "n": 11,
+   "id": "ebc80ae906266f27",
+   "skip": null,
+   "q_text": "Savol: \"Si bemol major\" harfiy sistemada qanday yoziladi? Variantlar. A variant: Hes-dur. B variant: Hes-moll. C variant: B-dur.",
+   "a_text": "To'g'ri javob: C variant. B-dur.",
+   "correct": "C"
+  },
+  {
+   "n": 12,
+   "id": "1f314aa89823fdf2",
+   "skip": null,
+   "q_text": "Savol: Prelyudiya so'zi qanday ma'noni anglatadi? Variantlar. A variant: Kirish, boshlanish. B variant: Katta musiqa. C variant: Kirish, muqaddima.",
+   "a_text": "To'g'ri javob: C variant. Kirish, muqaddima.",
+   "correct": "C"
+  },
+  {
+   "n": 13,
+   "id": "59d5211299722dd8",
+   "skip": null,
+   "q_text": "Savol: Matnga ko'ra, Bax hayotlik davrida asosan qaysi yo'nalishda tengsiz deb e'tirof etilgan? Variantlar. A variant: Faqat kompozitor sifatida. B variant: Organ va klavesin ijrochisi (cholg'uchisi) sifatida. C variant: Maktab xor dirijyori sifatida. D variant: Xorijiy musiqalar tadqiqotchisi sifatida.",
+   "a_text": "To'g'ri javob: B variant. Organ va klavesin ijrochisi (cholg'uchisi) sifatida.",
+   "correct": "B"
+  },
+  {
+   "n": 14,
+   "id": "5c7ee07ea836e4a4",
+   "skip": "rasm yoki jadval bor",
+   "q_text": "Savol: Notadagi dinamik belgilarni ijro usuli bilan moslashtiring. a) o'rtacha kuchli b) kuchsizlatib c) kuchsiz ijro d) juda kuchli e) o'rtacha kuchsiz. Variantlar. A variant: bir e ikki a uch b to'rt c. B variant: bir d ikki a uch b to'rt e. C variant: bir b ikki c uch d to'rt a. D variant: bir c ikki b uch a to'rt d.",
+   "a_text": "To'g'ri javob: B variant. bir d ikki a uch b to'rt e.",
+   "correct": "B"
+  },
+  {
+   "n": 15,
+   "id": "c66d1b2d8f482177",
+   "skip": null,
+   "q_text": "Savol: Botir Zokirov ijrosidagi chet el qo'shiqlarini manbasi bilan moslang (uch). bir: Afg'oncha qo'shiq. ikki: Yugoslavcha qo'shiq. uch: Italyan xalq qo'shig'i. A: \"Yashasin sevgi\". B: \"Xayr muhabbat\". C: \"O, provodnik karavana\". D: \"Moviy ko'zlar\". Variantlar. A variant: bir A, ikki D, uch C. B variant: bir D, ikki C, uch A. C variant: bir C, ikki D, uch A. D variant: bir B, ikki D, uch A.",
+   "a_text": "To'g'ri javob: C variant. bir C, ikki D, uch A.",
+   "correct": "C"
+  },
+  {
+   "n": 16,
+   "id": "e9a1689250732cf8",
+   "skip": null,
+   "q_text": "Savol: Duodetsima intervali necha pog'onadan iborat? Variantlar. A variant: o'n bir pog'ona. B variant: o'n ikki pog'ona. C variant: o'n uch pog'ona. D variant: o'n to'rt pog'ona.",
+   "a_text": "To'g'ri javob: B variant. o'n ikki pog'ona.",
+   "correct": "B"
+  },
+  {
+   "n": 17,
+   "id": "3e8f2d0f3d213c21",
+   "skip": null,
+   "q_text": "Savol: Asosiy kulminatsiya odatda tuzilishning qaysi qismida hosil qilinadi? Variantlar. A variant: Birinchi choragida. B variant: Ikkinchi choragida. C variant: \"Oltin kesishish nuqtasi\" deb ataladigan uchinchi choragida. D variant: Oxirgi to'rtinchi choragida.",
+   "a_text": "To'g'ri javob: C variant. \"Oltin kesishish nuqtasi\" deb ataladigan uchinchi choragida.",
+   "correct": "C"
+  },
+  {
+   "n": 18,
+   "id": "14643f5cc6ff14c2",
+   "skip": null,
+   "q_text": "Savol: Bozordan horib kelgan Maysara qaysi vokal ansamblda va kimlar bilan muloqotda bo'ladi? Variantlar. A variant: Duetda — Qozi bilan. B variant: Kvartetda — Oyxon, Ali, Mulla Do'st va Hidoyat bilan. C variant: Trioda — Oyxon va Cho'pon Ali bilan. D variant: Kvintetda — barcha qahramonlar bilan.",
+   "a_text": "To'g'ri javob: C variant. Trioda — Oyxon va Cho'pon Ali bilan.",
+   "correct": "C"
+  },
+  {
+   "n": 19,
+   "id": "f17ece9de3793db7",
+   "skip": null,
+   "q_text": "Savol: O'rta Osiyo xalqlarining bosqinchilar zulmidan ozod bo'lishi natijasida hokimiyat kimlar qo'liga o'tdi va bu qaysi asrdan boshlandi? Variantlar. A variant: to'qqizinchi asrdan, Somoniylar. B variant: yettinchi asrdan, Eftaliylar. C variant: o'n birinchi asrdan, Qoraxoniylar. D variant: sakkizinchi asrdan, Temuriylar.",
+   "a_text": "To'g'ri javob: A variant. to'qqizinchi asrdan, Somoniylar.",
+   "correct": "A"
+  },
+  {
+   "n": 20,
+   "id": "e1b33786c73253dc",
+   "skip": null,
+   "q_text": "Savol: Abdurahmon Jomiyning musiqaga oid asari qaysi? Variantlar. A variant: \"Musiqiy risola\". B variant: \"Risolai musiqiy\". C variant: \"Majolis un-nafois\". D variant: \"Katta musiqa kitobi\".",
+   "a_text": "To'g'ri javob: B variant. \"Risolai musiqiy\".",
+   "correct": "B"
+  },
+  {
+   "n": 21,
+   "id": "86d9f31b013e8b29",
+   "skip": null,
+   "q_text": "Savol: Vivaldi qancha konsert yozgan. Variantlar. A variant: uch yuzdan ortiq. B variant: ikki yuzdan ortiq. C variant: besh yuzdan ortiq.",
+   "a_text": "To'g'ri javob: C variant. besh yuzdan ortiq.",
+   "correct": "C"
+  },
+  {
+   "n": 22,
+   "id": "6fc01dfbb0e3f4b9",
+   "skip": null,
+   "q_text": "Savol: bir ming to'qqiz yuz ellik sakkizinchi yilgi estrada jaz orkestri repertuarida davrning ommabop qo'shiqlariga aylangan asarlar qaysi javobda to'g'ri keltirilgan? Variantlar. A variant: \"Oyijon\", \"Tanovar\", \"Bibijon\" va \"Torero\". B variant: \"Arabcha tango\", afg'on xalq qo'shig'i \"O, karvonboshi\", \"Maro bebus\", meksikancha \"Xayr muhabbat\" va bir qator o'zbek xalq qo'shiqlari. C variant: \"Yallama yorim\", \"Boychechak\", \"Handalak\" va \"Sumalak\". D variant: \"Gazli\", \"Qaydasan\", \"Umid\" va \"Qiz bola\".",
+   "a_text": "To'g'ri javob: B variant. \"Arabcha tango\", afg'on xalq qo'shig'i \"O, karvonboshi\", \"Maro bebus\", meksikancha \"Xayr muhabbat\" va bir qator o'zbek xalq qo'shiqlari.",
+   "correct": "B"
+  },
+  {
+   "n": 23,
+   "id": "d3fa5695512ead43",
+   "skip": null,
+   "q_text": "Savol: \"Bastakor\" so'zi haqida qaysi javob to'g'ri? Variantlar. A variant: arabcha so'z; \"basta\" – yozilgan, \"kor\" – kuy; ta'rifni Ch.Ergasheva bergan. B variant: turkcha so'z; \"basta\" – chalingan, \"kor\" – ish; ta'rifni V.Uspenskiy bergan. C variant: forscha so'z; \"basta\" – kuylangan, \"kor\" – ovoz; ta'rifni Y.Rajabiy bergan. D variant: forscha so'z; \"basta\" – bog'langan, \"kor\" – ish, ishlovchi; \"kuyni tashkil etuvchi unsurlarni bir-biriga bog'lovchi\" ta'rifini I.R.Rajabov bergan.",
+   "a_text": "To'g'ri javob: D variant. forscha so'z; \"basta\" – bog'langan, \"kor\" – ish, ishlovchi; \"kuyni tashkil etuvchi unsurlarni bir-biriga bog'lovchi\" ta'rifini I.R.Rajabov bergan.",
+   "correct": "D"
+  },
+  {
+   "n": 24,
+   "id": "24ff59e3e998445d",
+   "skip": null,
+   "q_text": "Savol: Yaponiya musiqa ta'limi qaysi tizimi ostida rivojlangan? Variantlar. A variant: Z.Koday tizimi. B variant: Si Sin-Xay. C variant: Sudzuki tizmi.",
+   "a_text": "To'g'ri javob: C variant. Sudzuki tizmi.",
+   "correct": "C"
+  },
+  {
+   "n": 25,
+   "id": "fe4338a4f8e4d426",
+   "skip": null,
+   "q_text": "Savol: Rimskiy-Korsakov yashagan yillar. Variantlar. A variant: bir ming yetti yuz to'qson yettidan bir ming sakkiz yuz yigirma sakkizgacha. B variant: bir ming sakkiz yuz to'rtdan bir ming sakkiz yuz ellik ikkigacha. C variant: bir ming sakkiz yuz qirq to'rtdan bir ming to'qqiz yuz sakkizgacha.",
+   "a_text": "To'g'ri javob: C variant. bir ming sakkiz yuz qirq to'rtdan bir ming to'qqiz yuz sakkizgacha.",
+   "correct": "C"
+  },
+  {
+   "n": 26,
+   "id": "bd476beb2e3bba35",
+   "skip": null,
+   "q_text": "Savol: Kreshendoning vazifasi nima? Variantlar. A variant: Notani yarim tonga ko'taradi. B variant: Ikita bir xil notani bir biriga ulaydi. C variant: Sekin asta balandlab boradi.",
+   "a_text": "To'g'ri javob: C variant. Sekin asta balandlab boradi.",
+   "correct": "C"
+  },
+  {
+   "n": 27,
+   "id": "91f1c71c6c2cd6e2",
+   "skip": null,
+   "q_text": "Savol: O'zbek kino turlari bir-biridan nimalar bilan farq qiladi? Variantlar. A variant: Filmda gavdalangan material, ifoda vositalari va ilgari surilgan maqsadlari bilan. B variant: Birgina filmning davomiyligi va kinoteatrdagi narxi bilan. C variant: Yolg'iz suratga olingan joyi va aktyorlar soni bilan. D variant: Rejissorning yoshi va filmning tarqatilgan yili bilan.",
+   "a_text": "To'g'ri javob: A variant. Filmda gavdalangan material, ifoda vositalari va ilgari surilgan maqsadlari bilan.",
+   "correct": "A"
+  },
+  {
+   "n": 28,
+   "id": "71622d8193159093",
+   "skip": null,
+   "q_text": "Savol: Ikrom Akbarovning simfonik syuita va poemalaridan qaysilari to'g'ri sanab o'tilgan? Variantlar. A variant: \"O'zbekcha syuita\" (bir ming to'qqiz yuz ellik olti), \"Epik poema\" (bir ming to'qqiz yuz oltmish ikki), \"Pochta\" syuitasi (bir ming to'qqiz yuz oltmish uch), \"Samarqand hikoyalari\". B variant: \"Raqqosa\" baleti, \"Dinning tuflisi\" baleti. C variant: \"Farhod qurilishi\" kantatasi. D variant: \"Akvarellar\" va \"G'azallar\" syuitalari.",
+   "a_text": "To'g'ri javob: A variant. \"O'zbekcha syuita\" (bir ming to'qqiz yuz ellik olti), \"Epik poema\" (bir ming to'qqiz yuz oltmish ikki), \"Pochta\" syuitasi (bir ming to'qqiz yuz oltmish uch), \"Samarqand hikoyalari\".",
+   "correct": "A"
+  },
+  {
+   "n": 29,
+   "id": "7876ce54813db20a",
+   "skip": null,
+   "q_text": "Savol: Turli cholg'u ijrochilari guruhlaridan tuzilgan katta jamoa bu. Variantlar. A variant: Simfoniya. B variant: Ansambl. C variant: Orkestr.",
+   "a_text": "To'g'ri javob: C variant. Orkestr.",
+   "correct": "C"
+  },
+  {
+   "n": 30,
+   "id": "5fd309e56baf894f",
+   "skip": null,
+   "q_text": "Savol: Rost maqomini notaga kim solgan? Variantlar. A variant: Uspenskiy. B variant: K.Xorazmiy. C variant: Y.Rajabiy.",
+   "a_text": "To'g'ri javob: C variant. Y.Rajabiy.",
+   "correct": "C"
+  },
+  {
+   "n": 31,
+   "id": "4ffba5069ca510bc",
+   "skip": null,
+   "q_text": "Savol: Botir Zokirov ijrosidagi \"Bahor fasli\" qo'shig'i muallifi kim? Variantlar. A variant: H.Olimjon. B variant: E.Salixov. C variant: I.Akbarov. D variant: B.Zokirov.",
+   "a_text": "To'g'ri javob: D variant. B.Zokirov.",
+   "correct": "D"
+  },
+  {
+   "n": 32,
+   "id": "3e548baf4100f3bd",
+   "skip": null,
+   "q_text": "Savol: Bax Arnshtadtda yaratgan \"Sen mening qalbimni do'zaxda qoldirmassan\" asari qanday turdagi muzikal asar hisoblanadi? Variantlar. A variant: Organ passakaliyasi. B variant: Pasxal kantatasi. C variant: Dunyoviy kantata. D variant: Klavir suitasi.",
+   "a_text": "To'g'ri javob: B variant. Pasxal kantatasi.",
+   "correct": "B"
+  },
+  {
+   "n": 33,
+   "id": "b4a342a84c04a2de",
+   "skip": null,
+   "q_text": "Savol: \"Raqqosa\"ning musiqiy-xoreografik kompozitsiyasi nimaga tayanadi? Variantlar. A variant: Klassik balet spektakli tuzilishiga (kam voqelilik, raqs va pantomima epizodlarining almashishi). B variant: Opera tuzilishiga (ariya va rechitativlar almashinuvi, xor sahnalari va katta ansambllar). C variant: Sonata shakliga (ekspozitsiya, ishlanma va repriza, ikki qarama-qarshi mavzu rivoji). D variant: Kantata tuzilishiga (xor, yakkaxonlar va orkestr uchun ketma-ket vokal nomerlar).",
+   "a_text": "To'g'ri javob: A variant. Klassik balet spektakli tuzilishiga (kam voqelilik, raqs va pantomima epizodlarining almashishi).",
+   "correct": "A"
+  },
+  {
+   "n": 34,
+   "id": "f80b89e406106f2e",
+   "skip": "rasm yoki jadval bor",
+   "q_text": "Savol: Berilgan parchadan qo'shiqning nomi, kompozitori, o'lchovi, tonalligi, ijro usullari, belgilari, intervallarini har bir musiqiy xususiyati bo'yicha tahlil qiling. Variantlar. A variant: \"Vatanginam\", A. Mansurov musiqasi, uch to'rtlik o'lchovi, G-dur, oddiy mordent, voltalar, ligato- notalarni birlashtiruvchi belgilari, naqorat qismi ko'p ovozli, sekunda, tertsiya intervallari uchraydi. B variant: \"Munajjim bobom\" N. Norxo'jayev musiqasi, to'rt to'rtlik o'lchovini ifodalovchi belgi, C-dur tonalligida yozilgan, naqarot qismi ko'povozda yozilgan, segno belgisi, repriza, prima, sekunda va tertsiya intervallari uchraydi. C variant: \"O'zbegimdan aylanay\", G. Qo'chqorova musiqasi, olti sakkizlik o'lchovi, e-moll, trel, naqorat qismi ko'p ovozli, tasodifiy alteratsiya belgilari, sekunda va tertsiya intervallari uchraydi. D variant: \"Samarqand\", H. Rahimov musiqasi, uch to'rtlik o'lchovi, G-dur, oddiy mordent, sekunda va tertsiya intervallari uchraydi.",
+   "a_text": "To'g'ri javob: A variant. \"Vatanginam\", A. Mansurov musiqasi, uch to'rtlik o'lchovi, G-dur, oddiy mordent, voltalar, ligato- notalarni birlashtiruvchi belgilari, naqorat qismi ko'p ovozli, sekunda, tertsiya intervallari uchraydi.",
+   "correct": "A"
+  },
+  {
+   "n": 35,
+   "id": "612c9b2f84a106c5",
+   "skip": null,
+   "q_text": "Savol: Garmonik minorda yettinchi pog'ona qanday o'zgartiriladi? Variantlar. A variant: Pasaytiriladi. B variant: Ko'tariladi. C variant: O'zgarmaydi. D variant: Ikki marta ko'tariladi.",
+   "a_text": "To'g'ri javob: B variant. Ko'tariladi.",
+   "correct": "B"
+  },
+  {
+   "n": 36,
+   "id": "779434582e3108ee",
+   "skip": null,
+   "q_text": "Savol: Quyidagi ta'rif nima haqida? \"Balet artistlari yorqin kiyimlarda raqsni ijro etadilar. Ushbu raqs juda yengil va quvnoq bo'lib, Xitoyni namoyish etadi.\". Variantlar. A variant: Choy raqsi. B variant: Qahva raqsi. C variant: Trepak raqsi.",
+   "a_text": "To'g'ri javob: A variant. Choy raqsi.",
+   "correct": "A"
+  },
+  {
+   "n": 37,
+   "id": "b9e2a9b1c213c173",
+   "skip": null,
+   "q_text": "Savol: Shubertning Geyne, Relshtab va Zeydl she'rlariga bastalangan o'n to'rt ta qo'shiqdan iborat \"Oqqush qo'shig'i\" to'plami nechanchi yillarda yaratilgan? Variantlar. A variant: bir ming sakkiz yuz yigirma uchdan bir ming sakkiz yuz yigirma to'rtgacha bo'lgan yillarda. B variant: bir ming sakkiz yuz yigirma yettidan bir ming sakkiz yuz yigirma sakkizgacha bo'lgan yillarda. C variant: bir ming sakkiz yuz yigirma beshdan bir ming sakkiz yuz yigirma oltigacha bo'lgan yillarda. D variant: bir ming sakkiz yuz yigirmadan bir ming sakkiz yuz yigirma ikkigacha bo'lgan yillarda.",
+   "a_text": "To'g'ri javob: B variant. bir ming sakkiz yuz yigirma yettidan bir ming sakkiz yuz yigirma sakkizgacha bo'lgan yillarda.",
+   "correct": "B"
+  },
+  {
+   "n": 38,
+   "id": "ceca0ad88c98092e",
+   "skip": null,
+   "q_text": "Savol: Shoshmaqom tarkibida qancha kuy va ashulalar mavjud? Variantlar. A variant: ikki yuz ellikdan ortiq. B variant: bir yuzdan ortiq. C variant: ikki yuzdan ortiq.",
+   "a_text": "To'g'ri javob: A variant. ikki yuz ellikdan ortiq.",
+   "correct": "A"
+  },
+  {
+   "n": 39,
+   "id": "826b72513408d2cf",
+   "skip": null,
+   "q_text": "Savol: Katta sekunda necha tonga teng? Variantlar. A variant: nol butun o'ndan besh ton. B variant: bir ton. C variant: bir butun o'ndan besh ton. D variant: ikki ton.",
+   "a_text": "To'g'ri javob: B variant. bir ton.",
+   "correct": "B"
+  },
+  {
+   "n": 40,
+   "id": "a5ced4699b71cbcf",
+   "skip": null,
+   "q_text": "Savol: O'tgan asr ikkinchi yarmida ansambl ijrochiligi uchun ko'plab asarlar yaratgan bastakor kim? Variantlar. A variant: Doniyor Zokirov. B variant: Muxtorjon Mirzayev. C variant: Baxtiyor Aliyev. D variant: Farhod Alimov.",
+   "a_text": "To'g'ri javob: A variant. Doniyor Zokirov.",
+   "correct": "A"
+  }
+ ]
+}
