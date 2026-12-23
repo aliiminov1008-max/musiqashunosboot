@@ -25,7 +25,32 @@ ROMAN = {"I": "birinchi", "II": "ikkinchi", "III": "uchinchi", "IV": "to'rtinchi
 ROMAN_RE = re.compile(r"(?<![\w'‘’ʻ])([IVX]+)(?![\w'‘’ʻ])(?!\.\s?[A-Z])(\s?[-–—])?")
 FLAT_RE = re.compile(r"(?<![\w'‘’ʻ])(do|re|mi|fa|sol|lya|si)\s?(bb|♭♭|b|♭)(?![\w'‘’ʻ])", re.I)
 
+NUMS = ["nol", "bir", "ikki", "uch", "to'rt", "besh", "olti", "yetti", "sakkiz", "to'qqiz", "o'n", "o'n bir", "o'n ikki"]
+TON_RE = re.compile(r"(?<![\d,.])(\d{1,2})([,.]5)?\s?(?:t(?![\w'‘’ʻ])|(?=ton))")
+KEY_RE = re.compile(r"(?<![\w'‘’ʻ])([A-Ha-h])[-–](dur|moll)")
+LETTERS = dict(zip("abcdefgh", ["a", "be", "se", "de", "e", "ef", "ge", "ha"]))
+
+def ton(m):
+    n = int(m.group(1))
+    if n >= len(NUMS):
+        return m.group(0)
+    if m.group(2):
+        word = "yarim" if n == 0 else NUMS[n] + " yarim"
+    else:
+        word = NUMS[n]
+    return word + " " + ("" if m.string.startswith("ton", m.end()) else "ton")
+
 def normalize(t):
+    """Yangi qoidalar: tonlar va B-dur kabi tonalliklar."""
+    t = re.sub(r"\bnol(?=[,.]\d)", "0", t)
+    t = TON_RE.sub(ton, t)
+    t = KEY_RE.sub(lambda m: LETTERS[m.group(1).lower()] + " " + m.group(2), t)
+    return normalize_old(t)
+
+def changed(t):
+    return normalize(t) != normalize_old(t)
+
+def normalize_old(t):
     """Ovoz to'g'ri o'qishi uchun matnni tayyorlaydi."""
     def roman(m):
         word = ROMAN.get(m.group(1))
@@ -84,8 +109,8 @@ async def run(todo, a):
             stopped = True; return
         pq = os.path.join(OUT, x["id"] + ".mp3"); pa = os.path.join(OUT, x["id"] + "_a.mp3")
         good = True
-        if not os.path.exists(pq): good = await synth(x["q_text"], pq, voice, a.rate, sem, kbps) and good
-        if good and not os.path.exists(pa): good = await synth(x["a_text"], pa, voice, a.rate, sem, kbps) and good
+        if changed(x["q_text"]) and not os.path.exists(pq): good = await synth(x["q_text"], pq, voice, a.rate, sem, kbps) and good
+        if good and changed(x["a_text"]) and not os.path.exists(pa): good = await synth(x["a_text"], pa, voice, a.rate, sem, kbps) and good
         if good: ok_ids.append(x["id"])
         done += 1
         if done % 25 == 0: print("  %d/%d tayyor (%.0f daqiqa)" % (done, len(todo), (time.time() - t0) / 60), flush=True)
@@ -110,13 +135,15 @@ def main():
     items = json.load(open(a.src, encoding="utf-8"))["items"]
     todo = [x for x in items if not x.get("skip") and x["n"] >= a.start]
     if a.limit > 0: todo = todo[:a.limit]
+    if not a.sample:
+        todo = [x for x in todo if changed(x["q_text"]) or changed(x["a_text"])]
     chars = sum(len(x["q_text"]) + len(x["a_text"]) for x in todo)
     print("Jami savol: %d | shu safar: %d | belgilar: %d" % (len(items), len(todo), chars), flush=True)
     if a.estimate: return
     os.makedirs(OUT, exist_ok=True)
 
     if a.sample:
-        keys = ["uchtovushliklari nima deb", "engarmonik teng", "A,F,D"]
+        keys = ["nol,5t", "B-dur", "kuzatish varaqasi. C variant"]
         async def smp():
             sem = asyncio.Semaphore(1)
             voice = VOICES.get(a.voice.lower(), a.voice)
