@@ -30,6 +30,10 @@ TON_RE = re.compile(r"(?<![\d,.])(\d{1,2})([,.]5)?\s?(?:t(?![\w'‘’ʻ])|(?=to
 KEY_RE = re.compile(r"(?<![\w'‘’ʻ])([A-Ha-h])[-–](dur|moll)")
 LETTERS = dict(zip("abcdefgh", ["a", "be", "se", "de", "e", "ef", "ge", "ha"]))
 
+# ism bosh harfi xato "birinchi." bo'lib qolgan joylar (I. Mattezon, V. Uspenskiy, X. Hasanova)
+INIT_RE = re.compile(r"\b(birinchi|beshinchi|o'ninchi)\.\s?(?![A-D] variant|Variant|To'g'ri|Umumiy)(?=[A-Z])")
+INITIAL = {"birinchi": "i. ", "beshinchi": "ve. ", "o'ninchi": "xe. "}
+
 def ton(m):
     n = int(m.group(1))
     if n >= len(NUMS):
@@ -43,6 +47,7 @@ def ton(m):
 def normalize(t):
     """Yangi qoidalar: tonlar va B-dur kabi tonalliklar."""
     t = re.sub(r"\bnol(?=[,.]\d)", "0", t)
+    t = INIT_RE.sub(lambda m: INITIAL[m.group(1)], t)
     t = TON_RE.sub(ton, t)
     t = KEY_RE.sub(lambda m: LETTERS[m.group(1).lower()] + " " + m.group(2), t)
     return normalize_old(t)
@@ -143,18 +148,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
 
     if a.sample:
-        keys = ["nol,5t", "B-dur", "kuzatish varaqasi. C variant"]
+        texts = ["A variant: test.", "A variant: Testlar.", "A javobi. Test.", "A variant: Tes-t.", "A variant: birinchi. Mattezon va birinchi. Fuks."]
         async def smp():
             sem = asyncio.Semaphore(1)
             voice = VOICES.get(a.voice.lower(), a.voice)
-            for i, key in enumerate(keys, 1):
-                it = next((x for x in items if key.lower().replace(" ", "") in (x["q_text"] + " " + x["a_text"]).lower().replace(" ", "")), None)
-                if it is None:
-                    print("Namuna", i, "topilmadi:", key); continue
-                text = it["q_text"] + ". " + it["a_text"]
-                print("Namuna", i, "matni:", normalize(text))
-                ok = await synth(text, os.path.join(OUT, "sample_%d.mp3" % i), voice, a.rate, sem, 0)
-                print("Namuna", i, "OK" if ok else "XATO")
+            for i, text in enumerate(texts, 1):
+                ok = await synth(text, os.path.join(OUT, "test_%d.mp3" % i), voice, a.rate, sem, 0)
+                print("test_%d.mp3" % i, text, "OK" if ok else "XATO")
         asyncio.run(smp()); return
 
     ok_ids, stopped = asyncio.run(run(todo, a))
