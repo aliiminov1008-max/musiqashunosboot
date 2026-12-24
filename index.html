@@ -16512,7 +16512,7 @@ function gmLockUI(){
   const p=c.parentElement.parentElement.querySelector('p');
   if(p)p.textContent="12 ta o'yin. Guruh a'zolari uchun bepul";
 }
-const GAME_IDS=['oyinlar','oyin-nota','oyin-takt','oyin-takt2','oyin-akkord','oyin-toldir','oyin-yechilish','oyin-interval','oyin-cholgu','oyin-nota-ovi','oyin-karnay'];
+const GAME_IDS=['oyin-nota','oyin-takt','oyin-takt2','oyin-akkord','oyin-toldir','oyin-yechilish','oyin-interval','oyin-nota-ovi','oyin-karnay'];
 let _grpAt=0;
 showScreen=function(id,push){
   GM.stop();
@@ -16521,7 +16521,7 @@ showScreen=function(id,push){
     return;
   }
   const NOTA_FREE=false,TAKT1_FREE=false,TAKT2_FREE=false; // o'yinlar ruxsat talab qiladi (vaqtincha bepul qilish: true)
-  const isGame=!GAMES_FREE&&(id==='oyinlar'||(id==='oyin-nota'&&!NOTA_FREE)||(id==='oyin-takt'&&!TAKT1_FREE)||(id==='oyin-takt2'&&!TAKT2_FREE)||id==='oyin-toldir'||id==='oyin-cholgu'||id==='oyin-yechilish');
+  const isGame=!GAMES_FREE&&(id==='oyinlar'||(id==='oyin-nota'&&!NOTA_FREE)||(id==='oyin-takt'&&!TAKT1_FREE)||(id==='oyin-takt2'&&!TAKT2_FREE)||id==='oyin-toldir'||id==='oyin-yechilish');
   if(isGame&&!hasGameAccess){
     checkAccess().catch(function(){}).then(function(){
       if(hasGameAccess){showScreen(id,push);return;}
@@ -20198,7 +20198,7 @@ const prev=window.showScreen;
 window.showScreen=showScreen=function(id,push){
   clearTimeout(H.timer);clearInterval(H.tick);
   if(MINE.indexOf(id)<0){ if($('screen-oyin-ritm')&&$('screen-oyin-ritm').classList.contains('active'))rtStop(); return prev(id,push); }
-  if(Date.now()-_grpAt>600000&&typeof window.requireGroup==='function'){
+  if(id==='oyin-ritm'&&Date.now()-_grpAt>600000&&typeof window.requireGroup==='function'){
     window.requireGroup(function(){_grpAt=Date.now();window.showScreen(id,push);});
     return;
   }
@@ -20500,10 +20500,6 @@ let _grpAt=0;
 const prev=window.showScreen;
 window.showScreen=showScreen=function(id,push){
   if(id!=='oyin-arqon'){leave();return prev(id,push);}
-  if(Date.now()-_grpAt>600000&&typeof window.requireGroup==='function'){
-    window.requireGroup(function(){_grpAt=Date.now();window.showScreen(id,push);});
-    return;
-  }
   prev(id,push);open();window.scrollTo(0,0);
 };
 })();
