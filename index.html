@@ -9768,6 +9768,8 @@ function goBack() {
   if (popup) { popup.remove(); return; }
   const preQuizPopup = document.getElementById('prequiz-popup');
   if (preQuizPopup) { preQuizPopup.remove(); return; }
+  // Bellashuv ketayotgan bo'lsa avval ruxsat so'raladi
+  if(window.BL && BL.guard && BL.guard(function(){ BL.cancel.now(); goBack(); })) return;
   if(navStack.length > 1) {
     navStack.pop();
     const prev = navStack[navStack.length - 1];
@@ -21263,19 +21265,46 @@ function pick(i){
   reveal(); /* javob berilishi bilan to'g'ri/noto'g'ri va izoh darrov ko'rinadi */
   try{S.db.ref('battle/lobbies/'+S.id+'/scores/'+myUid()).set({n:myName(),s:S.my.score,c:S.my.correct});}catch(e){}
 }
+function busyBattle(){return S.phase==='lobby'||S.phase==='game';}
+/* bellashuvdan chiqishdan oldin ruxsat so'rash */
+function askLeave(onYes){
+  if(document.getElementById('bl-ask')) return;
+  var o=document.createElement('div');o.id='bl-ask';
+  o.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px';
+  o.innerHTML='<div role="alertdialog" style="width:100%;max-width:320px;box-sizing:border-box;padding:20px;border-radius:18px;background:#fff;text-align:center;font-family:DM Sans,sans-serif">'+
+    '<div style="font-size:17px;font-weight:700;color:#102A43;margin-bottom:16px">Bellashuvdan chiqib ketmoqchimisiz?</div>'+
+    '<button type="button" data-k="stay" style="width:100%;min-height:46px;border:0;border-radius:12px;background:#0F4C75;color:#fff;font:700 15px DM Sans,sans-serif;margin-bottom:8px">Davom ettiraman</button>'+
+    '<button type="button" data-k="go" style="width:100%;min-height:44px;border:1.5px solid #d63a3a;border-radius:12px;background:#fff;color:#c23030;font:700 15px DM Sans,sans-serif">Chiqaman</button></div>';
+  o.onclick=function(e){var k=e.target.getAttribute('data-k'); if(!k) return; o.remove(); if(k==='go') onYes();};
+  document.body.appendChild(o);
+}
+/* ilovani yopishda ham Telegram tasdiq so'raydi */
+var closeGuard=false;
+setInterval(function(){
+  var b=busyBattle(); if(b===closeGuard) return; closeGuard=b;
+  try{var w=window.Telegram.WebApp; b?w.enableClosingConfirmation():w.disableClosingConfirmation();}catch(e){}
+},500);
+window.addEventListener('beforeunload',function(e){if(busyBattle()){e.preventDefault();e.returnValue='';}});
 window.BL={
+  guard:function(onYes){ if(!busyBattle()) return false; askLeave(onYes); return true; },
   setSource:function(){},
   search:function(){
     if(typeof window.requireGroup==='function') window.requireGroup(search); else search();
   },
-  cancel:function(){leave(true);renderMenu();},
+  cancel:function(){ if(!BL.guard(BL.cancel.now)) BL.cancel.now(); },
   again:function(){leave(false);BL.search();},
   menu:function(){leave(true);renderMenu();},
   pick:pick
 };
+BL.cancel.now=function(){leave(true);renderMenu();};
 /* ekran almashganda: ochilganda menyu, chiqqanda ulanishni uzish */
 var _orig=window.showScreen;
 window.showScreen=function(id,p){
+  var self=this,args=arguments;
+  if(id!=='bellashuv'&&busyBattle()){
+    askLeave(function(){leave(true);S.phase='idle';window.showScreen.apply(self,args);});
+    return;
+  }
   var r=_orig.apply(this,arguments);
   try{
     if(id==='bellashuv'){ if(S.phase==='idle'||S.phase==='menu'||S.phase==='result'||!S.id){ leave(true); renderMenu(); loadSdk().catch(function(){}); } }
