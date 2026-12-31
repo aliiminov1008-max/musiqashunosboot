@@ -20829,7 +20829,7 @@ window.wtOkIcon=function(d){ return (document.body && document.body.classList.co
 'use strict';
 var FB_CFG={apiKey:"AIzaSyCneVdsbT6oFggQIPuJMkI-kYCfvFVgHag",authDomain:"musiqashunos-bellashuv.firebaseapp.com",databaseURL:"https://musiqashunos-bellashuv-default-rtdb.europe-west1.firebasedatabase.app",projectId:"musiqashunos-bellashuv",storageBucket:"musiqashunos-bellashuv.firebasestorage.app",messagingSenderId:"1090061057442",appId:"1:1090061057442:web:6c77d140f27830940506fb"};
 var SDK=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'];
-var N_Q=10,Q_MS=30000,REVEAL_MS=3000,CYC=Q_MS+REVEAL_MS,LOBBY_MS=59000,EXTEND_MS=30000,START_DELAY=4000;
+var N_Q=10,Q_MS=30000,REVEAL_MS=3000,CYC=Q_MS+REVEAL_MS,LOBBY_MS=70000,EXTEND_MS=30000,START_DELAY=4000;
 var S={source:'all',db:null,offset:0,id:null,meta:null,players:{},scores:{},left:{},leftRef:null,qs:[],qi:-1,shown:'',phase:'idle',my:{score:0,correct:0},ans:{},pts:{},timer:null,refs:[],busy:false,dutyAt:0,startSeen:false,lbAt:0};
 var sdkP=null;
 function $(i){return document.getElementById(i);}
@@ -21134,7 +21134,7 @@ function findOrCreate(){
       if(!cur) return create(null,n);
       return S.db.ref('battle/lobbies/'+cur+'/meta').once('value').then(function(ms){
         var m=ms.val();
-        if(m&&!m.startAt&&sNow()<m.until+60000) return {id:cur,meta:m};
+        if(m&&!m.startAt&&sNow()<m.until) return {id:cur,meta:m};
         return create(cur,n);
       });
     });
@@ -21202,8 +21202,16 @@ function duties(now){
   if(n>=2){
     S.db.ref(base+'/startAt').transaction(function(c){return c==null?sNow()+START_DELAY:undefined;});
   }else{
-    S.db.ref(base+'/until').transaction(function(c){return (c&&c<=sNow())?sNow()+EXTEND_MS:undefined;});
+    noRival();
   }
+}
+function noRival(){
+  var id=S.id,src=S.meta.source;
+  try{S.db.ref('battle/open/'+src).transaction(function(c){return c===id?null:undefined;});}catch(e){}
+  leave(false); S.phase='expired';
+  root().innerHTML='<div class="bl-box bl-c"><div class="bl-big">0:00</div><div style="font-size:15px">Raqib topilmadi</div></div>'+
+    '<button class="bl-go" onclick="BL.retry()">🔄 Qayta izlash</button>'+
+    '<button class="bl-go sec" onclick="BL.menu()">Orqaga</button>';
 }
 function tick(){
   var m=S.meta; if(!m||!S.id) return;
@@ -21286,6 +21294,7 @@ setInterval(function(){
 },500);
 window.addEventListener('beforeunload',function(e){if(busyBattle()){e.preventDefault();e.returnValue='';}});
 window.BL={
+  retry:function(){renderMenu();search();},
   guard:function(onYes){ if(!busyBattle()) return false; askLeave(onYes); return true; },
   setSource:function(){},
   search:function(){
