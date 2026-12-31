@@ -8013,7 +8013,7 @@ function renderTarix() {
       else                { c1 = '#a32b2b'; c2 = '#e05c5c'; }   // 5+ xato — qizil
       bg = 'linear-gradient(160deg,' + c1 + ' 0%,' + c2 + ' 100%)';
       border = 'rgba(255,255,255,0.28)'; numClr = '#fff';
-      subHtml = '<div style="font-size:13px;font-weight:700;color:#fff;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,0.3)">' + r.c + '/' + t + '</div>';
+      subHtml = '<div style="font-size:13px;font-weight:700;color:#fff;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,0.3)">' + r.c + '✅ / ' + t + '</div>';
     } else {
       subHtml = '<div style="font-size:10.5px;color:var(--muted);margin-top:4px">' + arr.length + ' ta savol</div>';
     }
@@ -9167,7 +9167,7 @@ function renderBiletGrid(kind) {
       else                  { c1 = '#a32b2b'; c2 = '#e05c5c'; }   // 5+ xato — qizil
       bg = 'linear-gradient(160deg,' + c1 + ' 0%,' + c2 + ' 100%)';
       border = 'rgba(255,255,255,0.28)'; numClr = '#fff';
-      subHtml = '<div style="font-size:13px;font-weight:700;color:#fff;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,0.3)">' + r.c + '/' + t + '</div>';
+      subHtml = '<div style="font-size:13px;font-weight:700;color:#fff;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,0.3)">' + r.c + '✅ / ' + t + '</div>';
     }
     subHtml += cntHtml;
     html += '<div onclick="startQuiz(\'' + (isMtt ? 'bilet_mtt' : 'bilet') + '\',' + i + ')" style="background:' + bg + ';border:1px solid ' + border + ';border-radius:14px;padding:16px 4px;text-align:center;cursor:pointer;box-shadow:var(--shadow);min-height:78px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:24px;font-weight:700;color:' + numClr + ';line-height:1.1">' + i + '</div>' + subHtml + '</div>';
@@ -21009,6 +21009,10 @@ function matchParts(text){
 }
 function qHtml(text){
   text=String(text==null?'':text);
+  if(!/<table/i.test(text)){
+    var imgs=text.match(/<img\b[^>]*>/gi);
+    if(imgs) return qHtml(text.replace(/<img\b[^>]*>/gi,''))+imgs.join('');
+  }
   if(/<table/i.test(text)) return text;            /* tayyor jadval ko'rinishidagi savollar (o'z bazamiz) */
   var p=matchParts(text);
   if(!p) return escH(text);
@@ -21134,7 +21138,8 @@ function claps(id){
     var got=document.createElement('div');got.style.cssText='font-size:13px;text-align:right;padding:2px 6px;color:var(--muted)';
     st.appendChild(btns);st.appendChild(got);
     row.parentNode.insertBefore(st,row.nextSibling);
-    strips[r.k]={row:row,got:got};count[r.k]={};
+    got.style.textAlign='left';
+    strips[r.k]={row:row,got:got,name:String(r.n)};count[r.k]={};
   });
   function burst(el,e,who){
     var q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;
@@ -21156,9 +21161,14 @@ function claps(id){
     if(!box.isConnected||!box.offsetParent){ref.off();return;}
     var v=s.val(); if(!v||E.indexOf(v.e)<0||!strips[v.to]||seen[s.key]===v.t) return;
     seen[s.key]=v.t;
-    var c=count[v.to];c[v.e]=(c[v.e]||0)+1;
-    strips[v.to].got.textContent=E.filter(function(e){return c[e];}).map(function(e){return e+' '+c[e];}).join('   ');
-    burst(strips[v.to].row,v.e,s.key===uid?'Siz':String(v.n||'Ishtirokchi').slice(0,24));
+    var who=s.key===uid?'Siz':String(v.n||'Ishtirokchi').slice(0,24);
+    var to=v.to===uid?'Sizga':strips[v.to].name;
+    var c=count[v.to];(c[s.key]=c[s.key]||{n:who,e:''}).e+=v.e;
+    var g=strips[v.to].got;g.textContent='';
+    Object.keys(c).forEach(function(k){
+      var d=document.createElement('div');d.textContent=c[k].n+' → '+to+': '+c[k].e;g.appendChild(d);
+    });
+    burst(strips[v.to].row,v.e,who+' → '+to);
   }
   ref.on('child_added',show); ref.on('child_changed',show);
 }
@@ -21767,20 +21777,16 @@ body.light .tp-tile{border-color:#0F4C75}
 <script id="done-js">
 /* ishlangan variantlarga natija belgisi: 28✅ */
 (function(){
-  var last=null,cur=null,timer;
-  var RE=/^\s*(startQuiz|openTheoryVariant)\(/;
-  function norm(v){return String(v).replace(/[\s;]/g,'');}
+  var cur=null,timer;
+  /* kalit: tur|variant */
+  function norm(v){var t=String(v).match(/openTheoryTopic\(\s*'([^']*)'/);if(t)return 'theoryTopic|'+t[1];var m=String(v).match(/(?:startQuiz|openTheoryVariant)\(\s*'([^']*)'\s*(?:,\s*'?([^')]*)'?)?/);return m?m[1]+'|'+(m[2]&&m[2]!=='null'?m[2]:''):'';}
   function key(){var n='';try{n=statsNamespace();}catch(e){}return 'musiqa_variant_done_'+n;}
-  function load(){try{return JSON.parse(localStorage.getItem(key()))||{};}catch(e){return {};}}
-  document.addEventListener('click',function(e){
-    var el=e.target.closest&&e.target.closest('[onclick]');
-    if(el&&RE.test(el.getAttribute('onclick'))) last=norm(el.getAttribute('onclick'));
-  },true);
-  var start=window.startQuiz;
-  window.startQuiz=function(){
-    var k=last; last=null; cur=null;
+  function load(){try{var o=JSON.parse(localStorage.getItem(key()))||{};Object.keys(o).forEach(function(k){var n=norm(k);if(n){o[n]=o[k];delete o[k];}});return o;}catch(e){return {};}}
+  var start=window._doStartQuiz;
+  window._doStartQuiz=function(type,k){
+    cur=null;
     var r=start.apply(this,arguments);
-    if(k) cur={k:k,title:currentQuizTitle};
+    cur={k:type+'|'+(k==null?'':k),title:currentQuizTitle};
     return r;
   };
   var show=window.showResult;
@@ -21794,8 +21800,10 @@ body.light .tp-tile{border-color:#0F4C75}
   };
   function mark(){
     var all=load();
-    document.querySelectorAll('[onclick^="startQuiz("],[onclick^="openTheoryVariant("]').forEach(function(el){
-      var c=all[norm(el.getAttribute('onclick'))],b=el.querySelector('.v-done');
+    document.querySelectorAll('[onclick^="startQuiz("],[onclick^="openTheoryVariant("],[onclick^="openTheoryTopic("]').forEach(function(el){
+      var on=el.getAttribute('onclick');
+      if(/'(bilet|bilet_mtt)'|'tarix_v/.test(on)) return; /* bularda natija kartaning o'zida */
+      var c=all[norm(on)],b=el.querySelector('.v-done');
       if(c===undefined){if(b)b.remove();return;}
       if(!b){b=document.createElement('div');b.className='v-done';
         b.style.cssText='margin:4px auto 0;width:max-content;padding:1px 9px;border-radius:99px;background:#fff;color:#14532d;font-size:12px;font-weight:700;line-height:1.6';
