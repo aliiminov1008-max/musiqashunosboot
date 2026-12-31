@@ -21080,11 +21080,12 @@ function renderGame(){
   root().innerHTML=
    '<div class="bl-top"><span>Savol '+(S.qi+1)+'/'+N_Q+'</span><span id="bl-sc">⭐ '+S.my.score+'</span></div>'+
    '<div class="bl-bar"><i id="bl-bar"></i></div><div class="bl-tm" id="bl-tm"></div>'+
-   '<div class="bl-q">'+qHtml(q.q)+'</div><div class="bl-opts" id="bl-opts">'+
+   '<div class="bl-q">'+qHtml(q.q)+(q.img?'<img src="'+escH(q.img)+'" alt="Savol rasmi" onerror="if(!this.dataset.f&&this.src.indexOf(\'/images/\')>-1){this.dataset.f=1;this.src=this.src.replace(\'/images/\',\'/\');}" style="display:block;max-width:100%;border-radius:8px;margin-top:10px;background:#fff">':'')+'</div><div class="bl-opts" id="bl-opts">'+
    q.a.map(function(o,i){return '<button class="bl-opt" data-i="'+i+'" onclick="BL.pick('+i+')">'+escH(o)+'</button>';}).join('')+'</div>'+
    '<div class="bl-exp" id="bl-exp"></div><div class="bl-lb" id="bl-lb">'+lbHtml(5)+'</div>';
   var ch=S.ans[S.qi];
   if(ch!==undefined){markSel(ch);}
+  stkMount();
 }
 function markSel(i){
   var bs=document.querySelectorAll('#bl-opts .bl-opt');
@@ -21172,6 +21173,38 @@ function claps(id){
   }
   ref.on('child_added',show); ref.on('child_changed',show);
 }
+/* o'yin paytidagi stikerlar (yozishma yo'li orqali, ko'rinmas belgi bilan) */
+var STK=['🤔','👍','👏','😱','🤦🏽‍♂️','😂'],MARK='\u2063',feed=[],stkLast=0;
+function feedPaint(){
+  var f=$('bl-feed'); if(!f) return; f.textContent='';
+  feed.forEach(function(x){var d=document.createElement('span');d.textContent=x;d.style.cssText='padding:3px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:14px';f.appendChild(d);});
+}
+function stkMount(){
+  var lb=$('bl-lb'); if(!lb) return;
+  var w=document.createElement('div');w.style.cssText='margin:10px 0';
+  var bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px';
+  STK.forEach(function(e){
+    var b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-label',e+' yuborish');
+    b.style.cssText='flex:1;min-width:0;min-height:44px;padding:0;font-size:22px;border-radius:99px;border:1px solid var(--border);background:var(--card);cursor:pointer';
+    b.onclick=function(){
+      if(!chat.ref||Date.now()-stkLast<1500) return; stkLast=Date.now();
+      chat.ref.push({u:myUid(),n:String(myName()).slice(0,24),m:MARK+e,t:sNow()}).catch(function(){});
+    };
+    bar.appendChild(b);
+  });
+  var f=document.createElement('div');f.id='bl-feed';f.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:28px';
+  w.appendChild(bar);w.appendChild(f);lb.parentNode.insertBefore(w,lb);feedPaint();
+}
+function stkShow(v){
+  var e=v.m.slice(1); if(STK.indexOf(e)<0||S.phase!=='game'||sNow()-v.t>8000) return;
+  var who=v.u===myUid()?'Siz':String(v.n||'Ishtirokchi').slice(0,24);
+  feed.push(who+' '+e); if(feed.length>4) feed.shift(); feedPaint();
+  var d=document.createElement('div');d.textContent=who+' '+e;
+  d.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:100001;pointer-events:none;white-space:nowrap;padding:10px 18px;border-radius:99px;background:#102A43;color:#fff;font-size:22px';
+  document.body.appendChild(d);
+  if(d.animate) d.animate([{opacity:0,marginTop:'30px'},{opacity:1,marginTop:'0',offset:.2},{opacity:1,offset:.75},{opacity:0,marginTop:'-60px'}],{duration:1800});
+  setTimeout(function(){d.remove();},1800);
+}
 /* qisqa yozishma: faqat kutish va yakunda (o'yin paytida yopiq). battle/lobbies/<id>/chat */
 var chat={box:null,id:null,ref:null,last:0};
 function chatBox(){
@@ -21196,13 +21229,14 @@ setInterval(function(){
   if(id!==chat.id){
     if(chat.ref){chat.ref.off();chat.ref=null;}
     if(chat.box){chat.box.remove();chat.box=null;}
-    chat.id=null;
+    chat.id=null; feed=[];
     if(id&&S.db){
       chat.id=id;chat.box=chatBox();r.parentNode.insertBefore(chat.box,r.nextSibling);
       var list=chat.box.children[1];
       chat.ref=S.db.ref('battle/lobbies/'+id+'/chat');
       chat.ref.limitToLast(40).on('child_added',function(sn){
         var v=sn.val(); if(!v||typeof v.m!=='string') return;
+        if(v.m.charAt(0)===MARK){stkShow(v);return;}
         var d=document.createElement('div'),n=document.createElement('b');
         n.textContent=(v.u===myUid()?'Siz':String(v.n||'Ishtirokchi').slice(0,24))+': ';
         d.appendChild(n);d.appendChild(document.createTextNode(v.m.slice(0,100)));
@@ -21340,7 +21374,8 @@ function tick(){
         w.innerHTML='🏆 Siz g\'olibsiz! 1-o\'rinlar soni: <b>'+r.n+'</b>'+(r.n%WIN_STEP?' · keyingi medalgacha yana '+(WIN_STEP-r.n%WIN_STEP)+' ta':'');
         if(r.added&&r.n%WIN_STEP===0) celebrate(r.n/WIN_STEP);
       }
-    }).catch(function(){}).then(function(){ try{db0.goOffline();}catch(e){} });
+    }).catch(function(){});
+    var gid=S.id; setTimeout(function(){ if(S.phase==='result'&&S.id===gid){try{db0.goOffline();}catch(e){}} },300000);
     return;
   }
   var within=t-qi*CYC,ph=within<Q_MS?'q':'r';
