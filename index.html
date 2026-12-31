@@ -21113,6 +21113,76 @@ function renderResult(){
 }
 
 /* ---------- mantiq ---------- */
+/* yakunda o'zaro olqishlash: battle/lobbies/<id>/claps/<uid> */
+function claps(id){
+  var btn=root().querySelector('button[onclick="BL.again()"]');
+  if(!btn||!S.db||!id) return;
+  var bar=document.createElement('div'),last=0,uid=myUid(),name=String(myName()).slice(0,24);
+  var ref=S.db.ref('battle/lobbies/'+id+'/claps');
+  bar.style.cssText='margin:0 0 12px;text-align:center';
+  bar.innerHTML='<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Ishtirokchilarni olqishlang</div><div style="display:flex;gap:8px"></div>';
+  ['👏','🔥','🎉','💐'].forEach(function(e){
+    var b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-label','Olqishlash '+e);
+    b.style.cssText='flex:1;min-height:48px;font-size:24px;border-radius:14px;border:1px solid var(--border);background:var(--card);cursor:pointer';
+    b.onclick=function(){
+      if(Date.now()-last<1500) return; last=Date.now();
+      ref.child(uid).set({e:e,n:name,t:sNow()}).catch(function(){bar.firstChild.textContent='Olqish yuborilmadi';});
+    };
+    bar.lastChild.appendChild(b);
+  });
+  btn.parentNode.insertBefore(bar,btn);
+  function show(s){
+    if(!bar.isConnected||!bar.offsetParent){ref.off();return;}
+    var v=s.val(); if(!v||['👏','🔥','🎉','💐'].indexOf(v.e)<0) return;
+    var f=document.createElement('div');
+    f.textContent=(s.key===uid?'Siz':String(v.n||'Ishtirokchi').slice(0,24))+' '+v.e;
+    f.style.cssText='position:fixed;left:'+(10+Math.random()*40)+'%;bottom:120px;z-index:100001;pointer-events:none;padding:8px 14px;border-radius:99px;background:#102A43;color:#fff;font-size:16px;font-weight:700;white-space:nowrap';
+    document.body.appendChild(f);
+    if(f.animate) f.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-45vh)',opacity:0}],{duration:2600,easing:'ease-out'});
+    setTimeout(function(){f.remove();},2600);
+  }
+  ref.on('child_added',show); ref.on('child_changed',show);
+}
+/* qisqa yozishma: faqat kutish va yakunda (o'yin paytida yopiq). battle/lobbies/<id>/chat */
+var chat={box:null,id:null,ref:null,last:0};
+function chatBox(){
+  var b=document.createElement('div');
+  b.style.cssText='margin:12px 0 90px;padding:12px;border-radius:16px;border:1px solid var(--border);background:var(--card)';
+  b.innerHTML='<div style="font-size:13px;color:var(--muted);margin-bottom:6px">💬 Yozishma (o\'yin paytida yopiq)</div>'+
+    '<div style="max-height:180px;overflow-y:auto;font-size:14px;line-height:1.5;overflow-wrap:anywhere"></div>'+
+    '<form style="display:flex;gap:8px;margin-top:8px"><input maxlength="100" placeholder="Xabar yozing" aria-label="Xabar" autocomplete="off" style="flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:16px">'+
+    '<button aria-label="Yuborish" style="width:48px;min-height:44px;border:0;border-radius:12px;background:#0F4C75;color:#fff;font-size:18px;cursor:pointer">➤</button></form>';
+  b.querySelector('form').onsubmit=function(e){
+    e.preventDefault();
+    var i=b.querySelector('input'),m=i.value.trim().slice(0,100);
+    if(!m||!chat.ref||Date.now()-chat.last<2000) return;
+    chat.last=Date.now();i.value='';
+    chat.ref.push({u:myUid(),n:String(myName()).slice(0,24),m:m,t:sNow()}).catch(function(){i.value=m;i.placeholder='Yuborilmadi';});
+  };
+  return b;
+}
+setInterval(function(){
+  var r=root(); if(!r||!r.parentNode) return;
+  var id=(S.phase==='lobby'||S.phase==='game'||S.phase==='result')?S.id:null;
+  if(id!==chat.id){
+    if(chat.ref){chat.ref.off();chat.ref=null;}
+    if(chat.box){chat.box.remove();chat.box=null;}
+    chat.id=null;
+    if(id&&S.db){
+      chat.id=id;chat.box=chatBox();r.parentNode.insertBefore(chat.box,r.nextSibling);
+      var list=chat.box.children[1];
+      chat.ref=S.db.ref('battle/lobbies/'+id+'/chat');
+      chat.ref.limitToLast(40).on('child_added',function(sn){
+        var v=sn.val(); if(!v||typeof v.m!=='string') return;
+        var d=document.createElement('div'),n=document.createElement('b');
+        n.textContent=(v.u===myUid()?'Siz':String(v.n||'Ishtirokchi').slice(0,24))+': ';
+        d.appendChild(n);d.appendChild(document.createTextNode(v.m.slice(0,100)));
+        list.appendChild(d);list.scrollTop=list.scrollHeight;
+      });
+    }
+  }
+  if(chat.box){var show=S.phase==='game'?'none':'';if(chat.box.style.display!==show)chat.box.style.display=show;}
+},400);
 function reset(){
   if(S.timer){clearInterval(S.timer);S.timer=null;}
   off(); S.id=null;S.meta=null;S.players={};S.scores={};S.left={};S.leftRef=null;S.qs=[];S.qi=-1;S.shown='';S.my={score:0,correct:0};S.ans={};S.pts={};S.startSeen=false;S.dutyAt=0;S.busy=false;
@@ -21230,7 +21300,7 @@ function tick(){
   if(qi>=N_Q){
     if(t<N_Q*CYC+1500) return;
     clearInterval(S.timer);S.timer=null;
-    var info=renderResult(); try{if(S.leftRef) S.leftRef.onDisconnect().cancel();}catch(e){} off();
+    var info=renderResult(); try{claps(S.id);}catch(e){} try{if(S.leftRef) S.leftRef.onDisconnect().cancel();}catch(e){} off();
     var db0=S.db;
     if(info.pos===1&&info.total>=2&&info.correct<MIN_CORRECT){
       var w0=$('bl-wins'); if(w0) w0.innerHTML='🥇 1-o\'rin! Lekin nishon hisobi uchun kamida '+MIN_CORRECT+' ta to\'g\'ri javob kerak (sizda '+info.correct+' ta).';
@@ -21617,7 +21687,7 @@ body.light .rv-ans.right,body.light .rv-ans.right *{color:#fff!important}
       while((e=w.nextNode())){
         var has=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();});
         if(!has)continue;
-        if(e.closest('.v-done,a[href^="tel:"],.theme-seg button:first-child,.btn-next,.nav-quiz-btn.primary,.daily-nav-btn.primary,.btn-primary'))continue;
+        if(e.closest('[style*="z-index: 100001"],.v-done,a[href^="tel:"],.theme-seg button:first-child,.btn-next,.nav-quiz-btn.primary,.daily-nav-btn.primary,.btn-primary'))continue;
         var c=rgb(getComputedStyle(e).color);
         if(c&&c.a>.3&&lum(c)>.55&&!darkBg(e))list.push([e,c]);
       }
