@@ -1023,7 +1023,7 @@ body.gm-board #screen-oyin-arqon .ng-stats{font-size:clamp(17px,2.8vh,24px)}
   </div>
   <div class="page-content">
     <div class="stats-row">
-      <div class="stat-box bl-card" onclick="showScreen('bellashuv')" style="padding:10px 6px;cursor:pointer;border-color:var(--accent);background:linear-gradient(160deg,rgba(212,175,106,0.22),rgba(224,92,92,0.12))"><div class="lbl" style="font-size:11px;line-height:1.35;color:var(--fg)"><span style="font-size:20px;display:block;line-height:1.1">⚔️</span><b style="color:var(--accent2);font-size:13px">Bellashuv</b><br>jonli · jamoa izlash<span class="bl-live" aria-hidden="true"></span></div></div>
+      <div class="stat-box bl-card" onclick="showScreen('bellashuv')" style="padding:10px 6px;cursor:pointer;border-color:var(--accent);background:linear-gradient(160deg,rgba(212,175,106,0.22),rgba(224,92,92,0.12))"><div class="lbl" style="font-size:11px;line-height:1.35;color:var(--fg)"><span style="font-size:20px;display:block;line-height:1.1">⚔️</span><b style="color:var(--accent2);font-size:13px">Bellashuv</b><br>jonli · jamoa izlash<span class="bl-live" aria-hidden="true"></span><button type="button" onclick="event.stopPropagation();window.BLBadge&&BLBadge.rewards()" style="display:block;width:100%;min-height:32px;margin-top:8px;padding:4px 2px;border-radius:99px;border:1px solid var(--accent);background:var(--card);color:var(--accent2);font:700 10px DM Sans,sans-serif;cursor:pointer">🎁 MUKOFOTLAR</button></div></div>
       <div class="stat-box" onclick="showScreen('theory-videos');renderTheoryVideosScreen()" style="padding:10px 6px;cursor:pointer;background:linear-gradient(135deg,#3a2060,#7c5cbf);border:1px solid #9d80e0"><div style="font-size:24px">🎬</div><div style="font-size:12px;font-weight:700;line-height:1.35;color:#fff">Video darsliklarga kirish ›</div></div>
       <div class="stat-box" style="padding:10px 6px"><div class="lbl" style="font-size:11px;line-height:1.35;color:var(--fg)">Oylik toʻlov <b style="color:var(--accent)">45.000</b><br>To'lov uchun<br><b onclick="copyCardNumber(this)" style="color:var(--accent);font-size:12px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">4073 4200 5832 1476</b><br>{Omonboeva Robiyabegim}</div></div>
     </div>
@@ -20945,8 +20945,10 @@ function fetchWins(){
   }).then(function(sn){
     var n=Math.max(0,parseInt(sn.val(),10)||0);
     cacheWins(n);
-    if(!S.id){try{S.db.goOffline();}catch(e){}}
-    return n;
+    return (n>0?saveName(uid):Promise.resolve()).then(function(){
+      if(!S.id&&!S.busy){try{S.db.goOffline();}catch(e){}}
+      return n;
+    });
   });
 }
 /* faqat Telegram foydalanuvchisi, kamida 2 ishtirokchi va kamida MIN_CORRECT ta to'g'ri javob bilan olingan 1-o'rin hisoblanadi */
@@ -20959,7 +20961,7 @@ function awardWin(pos,total,correct){
     cur.n=(parseInt(cur.n,10)||0)+1; cur.g[gid]=1; return cur;
   }).then(function(r){
     var v=r.snapshot.val(), n=v?(parseInt(v.n,10)||0):0;
-    cacheWins(n); return {n:n,added:!!r.committed};
+    cacheWins(n); saveName(uid); if(r.committed) saveDay(uid,n); return {n:n,added:!!r.committed};
   });
   return Promise.race([tx,new Promise(function(res){setTimeout(function(){res(null);},8000);})]);
 }
@@ -21002,7 +21004,63 @@ function openBadges(){
 function celebrate(lv){
   showOv('<h3>🎉 Yangi medal!</h3><div class="bdg-big"><img src="'+medalImg(lv)+'" alt=""></div><div class="bdg-sub" style="margin:10px 0 14px">Tabriklaymiz! Siz bellashuvlarda '+(lv*WIN_STEP)+' marta 1-o\'rin olib, <b>'+lv+'-nishon</b>ni qo\'lga kiritdingiz.</div>');
 }
-window.BLBadge={mount:mountBadge,open:openBadges,close:closeBadges};
+/* MUKOFOTLAR: 25 ta g'alaba = 1 oylik (10 o'rin), 50 ta = 2 oylik (5 o'rin) */
+function saveName(uid){
+  if(!realUid(uid)||!S.db) return Promise.resolve();
+  return S.db.ref('battle/wins/'+uid+'/nm').set(myName()).catch(function(){});
+}
+function rewardsHtml(all){
+  var a=Object.keys(all||{}).map(function(k){var v=all[k]||{};return {n:parseInt(v.n,10)||0,nm:v.nm||'Ishtirokchi',d25:Number(v.d25)||0,d50:Number(v.d50)||0};});
+  function day(t){if(!t)return '';var d=new Date(t);function z(x){return (x<10?'0':'')+x;}return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear();}
+  /* mukofot tugashiga qolgan kun: erishilgan kun + 1 yoki 2 oy */
+  function left(t,oy){
+    if(!t)return '';
+    var d=new Date(t),k=d.getDate();d.setMonth(d.getMonth()+oy);if(d.getDate()!==k)d.setDate(0);
+    var n=Math.ceil((d.getTime()-sNow())/86400000);
+    return n>0?'<b style="color:var(--accent2);white-space:nowrap">⏳ '+n+' kun qoldi</b>':'<span style="opacity:.55;white-space:nowrap">tugagan</span>';
+  }
+  function col(title,min,max,key){
+    var l=a.filter(function(r){return r.n>=min;}).sort(function(x,y){return (x[key]||9e15)-(y[key]||9e15);}).slice(0,max),h='';
+    for(var i=0;i<max;i++){
+      var r=l[i];
+      h+='<div style="margin-bottom:6px;padding:6px 7px;border-radius:10px;min-height:32px;overflow-wrap:anywhere;border:'+(r?'1.5px solid var(--accent)':'1.5px dashed var(--border)')+'">'+(i+1)+'. '+
+        (r?escH(r.nm)+' '+left(r[key],key==='d25'?1:2)+'<small style="display:block;opacity:.65">'+day(r[key])+'</small>':'<span style="opacity:.45">bo\'sh joy</span>')+'</div>';
+    }
+    return '<div style="flex:1;min-width:0;text-align:left"><b style="display:block;text-align:center">'+title+'</b><small style="display:block;text-align:center;margin-bottom:6px;opacity:.65">'+l.length+' / '+max+' band</small>'+h+'</div>';
+  }
+  return '<div style="display:flex;gap:10px;font-size:12px;max-height:55vh;overflow-y:auto">'+col('1 oylik',25,10,'d25')+col('2 oylik',50,5,'d50')+'</div>';
+}
+/* 25- yoki 50-g'alaba kuni bir marta yozib qo'yiladi */
+function saveDay(uid,n){
+  if((n!==25&&n!==50)||!realUid(uid)||!S.db) return;
+  var r=S.db.ref('battle/wins/'+uid+'/d'+n);
+  r.once('value').then(function(s){if(!s.val()) return r.set(firebase.database.ServerValue.TIMESTAMP);}).catch(function(){});
+}
+function openRewards(){
+  var head='<h3>🎁 Mukofotlar</h3>';
+  /* Telegramdan tashqarida: faqat namuna (haqiqiy ma'lumot emas) */
+  if(!tgUser()){
+    var demo={};
+    var DAY=86400000,now=Date.now();
+    [['Dilnoza A.',62,20,0],['Sardor B.',51,12,3],['Madina K.',38,4,null],['Jasur T.',30,3,null],['Nigora S.',26,0,null]].forEach(function(x,i){demo['d'+i]={nm:x[0],n:x[1],d25:now-x[2]*DAY,d50:x[3]===null?0:now-x[3]*DAY};});
+    showOv(head+'<div class="bdg-sub">Namuna: bu ismlar haqiqiy emas. Telegramda asl ro\'yxat ko\'rinadi.</div>'+rewardsHtml(demo));
+    return;
+  }
+  showOv(head+'<div class="bdg-sub">Yuklanmoqda…</div>');
+  var slow=new Promise(function(res,rej){setTimeout(function(){rej(new Error('timeout'));},10000);});
+  Promise.race([slow,loadSdk().then(function(){
+    if(!S.db) initDb(); else S.db.goOnline();
+    var uid=myUid();
+    return (cachedWins()>0?saveName(uid):Promise.resolve()).then(function(){return S.db.ref('battle/wins').once('value');});
+  })]).then(function(sn){
+    if($('bdg-ov')) showOv(head+rewardsHtml(sn.val()));
+    if(!S.id&&!S.busy){try{S.db.goOffline();}catch(e){}}
+  }).catch(function(e){
+    console.log('rewards',e);
+    if($('bdg-ov')) showOv(head+'<div class="bdg-sub">Ro\'yxatni yuklab bo\'lmadi.</div>');
+  });
+}
+window.BLBadge={mount:mountBadge,open:openBadges,close:closeBadges,rewards:openRewards};
 
 /* ---------- savol matni: moslashtirish savollari ikki ustunda ---------- */
 function fmtExp(x){
