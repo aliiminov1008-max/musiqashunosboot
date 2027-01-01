@@ -21327,10 +21327,10 @@ function reset(){
 function leave(goOff){
   var db=S.db,id=S.id,uid=myUid(),st=S.meta&&S.meta.startAt;
   /* natija oynasidan chiqildi */
-  if(db&&id&&S.phase==='result'){try{var pr=db.ref('battle/lobbies/'+id+'/players/'+uid);pr.onDisconnect().cancel();pr.remove();}catch(e){}}
-  if(db&&id&&S.phase==='lobby'&&!st){try{var r=db.ref('battle/lobbies/'+id+'/players/'+uid);r.onDisconnect().cancel();r.remove();}catch(e){}}
+  if(db&&id&&S.phase==='result'){try{var pr=db.ref('battle/lobbies/'+id+'/players/'+uid);pr.onDisconnect().cancel();pr.remove();markLeft(db,id,uid);}catch(e){}}
+  if(db&&id&&S.phase==='lobby'&&!st){try{var r=db.ref('battle/lobbies/'+id+'/players/'+uid);r.onDisconnect().cancel();r.remove();markLeft(db,id,uid);}catch(e){}}
   /* o'yin davomida chiqib ketilsa — «Tark etdi» (onDisconnect ham buni ta'minlaydi) */
-  if(db&&id&&S.phase==='game'){try{db.ref('battle/lobbies/'+id+'/left/'+uid).set(true);}catch(e){}}
+  if(db&&id&&S.phase==='game'){try{markLeft(db,id,uid);}catch(e){}}
   if(id) pingChiq(id);
   reset();
   if(goOff&&db){try{db.goOffline();}catch(e){}}
@@ -21339,6 +21339,15 @@ function leave(goOff){
 function played(l){
   var m=l.meta;
   return !!(m&&m.startAt&&sNow()>=m.startAt+(N_Q-1)*CYC+Q_MS-5000&&(l.scores||{})[myUid()]);
+}
+/* chiqqan vaqtini yozamiz: bo'shagan jamoaga 30 soniya ichida qaytish mumkin */
+function markLeft(db,id,uid){
+  var r=db.ref('battle/lobbies/'+id+'/left/'+uid);
+  r.set(firebase.database.ServerValue.TIMESTAMP).catch(function(){r.set(true).catch(function(){});});
+}
+function recent(l){
+  var x=l.left||{};
+  return Object.keys(x).some(function(k){return typeof x[k]==='number'&&sNow()-x[k]<30000;});
 }
 function findOrCreate(){
   var open=S.db.ref('battle/open/'+S.source);
@@ -21351,9 +21360,9 @@ function findOrCreate(){
         var l=ls.val()||{},m=l.meta;
         var here=Object.keys(l.players||{}).filter(function(k){return !(l.left||{})[k];}).length;
         /* kutayotgan jamoa: vaqti o'tgan bo'lsa ham, ichida odam bor ekan, shunga qo'shilamiz */
-        if(m&&!m.startAt&&(sNow()<m.until+5000||(here>0&&sNow()<m.created+180000))) return {id:cur,meta:m};
+        if(m&&!m.startAt&&(sNow()<m.until+5000||(here>0&&sNow()<m.created+180000)||(recent(l)&&sNow()<m.until))) return {id:cur,meta:m};
         /* o'yin ketyapti: platformada ishtirokchi qolgan va javob berishga kamida 5 soniya bo'lsa, qo'shilamiz */
-        if(m&&m.startAt&&here>0&&cur!==S.done&&!played(l)&&sNow()<m.startAt+3600000) return {id:cur,meta:m};
+        if(m&&m.startAt&&(here>0||recent(l))&&cur!==S.done&&!played(l)&&sNow()<m.startAt+3600000) return {id:cur,meta:m};
         return running(true).then(function(r){return r||create(cur,n);});
       });
     });
@@ -21382,7 +21391,7 @@ function findOrCreate(){
         var l=c.val()||{},m=l.meta;
         if(!m||!m.startAt||m.source!==S.source||(all&&c.key===S.done)||played(l)||sNow()>=m.startAt+(all?3600000:(N_Q-1)*CYC+Q_MS-5000)) return;
         var here=Object.keys(l.players||{}).filter(function(k){return !(l.left||{})[k];}).length;
-        if(here>0&&here>=most){most=here;best={id:c.key,meta:m};}
+        if((here>0||recent(l))&&here>=most){most=here;best={id:c.key,meta:m};}
       });
       return best;
     }).catch(function(e){console.log('running',e);return null;});
@@ -21404,6 +21413,7 @@ function search(){
     try{var sv=JSON.parse(localStorage.getItem('bl_save')||'null'); if(sv&&sv.id===S.id){S.my=sv.my;S.ans=sv.ans;S.pts=sv.pts;}}catch(e){}
     var uid=myUid(),pr=S.db.ref('battle/lobbies/'+S.id+'/players/'+uid);
     pr.onDisconnect().remove();
+    S.db.ref('battle/lobbies/'+S.id+'/left/'+uid).remove().catch(function(){});
     return pr.set({n:myName(),t:sNow()});
   }).then(function(){
     var base='battle/lobbies/'+S.id,db=S.db;
@@ -21427,7 +21437,7 @@ function search(){
   });
 }
 function armLeft(){
-  try{var lr=S.db.ref('battle/lobbies/'+S.id+'/left/'+myUid()); lr.onDisconnect().set(true); lr.remove(); S.leftRef=lr;}catch(e){}
+  try{var lr=S.db.ref('battle/lobbies/'+S.id+'/left/'+myUid()); lr.onDisconnect().set(firebase.database.ServerValue.TIMESTAMP,function(err){if(err) lr.onDisconnect().set(true);}); lr.remove(); S.leftRef=lr;}catch(e){}
 }
 function duties(now){
   if(now-S.dutyAt<2500) return; S.dutyAt=now;
