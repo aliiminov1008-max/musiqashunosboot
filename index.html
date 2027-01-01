@@ -21335,6 +21335,11 @@ function leave(goOff){
   reset();
   if(goOff&&db){try{db.goOffline();}catch(e){}}
 }
+/* o'zim o'ynab bo'lgan (savollari tugagan) jamoaga qayta qo'shilmaymiz */
+function played(l){
+  var m=l.meta;
+  return !!(m&&m.startAt&&sNow()>=m.startAt+(N_Q-1)*CYC+Q_MS-5000&&(l.scores||{})[myUid()]);
+}
 function findOrCreate(){
   var open=S.db.ref('battle/open/'+S.source);
   function attempt(n){
@@ -21348,7 +21353,7 @@ function findOrCreate(){
         /* kutayotgan jamoa: vaqti o'tgan bo'lsa ham, ichida odam bor ekan, shunga qo'shilamiz */
         if(m&&!m.startAt&&(sNow()<m.until+5000||(here>0&&sNow()<m.created+180000))) return {id:cur,meta:m};
         /* o'yin ketyapti: platformada ishtirokchi qolgan va javob berishga kamida 5 soniya bo'lsa, qo'shilamiz */
-        if(m&&m.startAt&&here>0&&cur!==S.done&&sNow()<m.startAt+3600000) return {id:cur,meta:m};
+        if(m&&m.startAt&&here>0&&cur!==S.done&&!played(l)&&sNow()<m.startAt+3600000) return {id:cur,meta:m};
         return running(true).then(function(r){return r||create(cur,n);});
       });
     });
@@ -21375,7 +21380,7 @@ function findOrCreate(){
       var best=null,most=0;
       s.forEach(function(c){
         var l=c.val()||{},m=l.meta;
-        if(!m||!m.startAt||m.source!==S.source||(all&&c.key===S.done)||sNow()>=m.startAt+(all?3600000:(N_Q-1)*CYC+Q_MS-5000)) return;
+        if(!m||!m.startAt||m.source!==S.source||(all&&c.key===S.done)||played(l)||sNow()>=m.startAt+(all?3600000:(N_Q-1)*CYC+Q_MS-5000)) return;
         var here=Object.keys(l.players||{}).filter(function(k){return !(l.left||{})[k];}).length;
         if(here>0&&here>=most){most=here;best={id:c.key,meta:m};}
       });
