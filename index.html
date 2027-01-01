@@ -21092,12 +21092,29 @@ function ranking(){
   a.sort(function(x,y){return (y.c-x.c)||(y.s-x.s)||(x.n>y.n?1:-1);});
   return a;
 }
+/* medallar: hamma ishtirokchiga ko'rinadi (battle/wins/<id>/n) */
+var MED={};
+function medTxt(k){var m=Math.floor((MED[k]||0)/WIN_STEP);return m?' 🏅'+(m>1?'×'+m:''):'';}
+function medLoad(k){
+  if(!S.db) return;
+  S.db.ref('battle/wins/'+k+'/n').once('value').then(function(s){
+    MED[k]=parseInt(s.val(),10)||0;
+    [].forEach.call(document.querySelectorAll('[data-m="'+k+'"]'),function(e){e.textContent=medTxt(k);});
+  }).catch(function(){});
+}
+function medSpan(k){
+  if(MED[k]===undefined){MED[k]=0;medLoad(k);}
+  return '<span data-m="'+escH(k)+'">'+medTxt(k)+'</span>';
+}
+/* chiqilganda skriptga xabar: jamoa bo'shagan bo'lsa guruhdagi xabar o'chadi */
+function pingChiq(id){try{fetch('https://script.google.com/macros/s/AKfycbwOn2MdCdWGfzRjd73cC6cC5rjXne9urfncLXHNVQUKEmuccDt9uKB50Lw0C8XWhpoH/exec?chiq='+encodeURIComponent(id),{mode:'no-cors',keepalive:true}).catch(function(){});}catch(e){}}
+window.addEventListener('pagehide',function(){if(S.id&&(S.phase==='lobby'||S.phase==='game'||S.phase==='result')) pingChiq(S.id);});
 function lbHtml(top){
   var a=ranking(),me=myUid(),h='<div class="bl-row" style="font-size:11px;color:var(--muted)"><b></b><span class="n">Ishtirokchi</span><span>to\'g\'ri javob</span><span class="s" style="color:var(--muted)">ball</span></div>',medals=['🥇','🥈','🥉'],myi=-1;
   a.forEach(function(r,i){if(r.k===me) myi=i;});
   a.slice(0,top).forEach(function(r,i){h+=row(r,i,me);});
   if(myi>=top) h+='<div style="text-align:center;color:var(--muted);font-size:12px">…</div>'+row(a[myi],myi,me);
-  function row(r,i,me){return '<div class="bl-row'+(r.k===me?' me':'')+(S.left[r.k]&&r.k!==me?' gone':'')+'"><b>'+(i<3?medals[i]:(i+1))+'</b><span class="n">'+escH(r.n)+'</span>'+(S.left[r.k]&&r.k!==me?'<span class="bl-left">Tark etdi</span>':'')+'<span style="color:var(--muted);font-size:11px">'+r.c+'/'+N_Q+'</span><span class="s">'+r.s+'</span></div>';}
+  function row(r,i,me){return '<div class="bl-row'+(r.k===me?' me':'')+(S.left[r.k]&&r.k!==me?' gone':'')+'"><b>'+(i<3?medals[i]:(i+1))+'</b><span class="n">'+escH(r.n)+medSpan(r.k)+'</span>'+(S.left[r.k]&&r.k!==me?'<span class="bl-left">Tark etdi</span>':'')+'<span style="color:var(--muted);font-size:11px">'+r.c+'/'+N_Q+'</span><span class="s">'+r.s+'</span></div>';}
   return h;
 }
 function renderGame(){
@@ -21305,13 +21322,16 @@ setInterval(function(){
 },400);
 function reset(){
   if(S.timer){clearInterval(S.timer);S.timer=null;}
-  off(); S.id=null;S.meta=null;S.players={};S.scores={};S.left={};S.leftRef=null;S.qs=[];S.qi=-1;S.shown='';S.my={score:0,correct:0};S.ans={};S.pts={};S.startSeen=false;S.dutyAt=0;S.busy=false;
+  off(); S.id=null;S.meta=null;S.players={};S.scores={};S.left={};S.leftRef=null;S.qs=[];S.qi=-1;S.shown='';S.my={score:0,correct:0};S.ans={};S.pts={};S.startSeen=false;S.ready=false;S.dutyAt=0;S.busy=false;
 }
 function leave(goOff){
   var db=S.db,id=S.id,uid=myUid(),st=S.meta&&S.meta.startAt;
+  /* natija oynasidan chiqildi */
+  if(db&&id&&S.phase==='result'){try{var pr=db.ref('battle/lobbies/'+id+'/players/'+uid);pr.onDisconnect().cancel();pr.remove();}catch(e){}}
   if(db&&id&&S.phase==='lobby'&&!st){try{var r=db.ref('battle/lobbies/'+id+'/players/'+uid);r.onDisconnect().cancel();r.remove();}catch(e){}}
   /* o'yin davomida chiqib ketilsa — «Tark etdi» (onDisconnect ham buni ta'minlaydi) */
   if(db&&id&&S.phase==='game'){try{db.ref('battle/lobbies/'+id+'/left/'+uid).set(true);}catch(e){}}
+  if(id) pingChiq(id);
   reset();
   if(goOff&&db){try{db.goOffline();}catch(e){}}
 }
@@ -21321,14 +21341,15 @@ function findOrCreate(){
     if(n>6) return Promise.reject(new Error('busy'));
     return open.once('value').then(function(s){
       var cur=s.val();
-      if(!cur) return create(null,n);
+      if(!cur) return running(true).then(function(r){return r||create(null,n);});
       return S.db.ref('battle/lobbies/'+cur).once('value').then(function(ls){
         var l=ls.val()||{},m=l.meta;
-        if(m&&!m.startAt&&sNow()<m.until+5000) return {id:cur,meta:m};
-        /* o'yin ketyapti: platformada ishtirokchi qolgan va javob berishga kamida 5 soniya bo'lsa, qo'shilamiz */
         var here=Object.keys(l.players||{}).filter(function(k){return !(l.left||{})[k];}).length;
-        if(m&&m.startAt&&here>0&&sNow()<m.startAt+(N_Q-1)*CYC+Q_MS-5000) return {id:cur,meta:m};
-        return create(cur,n);
+        /* kutayotgan jamoa: vaqti o'tgan bo'lsa ham, ichida odam bor ekan, shunga qo'shilamiz */
+        if(m&&!m.startAt&&(sNow()<m.until+5000||(here>0&&sNow()<m.created+180000))) return {id:cur,meta:m};
+        /* o'yin ketyapti: platformada ishtirokchi qolgan va javob berishga kamida 5 soniya bo'lsa, qo'shilamiz */
+        if(m&&m.startAt&&here>0&&cur!==S.done&&sNow()<m.startAt+3600000) return {id:cur,meta:m};
+        return running(true).then(function(r){return r||create(cur,n);});
       });
     });
   }
@@ -21348,7 +21369,20 @@ function findOrCreate(){
       return attempt(n+1);
     });
   }
-  return attempt(0);
+  /* avval ketayotgan o'yinni qidiramiz: «ochiq jamoa» ko'rsatkichi o'chib ketgan bo'lsa ham topiladi */
+  function running(all){
+    return S.db.ref('battle/lobbies').orderByKey().limitToLast(25).once('value').then(function(s){
+      var best=null,most=0;
+      s.forEach(function(c){
+        var l=c.val()||{},m=l.meta;
+        if(!m||!m.startAt||m.source!==S.source||(all&&c.key===S.done)||sNow()>=m.startAt+(all?3600000:(N_Q-1)*CYC+Q_MS-5000)) return;
+        var here=Object.keys(l.players||{}).filter(function(k){return !(l.left||{})[k];}).length;
+        if(here>0&&here>=most){most=here;best={id:c.key,meta:m};}
+      });
+      return best;
+    }).catch(function(e){console.log('running',e);return null;});
+  }
+  return running().then(function(r){return r||attempt(0);});
 }
 function search(){
   if(S.busy) return; S.busy=true;
@@ -21376,9 +21410,9 @@ function search(){
     S.refs.push(p);
     var sc=db.ref(base+'/scores');
     function ups(s){S.scores[s.key]=s.val()||{};}
-    sc.on('child_added',ups); sc.on('child_changed',ups); S.refs.push(sc);
+    sc.on('child_added',ups); sc.once('value',function(){S.ready=true;}); sc.on('child_changed',ups); S.refs.push(sc);
     var lf=db.ref(base+'/left'); lf.on('child_added',function(s){S.left[s.key]=1;}); lf.on('child_removed',function(s){delete S.left[s.key];}); S.refs.push(lf);
-    var cn=db.ref('.info/connected'); cn.on('value',function(s){if(s.val()===true&&S.phase==='game'){ armLeft(); var me=db.ref(base+'/players/'+myUid()); me.onDisconnect().remove(); me.set({n:myName(),t:sNow()}); }}); S.refs.push(cn);
+    var cn=db.ref('.info/connected'); cn.on('value',function(s){if(s.val()===true&&(S.phase==='game'||S.phase==='lobby')){ if(S.phase==='game') armLeft(); var me=db.ref(base+'/players/'+myUid()); me.onDisconnect().remove(); me.set({n:myName(),t:sNow()}); }}); S.refs.push(cn);
     S.busy=false; renderLobby();
     S.timer=setInterval(tick,300);
   }).catch(function(e){
@@ -21418,9 +21452,10 @@ function tick(){
   if(t<0){updLobby();return;}
   var qi=Math.floor(t/CYC);
   if(qi>=N_Q){
+    if(!S.ready) return; /* ballar yuklansin */
     if(t<N_Q*CYC+1500) return;
     clearInterval(S.timer);S.timer=null;
-    var info=renderResult(); try{claps(S.id);}catch(e){} try{if(S.leftRef) S.leftRef.onDisconnect().cancel();}catch(e){} off();
+    var info=renderResult(); setTimeout(function(){Object.keys(S.scores).forEach(medLoad);},4000); try{claps(S.id);}catch(e){} try{if(S.leftRef) S.leftRef.onDisconnect().cancel();}catch(e){} off();
     var db0=S.db;
     if(info.pos===1&&info.total>=2&&info.correct<MIN_CORRECT){
       var w0=$('bl-wins'); if(w0) w0.innerHTML='🥇 1-o\'rin! Lekin nishon hisobi uchun kamida '+MIN_CORRECT+' ta to\'g\'ri javob kerak (sizda '+info.correct+' ta).';
@@ -21432,7 +21467,8 @@ function tick(){
         if(r.added&&r.n%WIN_STEP===0) celebrate(r.n/WIN_STEP);
       }
     }).catch(function(){});
-    var gid=S.id; setTimeout(function(){ if(S.phase==='result'&&S.id===gid){try{db0.goOffline();}catch(e){}} },300000);
+    /* natija oynasida turgan ham o'yinda hisoblanadi: aloqa tiklansa qayta yoziladi */
+    var gid=S.id,cr=db0.ref('.info/connected'); cr.on('value',function(s){ if(s.val()===true&&S.phase==='result'&&S.id===gid){var me=db0.ref('battle/lobbies/'+gid+'/players/'+myUid()); me.onDisconnect().remove(); me.set({n:myName(),t:sNow()});} }); S.refs.push(cr);
     return;
   }
   var within=t-qi*CYC,ph=within<Q_MS?'q':'r';
@@ -21493,7 +21529,7 @@ window.BL={
     if(typeof window.requireGroup==='function') window.requireGroup(search); else search();
   },
   cancel:function(){ if(!BL.guard(BL.cancel.now)) BL.cancel.now(); },
-  again:function(){leave(false);BL.search();},
+  again:function(){S.done=S.id;leave(false);BL.search();},
   menu:function(){leave(true);renderMenu();},
   pick:pick
 };
