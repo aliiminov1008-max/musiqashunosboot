@@ -21050,6 +21050,7 @@ function renderMenu(){
   root().innerHTML=
    '<div class="bl-box"><div class="bl-h">📜 Bellashuv qoidalari</div><ol class="bl-rules">'+
    '<li><span>«Jamoa izlash» tugmasini bosing — siz kabi bellashuv izlayotganlar bilan bir jamoaga tushasiz. Boshlanishi uchun kamida 2 kishi kerak.</span></li>'+
+   '<li><span>Bellashuv allaqachon boshlangan bo\'lsa, kelgan savolidan qo\'shilasiz.</span></li>'+
    '<li><span>Hammaga bir xil '+N_Q+' ta savol beriladi.</span></li>'+
    '<li><span>Har bir savolga 30 soniya beriladi. Javob berishingiz bilan to\'g\'ri javob va izoh ko\'rinadi.</span></li>'+
    '<li><span>Har to\'g\'ri javob uchun 100 ball, tez javob bergan uchun 50 ballgacha qo\'shimcha bonus.</span></li>'+
@@ -21321,9 +21322,12 @@ function findOrCreate(){
     return open.once('value').then(function(s){
       var cur=s.val();
       if(!cur) return create(null,n);
-      return S.db.ref('battle/lobbies/'+cur+'/meta').once('value').then(function(ms){
-        var m=ms.val();
-        if(m&&!m.startAt&&sNow()<m.until) return {id:cur,meta:m};
+      return S.db.ref('battle/lobbies/'+cur).once('value').then(function(ls){
+        var l=ls.val()||{},m=l.meta;
+        if(m&&!m.startAt&&sNow()<m.until+5000) return {id:cur,meta:m};
+        /* o'yin ketyapti: platformada ishtirokchi qolgan va javob berishga kamida 5 soniya bo'lsa, qo'shilamiz */
+        var here=Object.keys(l.players||{}).filter(function(k){return !(l.left||{})[k];}).length;
+        if(m&&m.startAt&&here>0&&sNow()<m.startAt+(N_Q-1)*CYC+Q_MS-5000) return {id:cur,meta:m};
         return create(cur,n);
       });
     });
@@ -21358,6 +21362,7 @@ function search(){
     S.id=r.id;S.meta=r.meta;
     try{buildQs();}catch(e){}
     if(S.qs.length<3) throw new Error('qs');
+    try{var sv=JSON.parse(localStorage.getItem('bl_save')||'null'); if(sv&&sv.id===S.id){S.my=sv.my;S.ans=sv.ans;S.pts=sv.pts;}}catch(e){}
     var uid=myUid(),pr=S.db.ref('battle/lobbies/'+S.id+'/players/'+uid);
     pr.onDisconnect().remove();
     return pr.set({n:myName(),t:sNow()});
@@ -21373,7 +21378,7 @@ function search(){
     function ups(s){S.scores[s.key]=s.val()||{};}
     sc.on('child_added',ups); sc.on('child_changed',ups); S.refs.push(sc);
     var lf=db.ref(base+'/left'); lf.on('child_added',function(s){S.left[s.key]=1;}); lf.on('child_removed',function(s){delete S.left[s.key];}); S.refs.push(lf);
-    var cn=db.ref('.info/connected'); cn.on('value',function(s){if(s.val()===true&&S.phase==='game') armLeft();}); S.refs.push(cn);
+    var cn=db.ref('.info/connected'); cn.on('value',function(s){if(s.val()===true&&S.phase==='game'){ armLeft(); var me=db.ref(base+'/players/'+myUid()); me.onDisconnect().remove(); me.set({n:myName(),t:sNow()}); }}); S.refs.push(cn);
     S.busy=false; renderLobby();
     S.timer=setInterval(tick,300);
   }).catch(function(e){
@@ -21408,10 +21413,6 @@ function tick(){
   if(!m.startAt){
     if(now>=m.until) duties(now);
     updLobby(); return;
-  }
-  if(!S.startSeen){
-    S.startSeen=true;
-    try{var id=S.id;S.db.ref('battle/open/'+m.source).transaction(function(c){return c===id?null:undefined;});}catch(e){}
   }
   var t=now-m.startAt;
   if(t<0){updLobby();return;}
@@ -21460,6 +21461,7 @@ function pick(i){
   var q=S.qs[S.qi]; S.ans[S.qi]=i; markSel(i);
   if(i===q.correct){var bonus=Math.round(50*(Q_MS-within)/Q_MS);S.pts[S.qi]={b:bonus};S.my.correct++;S.my.score+=100+bonus;}
   var sc=$('bl-sc'); if(sc) sc.textContent='⭐ '+S.my.score;
+  try{localStorage.setItem('bl_save',JSON.stringify({id:S.id,my:S.my,ans:S.ans,pts:S.pts}));}catch(e){}
   reveal(); /* javob berilishi bilan to'g'ri/noto'g'ri va izoh darrov ko'rinadi */
   try{S.db.ref('battle/lobbies/'+S.id+'/scores/'+myUid()).set({n:myName(),s:S.my.score,c:S.my.correct});}catch(e){}
 }
