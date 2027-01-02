@@ -14754,10 +14754,10 @@ function _watchPremiumVideoPaid(btn) {
 document.addEventListener('DOMContentLoaded', renderDailyQuiz);
 
 // Kunlik test yoqilgan (vaqtincha o'chirish uchun false qiling)
-const DAILY_TEST_ENABLED = true;
+const DAILY_TEST_ENABLED = false;
 
 function openDailyPanel(){
-  if(!DAILY_TEST_ENABLED){ showToast('🛠️ Profilaktik'); return; }
+  if(!DAILY_TEST_ENABLED){ showToast('⚔️ BELLASHUV BOSHLANDI'); return; }
   document.getElementById('daily-panel').classList.add('open');
   renderDailyQuiz();
 }
@@ -21009,7 +21009,7 @@ function saveName(uid){
   if(!realUid(uid)||!S.db) return Promise.resolve();
   return S.db.ref('battle/wins/'+uid+'/nm').set(myName()).catch(function(){});
 }
-var MUKOFOT_URL='https://script.google.com/macros/s/AKfycbx5fZxjId8pSRcD16qNzYc2Z_zp94nc5RMvfPHwczwx8lVNARvy1kcghoMjRI2U-Jah/exec';
+var MUKOFOT_URL='https://script.google.com/macros/s/AKfycbz0LYVrGz_0grX75L0TGLtiY72IAxhNl_rbeQrLKS5yXfP2hZAXeT-lUs2r0_EZfKlG/exec';
 function rewardsHtml(list){
   function day(t){if(!t)return '';var d=new Date(t);function z(x){return (x<10?'0':'')+x;}return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear();}
   function left(t){
